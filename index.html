@@ -28,7 +28,6 @@
   }
   .container { max-width: 960px; margin: 0 auto; }
 
-  /* Top Navigation Bar */
   .topbar {
     display: flex;
     flex-wrap: wrap;
@@ -77,11 +76,7 @@
     min-width: 210px;
   }
 
-  /* Hero Banner */
-  .hero {
-    text-align: center;
-    padding: 1.25rem 1rem 2rem;
-  }
+  .hero { text-align: center; padding: 1.25rem 1rem 2rem; }
   .hero-kicker {
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -98,7 +93,6 @@
   }
   .hero p { color: var(--muted); margin: 0; font-size: 0.95rem; }
 
-  /* KPI Cards */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -115,7 +109,6 @@
   .kpi .val { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
   .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
 
-  /* Panels */
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -145,7 +138,6 @@
   .card-header h3 { margin: 0; font-size: 1.05rem; }
   .hint { font-size: 0.8rem; color: var(--muted); }
 
-  /* Device & Platform Bars */
   .bar-item {
     padding: 0.55rem 0.65rem;
     border-radius: 10px;
@@ -161,7 +153,6 @@
   .track { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
   .fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
-  /* Trend Chart (Wrapped Monthly Bars) */
   .chart-wrap {
     display: flex;
     align-items: flex-end;
@@ -190,7 +181,6 @@
   .chart-col:hover .chart-bar { opacity: 0.8; }
   .chart-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; }
 
-  /* Filter Pills */
   .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .pill {
     background: var(--bg);
@@ -203,33 +193,72 @@
   }
   .pill.active { background: var(--accent); color: #0b0e14; border-color: var(--accent); font-weight: 700; }
 
-  /* Game List */
   .game-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 32px 46px minmax(0, 1fr) 120px;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
     padding: 0.75rem 0;
     border-bottom: 1px solid var(--border);
   }
   .game-row:last-child { border-bottom: none; }
-  .rank { width: 28px; font-weight: 800; color: var(--muted); text-align: center; }
+  .rank { width: 32px; flex: 0 0 32px; font-weight: 800; color: var(--muted); text-align: center; }
   .rank.top3 { color: var(--accent); font-size: 1.05rem; }
   .cover {
     width: 46px;
     height: 62px;
+    flex: 0 0 46px;
     border-radius: 6px;
     object-fit: cover;
     background: var(--bg);
     border: 1px solid var(--border);
-    flex-shrink: 0;
   }
-  .game-meta { flex: 1; min-width: 0; }
+  .game-meta { flex: 1 1 auto; min-width: 0; overflow: hidden; }
   .game-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .game-details { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
-  .game-stats { text-align: right; flex-shrink: 0; }
-  .game-stats strong { display: block; color: var(--accent); font-size: 1rem; }
-  .game-stats span { font-size: 0.78rem; color: var(--muted); }
+  .game-details {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    min-width: 0;
+  }
+  .game-meta-fixed { flex: 0 0 auto; white-space: nowrap; }
+  .game-device-trunc {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 190px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .game-stats { flex: 0 0 120px; width: 120px; text-align: right; }
+  .game-stats strong { display: block; color: var(--accent); font-size: 1rem; white-space: nowrap; }
+  .game-stats span { display: block; font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+  @media (max-width: 600px) {
+    .game-row { grid-template-columns: 28px 42px minmax(0, 1fr) 96px; gap: 0.6rem; }
+    .rank { width: 28px; flex: 0 0 28px; }
+    .cover { width: 42px; height: 56px; flex: 0 0 42px; }
+    .game-device-trunc { max-width: 115px; }
+    .game-stats { flex: 0 0 96px; width: 96px; }
+  }
+
+  .ach-tag {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(163, 113, 247, 0.16);
+    color: var(--accent-purple);
+  }
+  .ach-complete {
+    background: rgba(63, 185, 80, 0.18);
+    color: var(--accent-green);
+  }
   .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
 </style>
 </head>
@@ -332,6 +361,44 @@ async function loadReport(slug) {
   renderReport();
 }
 
+function renderWrappedAchievements(ra) {
+  if (!ra || !ra.ra_enabled_games) return "";
+
+  const earnedCount = Number(ra.achievements_earned || 0);
+  const ptsCount = Number(ra.points_earned || 0);
+  const summaryLabel = ptsCount > 0
+    ? `${earnedCount} earned this year (${ptsCount} pts)`
+    : `${earnedCount} earned this year`;
+
+  const completedList = (ra.completed_100_games || []).length
+    ? ra.completed_100_games.map(g =>
+        `<span class="ach-tag ach-complete">${g.name} (${g.platform})</span>`
+      ).join(" ")
+    : `<span class="hint">None completed this year</span>`;
+
+  const gameProgressHtml = (ra.games_with_achievements || []).slice(0, 6).map(g => {
+    const yearLabel = g.earned_in_period > 0 ? `+${g.earned_in_period} this year &bull; ` : "";
+    return `
+      <div class="bar-item" style="cursor:default">
+        <div class="bar-top">
+          <span><strong>${g.name}</strong> <span class="hint">(${g.platform})</span></span>
+          <span>${yearLabel}${g.unlocked_all_time}/${g.total_achievements} total</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <section class="card">
+      <div class="card-header">
+        <h3>RetroAchievements (${summaryLabel})</h3>
+        <span class="hint">100% Completed This Year: ${completedList}</span>
+      </div>
+      ${gameProgressHtml || `<p class="hint">No achievement breakdown available.</p>`}
+    </section>
+  `;
+}
+
 function renderReport() {
   const r = currentReport;
   const isWrapped = r.type === "wrapped";
@@ -391,26 +458,45 @@ function renderReport() {
     </button>
   `).join("");
 
-  const filteredGames = (r.games || []).filter(g =>
-    selectedDevice === "ALL" ? true : (g.devices && g.devices[selectedDevice] > 0)
-  );
+  const getGameSeconds = (g) =>
+    selectedDevice === "ALL" ? (g.seconds || 0) : ((g.devices && g.devices[selectedDevice]) || 0);
+
+  const scopeTotalSeconds = selectedDevice === "ALL"
+    ? (r.total_seconds || 0)
+    : (((r.devices || []).find(d => d.device === selectedDevice)?.seconds) || r.total_seconds || 0);
+
+  const filteredGames = (r.games || [])
+    .filter(g => getGameSeconds(g) > 0)
+    .sort((a, b) => getGameSeconds(b) - getGameSeconds(a));
 
   const gamesHtml = filteredGames.slice(0, 15).map((g, idx) => {
-    const sec = selectedDevice === "ALL" ? g.seconds : g.devices[selectedDevice];
+    const sec = getGameSeconds(g);
     const hrs = Math.floor(sec / 3600);
     const mins = Math.floor((sec % 3600) / 60);
     const timeStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+    const pct = scopeTotalSeconds ? ((sec / scopeTotalSeconds) * 100).toFixed(1) : "0.0";
+    const scopeLabel = selectedDevice === "ALL" ? "total" : selectedDevice;
+
+    let raBadge = "";
+    if (isWrapped && g.ra && g.ra.total_achievements > 0) {
+      const yrText = g.ra.earned_this_year > 0 ? ` (+${g.ra.earned_this_year} yr)` : "";
+      raBadge = `<span class="ach-tag">${g.ra.total_unlocked_all_time}/${g.ra.total_achievements} RA${yrText}</span>`;
+    }
+
     return `
       <div class="game-row">
         <div class="rank ${idx < 3 ? "top3" : ""}">#${idx + 1}</div>
         <img class="cover" src="${g.cover || ""}" alt="" onerror="this.style.visibility='hidden'" />
         <div class="game-meta">
-          <div class="game-title">${g.name}</div>
-          <div class="game-details">${g.platform} &bull; ${g.sessions} sessions &bull; Primary: ${g.primary_device}</div>
+          <div class="game-title" title="${g.name}">${g.name}${raBadge}</div>
+          <div class="game-details">
+            <span class="game-meta-fixed">${g.platform} &bull; ${g.sessions} sessions &bull;</span>
+            <span class="game-device-trunc" title="Primary: ${g.primary_device}">Primary: ${g.primary_device}</span>
+          </div>
         </div>
         <div class="game-stats">
           <strong>${timeStr}</strong>
-          <span>${g.pct}% of total</span>
+          <span title="${pct}% of ${scopeLabel}">${pct}% of ${scopeLabel}</span>
         </div>
       </div>
     `;
@@ -420,6 +506,8 @@ function renderReport() {
   const longestText = longest.seconds
     ? `${longest.game} (${longest.formatted_time} on ${longest.device} &mdash; ${longest.date})`
     : "No sessions recorded";
+
+  const raSection = isWrapped ? renderWrappedAchievements(r.ra_summary) : "";
 
   document.getElementById("app").innerHTML = `
     <section class="hero">
@@ -436,6 +524,7 @@ function renderReport() {
     </section>
 
     ${trendSection}
+    ${raSection}
 
     <section class="two-col">
       <div class="card">

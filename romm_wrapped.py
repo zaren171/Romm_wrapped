@@ -3,8 +3,9 @@
 RomM Replay — Monthly & Year-End "Wrapped" Data Collector
 
 Pulls play sessions, registered devices, and game metadata from a RomM instance,
-writes monthly JSON archives, compiles a Year-End Wrapped JSON from the saved
-monthly archives, and updates data/manifest.json for the static SPA.
+optionally queries RetroAchievements (when RA_USER and RA_API_KEY are set) for
+exact unlock timestamps per month, writes monthly JSON archives, compiles a
+Year-End Wrapped JSON from the saved monthly archives, and updates data/manifest.json.
 
 Usage:
   python3 romm_wrapped.py --mode monthly
@@ -32,10 +33,19 @@ DATA_DIR = Path(os.getenv("ROMM_DATA_DIR", "./data"))
 MOBILE_IPS = {ip.strip() for ip in os.getenv("MOBILE_IPS", "").split(",") if ip.strip()}
 DESKTOP_IPS = {ip.strip() for ip in os.getenv("DESKTOP_IPS", "").split(",") if ip.strip()}
 
+# Optional RetroAchievements credentials (enables timestamped monthly unlocks)
+RA_USER = os.getenv("RA_USER", "").strip()
+RA_API_KEY = os.getenv("RA_API_KEY", "").strip()
+RA_API_BASE = os.getenv("RA_API_BASE", "https://retroachievements.org/API").rstrip("/")
+
 HEADERS = {
     "Authorization": f"Bearer {ROMM_TOKEN}",
     "Accept": "application/json",
 }
+
+
+def ra_enabled() -> bool:
+    return bool(RA_USER and RA_API_KEY)
 
 
 def require_token() -> None:
@@ -54,6 +64,26 @@ def parse_iso(ts: str | None) -> dt.datetime | None:
         return parsed.astimezone(dt.timezone.utc)
     except ValueError:
         return None
+
+
+def parse_ra_timestamp(ts: str | None) -> dt.datetime | None:
+    if not ts or not isinstance(ts, str):
+        return None
+    cleaned = ts.strip()
+    if not cleaned or cleaned.startswith("0000-00-00"):
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            return parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc)
+    except ValueError:
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+            try:
+                return dt.datetime.strptime(cleaned, fmt).replace(tzinfo=dt.timezone.utc)
+            except ValueError:
+                continue
+    return None
 
 
 def extract_duration_seconds(session: dict[str, Any]) -> int:
@@ -188,7 +218,13 @@ def _parse_rom_item(rom: dict[str, Any]) -> tuple[int, dict[str, Any]] | None:
         or rom.get("fs_name_no_ext")
         or f"ROM #{rid}"
     )
-    return rid, {"name": name, "platform": platform, "cover": cover}
+    ra_id = rom.get("ra_id")
+    return rid, {
+        "name": name,
+        "platform": platform,
+        "cover": cover,
+        "ra_id": int(ra_id) if ra_id is not None and str(ra_id).isdigit() else None,
+    }
 
 
 def fetch_roms_metadata(rom_ids: list[int]) -> dict[int, dict[str, Any]]:
@@ -225,7 +261,6 @@ def fetch_roms_metadata(rom_ids: list[int]) -> dict[int, dict[str, Any]]:
             except Exception:
                 continue
 
-    # Fallback to individual /api/roms/{id} lookups for any unresolved IDs
     for rid in unique_ids:
         if rid in meta:
             continue
@@ -241,12 +276,127 @@ def fetch_roms_metadata(rom_ids: list[int]) -> dict[int, dict[str, Any]]:
     return meta
 
 
+def fetch_ra_game_progress(ra_game_id: int) -> dict[str, Any] | None:
+    """
+    Calls RetroAchievements API_GetGameInfoAndUserProgress.php for a given RA game ID.
+    """
+    try:
+        resp = requests.get(
+            f"{RA_API_BASE}/API_GetGameInfoAndUserProgress.php",
+            params={
+                "u": RA_USER,
+                "y": RA_API_KEY,
+                "g": ra_game_id,
+                "a": 1,
+            },
+            timeout=20,
+        )
+        if resp.status_code != 200:
+            return None
+        data = resp.json()
+        if not isinstance(data, dict) or not data.get("ID"):
+            return None
+        return data
+    except Exception as exc:
+        print(f"Warning: RA lookup failed for game {ra_game_id}: {exc}", file=sys.stderr)
+        return None
+
+
+def compute_monthly_ra_for_roms(
+    roms: dict[int, dict[str, Any]],
+    start_dt: dt.datetime,
+    end_dt: dt.datetime,
+) -> dict[int, dict[str, Any]]:
+    """
+    For each played ROM with an ra_id, queries RetroAchievements and filters
+    earned achievements whose DateEarnedHardcore or DateEarned falls inside
+    [start_dt, end_dt].
+    """
+    if not ra_enabled():
+        return {}
+
+    ra_cache: dict[int, dict[str, Any] | None] = {}
+    results_by_rom: dict[int, dict[str, Any]] = {}
+
+    for rid, info in roms.items():
+        ra_game_id = info.get("ra_id")
+        if not ra_game_id:
+            continue
+
+        if ra_game_id not in ra_cache:
+            ra_cache[ra_game_id] = fetch_ra_game_progress(ra_game_id)
+
+        payload = ra_cache[ra_game_id]
+        if not payload:
+            continue
+
+        achs_raw = payload.get("Achievements") or {}
+        ach_entries = list(achs_raw.values()) if isinstance(achs_raw, dict) else (achs_raw if isinstance(achs_raw, list) else [])
+
+        total_ach = len(ach_entries)
+        total_unlocked_all_time = 0
+        earned_in_month: list[dict[str, Any]] = []
+        points_in_month = 0
+
+        for ach in ach_entries:
+            if not isinstance(ach, dict):
+                continue
+            hc_dt = parse_ra_timestamp(ach.get("DateEarnedHardcore"))
+            sc_dt = parse_ra_timestamp(ach.get("DateEarned"))
+            earned_dt = hc_dt or sc_dt
+
+            if earned_dt is not None:
+                total_unlocked_all_time += 1
+                if start_dt <= earned_dt <= end_dt:
+                    pts = int(ach.get("Points") or 0)
+                    points_in_month += pts
+                    earned_in_month.append({
+                        "id": ach.get("ID"),
+                        "title": ach.get("Title"),
+                        "points": pts,
+                        "hardcore": hc_dt is not None,
+                        "earned_at": earned_dt.isoformat(),
+                    })
+
+        # Check if 100% completion was achieved specifically within this month
+        completed_100_this_month = False
+        if total_ach > 0 and total_unlocked_all_time >= total_ach and earned_in_month:
+            latest_month_unlock = max(parse_ra_timestamp(e["earned_at"]) for e in earned_in_month)
+            earliest_all_unlock = None
+            for ach in ach_entries:
+                dt_cand = parse_ra_timestamp(ach.get("DateEarnedHardcore")) or parse_ra_timestamp(ach.get("DateEarned"))
+                if dt_cand and (earliest_all_unlock is None or dt_cand < earliest_all_unlock):
+                    earliest_all_unlock = dt_cand
+            # If user had fewer than total_ach before this month, they finished 100% in this month
+            prior_unlocks = sum(
+                1
+                for ach in ach_entries
+                for dt_cand in [parse_ra_timestamp(ach.get("DateEarnedHardcore")) or parse_ra_timestamp(ach.get("DateEarned"))]
+                if dt_cand is not None and dt_cand < start_dt
+            )
+            if prior_unlocks < total_ach and latest_month_unlock is not None:
+                completed_100_this_month = True
+
+        results_by_rom[rid] = {
+            "ra_game_id": ra_game_id,
+            "total_achievements": total_ach,
+            "total_unlocked_all_time": total_unlocked_all_time,
+            "earned_this_month": len(earned_in_month),
+            "points_this_month": points_in_month,
+            "completed_100_this_month": completed_100_this_month,
+            "earned_ids_this_month": [e["id"] for e in earned_in_month if e.get("id") is not None],
+        }
+
+    return results_by_rom
+
+
 def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> dict[str, Any]:
     start_dt, end_dt, label, slug = get_month_bounds(year, month)
     sessions = fetch_play_sessions(start_dt, end_dt)
 
     rom_ids = list({int(s["rom_id"]) for s in sessions if s.get("rom_id") is not None})
     roms = fetch_roms_metadata(rom_ids)
+    ra_by_rom = compute_monthly_ra_for_roms(roms, start_dt, end_dt)
 
     total_seconds = 0
     valid_sessions = 0
@@ -318,9 +468,39 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
         })
 
     game_list = []
+    earned_this_month_total = 0
+    points_this_month_total = 0
+    completed_100_games: list[dict[str, Any]] = []
+    ra_games_detail: list[dict[str, Any]] = []
+
     for rid, gdata in sorted(by_game.items(), key=lambda x: x[1]["seconds"], reverse=True):
         info = roms.get(rid, {"name": f"ROM #{rid}", "platform": "Unknown", "cover": ""})
         primary_dev = max(gdata["devices"].items(), key=lambda x: x[1])[0] if gdata["devices"] else "Unknown"
+        ra_info = ra_by_rom.get(rid)
+
+        if ra_info:
+            earned_this_month_total += int(ra_info.get("earned_this_month") or 0)
+            points_this_month_total += int(ra_info.get("points_this_month") or 0)
+            if ra_info.get("completed_100_this_month"):
+                completed_100_games.append({
+                    "rom_id": rid,
+                    "name": info["name"],
+                    "platform": info["platform"],
+                    "cover": info["cover"],
+                    "unlocked": ra_info["total_unlocked_all_time"],
+                    "total": ra_info["total_achievements"],
+                })
+            if ra_info.get("total_achievements", 0) > 0:
+                ra_games_detail.append({
+                    "rom_id": rid,
+                    "name": info["name"],
+                    "platform": info["platform"],
+                    "cover": info["cover"],
+                    "unlocked_all_time": ra_info["total_unlocked_all_time"],
+                    "total_achievements": ra_info["total_achievements"],
+                    "earned_in_period": ra_info["earned_this_month"],
+                })
+
         game_list.append({
             "rom_id": rid,
             "name": info["name"],
@@ -332,6 +512,7 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
             "primary_device": primary_dev,
             "devices": dict(gdata["devices"]),
             "pct": round((gdata["seconds"] / total_seconds) * 100, 1) if total_seconds else 0,
+            "ra": ra_info,
         })
 
     platform_list = [
@@ -345,6 +526,20 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
     ]
 
     peak_day = max(by_weekday.items(), key=lambda x: x[1])[0] if by_weekday else "N/A"
+
+    ra_summary = None
+    if ra_enabled() and ra_by_rom:
+        ra_summary = {
+            "ra_enabled_games": len(ra_by_rom),
+            "achievements_earned": earned_this_month_total,
+            "points_earned": points_this_month_total,
+            "completed_100_games": completed_100_games,
+            "games_with_achievements": sorted(
+                ra_games_detail,
+                key=lambda x: (x["earned_in_period"], x["unlocked_all_time"]),
+                reverse=True,
+            )[:10],
+        }
 
     return {
         "type": "monthly",
@@ -363,6 +558,7 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
         "devices": device_list,
         "platforms": platform_list,
         "games": game_list,
+        "ra_summary": ra_summary,
         "daily_activity": dict(sorted(by_day.items())),
         "weekday_activity": dict(by_weekday),
     }
@@ -371,7 +567,8 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
 def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
     """
     Aggregates all saved YYYY-MM.json files for the given year into a single
-    Year-End Wrapped JSON summary.
+    Year-End Wrapped JSON summary, using each month's timestamped RetroAchievements
+    unlock counts so cross-year replays never double-count prior years.
     """
     monthly_files = sorted(data_dir.glob(f"{year}-[0-1][0-9].json"))
     if not monthly_files:
@@ -382,12 +579,27 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
     active_days = 0
     by_device: dict[str, dict[str, Any]] = defaultdict(lambda: {"seconds": 0, "sessions": 0, "games": defaultdict(int)})
     by_game: dict[int, dict[str, Any]] = defaultdict(
-        lambda: {"name": "", "platform": "", "cover": "", "seconds": 0, "sessions": 0, "devices": defaultdict(int)}
+        lambda: {
+            "name": "",
+            "platform": "",
+            "cover": "",
+            "seconds": 0,
+            "sessions": 0,
+            "devices": defaultdict(int),
+            "ra_total": 0,
+            "ra_unlocked_all_time": 0,
+            "ra_earned_year": 0,
+        }
     )
     by_platform: dict[str, int] = defaultdict(int)
     by_weekday: dict[str, int] = defaultdict(int)
     monthly_trend: list[dict[str, Any]] = []
     longest_session: dict[str, Any] = {"seconds": 0, "game": None, "device": None, "date": None}
+
+    ra_earned_year_total = 0
+    ra_points_year_total = 0
+    ra_games_seen: set[int] = set()
+    completed_100_by_rom: dict[int, dict[str, Any]] = {}
 
     for mf in monthly_files:
         mdata = json.loads(mf.read_text(encoding="utf-8"))
@@ -422,6 +634,28 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
                 entry["devices"][dev_name] += d_sec
                 by_device[dev_name]["games"][rid] += d_sec
 
+            ra_g = g.get("ra")
+            if isinstance(ra_g, dict):
+                ra_games_seen.add(rid)
+                earned_m = int(ra_g.get("earned_this_month") or 0)
+                pts_m = int(ra_g.get("points_this_month") or 0)
+                ra_earned_year_total += earned_m
+                ra_points_year_total += pts_m
+                entry["ra_earned_year"] += earned_m
+                entry["ra_total"] = max(entry["ra_total"], int(ra_g.get("total_achievements") or 0))
+                entry["ra_unlocked_all_time"] = max(
+                    entry["ra_unlocked_all_time"], int(ra_g.get("total_unlocked_all_time") or 0)
+                )
+                if ra_g.get("completed_100_this_month"):
+                    completed_100_by_rom[rid] = {
+                        "rom_id": rid,
+                        "name": g["name"],
+                        "platform": g["platform"],
+                        "cover": g.get("cover", ""),
+                        "unlocked": int(ra_g.get("total_unlocked_all_time") or 0),
+                        "total": int(ra_g.get("total_achievements") or 0),
+                    }
+
         for p in mdata.get("platforms", []):
             by_platform[p["platform"]] += p["seconds"]
 
@@ -446,8 +680,26 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         })
 
     game_list = []
+    ra_games_list = []
     for rid, gdata in sorted(by_game.items(), key=lambda x: x[1]["seconds"], reverse=True):
         primary_dev = max(gdata["devices"].items(), key=lambda x: x[1])[0] if gdata["devices"] else "Unknown"
+        ra_meta = None
+        if gdata["ra_total"] > 0:
+            ra_meta = {
+                "total_achievements": gdata["ra_total"],
+                "total_unlocked_all_time": gdata["ra_unlocked_all_time"],
+                "earned_this_year": gdata["ra_earned_year"],
+            }
+            ra_games_list.append({
+                "rom_id": rid,
+                "name": gdata["name"],
+                "platform": gdata["platform"],
+                "cover": gdata["cover"],
+                "unlocked_all_time": gdata["ra_unlocked_all_time"],
+                "total_achievements": gdata["ra_total"],
+                "earned_in_period": gdata["ra_earned_year"],
+            })
+
         game_list.append({
             "rom_id": rid,
             "name": gdata["name"],
@@ -459,6 +711,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
             "primary_device": primary_dev,
             "devices": dict(gdata["devices"]),
             "pct": round((gdata["seconds"] / total_seconds) * 100, 1) if total_seconds else 0,
+            "ra": ra_meta,
         })
 
     platform_list = [
@@ -470,6 +723,20 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         }
         for plat, sec in sorted(by_platform.items(), key=lambda x: x[1], reverse=True)
     ]
+
+    ra_summary = None
+    if ra_games_seen:
+        ra_summary = {
+            "ra_enabled_games": len(ra_games_seen),
+            "achievements_earned": ra_earned_year_total,
+            "points_earned": ra_points_year_total,
+            "completed_100_games": list(completed_100_by_rom.values()),
+            "games_with_achievements": sorted(
+                ra_games_list,
+                key=lambda x: (x["earned_in_period"], x["unlocked_all_time"]),
+                reverse=True,
+            )[:10],
+        }
 
     peak_day = max(by_weekday.items(), key=lambda x: x[1])[0] if by_weekday else "N/A"
     peak_month = max(monthly_trend, key=lambda x: x["seconds"])["month"] if monthly_trend else "N/A"
@@ -492,6 +759,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         "devices": device_list,
         "platforms": platform_list,
         "games": game_list,
+        "ra_summary": ra_summary,
         "monthly_trend": monthly_trend,
     }
 
