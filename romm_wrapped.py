@@ -3,13 +3,12 @@
 RomM Replay — Monthly & Year-End "Wrapped" Data Collector
 
 Pulls play sessions, registered devices, and game metadata from a RomM instance,
-splits unregistered browser sessions into Desktop Web vs. Mobile Web (via audit logs
-when available), writes monthly JSON archives, compiles a Year-End Wrapped JSON
-from the saved monthly archives, and updates data/manifest.json for the static SPA.
+writes monthly JSON archives, compiles a Year-End Wrapped JSON from the saved
+monthly archives, and updates data/manifest.json for the static SPA.
 
 Usage:
   python3 romm_wrapped.py --mode monthly
-  python3 romm_wrapped.py --mode monthly --month 2026-11
+  python3 romm_wrapped.py --mode monthly --month 2026-12
   python3 romm_wrapped.py --mode wrapped
   python3 romm_wrapped.py --mode wrapped --year 2026
   python3 romm_wrapped.py --mode backfill --year 2026
@@ -20,7 +19,6 @@ import calendar
 import datetime as dt
 import json
 import os
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -31,10 +29,8 @@ import requests
 ROMM_URL = os.getenv("ROMM_URL", "").rstrip("/")
 ROMM_TOKEN = os.getenv("ROMM_TOKEN", "")
 DATA_DIR = Path(os.getenv("ROMM_DATA_DIR", "./data"))
-MOBILE_UA_REGEX = re.compile(
-    os.getenv("MOBILE_UA_PATTERN", r"Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile"),
-    re.IGNORECASE,
-)
+MOBILE_IPS = {ip.strip() for ip in os.getenv("MOBILE_IPS", "").split(",") if ip.strip()}
+DESKTOP_IPS = {ip.strip() for ip in os.getenv("DESKTOP_IPS", "").split(",") if ip.strip()}
 
 HEADERS = {
     "Authorization": f"Bearer {ROMM_TOKEN}",
@@ -52,9 +48,27 @@ def parse_iso(ts: str | None) -> dt.datetime | None:
     if not ts:
         return None
     try:
-        return dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        parsed = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            return parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc)
     except ValueError:
         return None
+
+
+def extract_duration_seconds(session: dict[str, Any]) -> int:
+    if session.get("duration_ms") is not None:
+        return int(round(float(session["duration_ms"]) / 1000.0))
+    if session.get("duration_seconds") is not None:
+        return int(round(float(session["duration_seconds"])))
+    if session.get("duration") is not None:
+        return int(round(float(session["duration"])))
+
+    start_dt = parse_iso(session.get("start_time") or session.get("start") or session.get("started_at"))
+    end_dt = parse_iso(session.get("end_time") or session.get("end") or session.get("ended_at"))
+    if start_dt and end_dt and end_dt > start_dt:
+        return int((end_dt - start_dt).total_seconds())
+    return 0
 
 
 def format_duration(seconds: int) -> str:
@@ -87,99 +101,149 @@ def fetch_devices() -> dict[str, str]:
 
 
 def fetch_play_sessions(start_dt: dt.datetime, end_dt: dt.datetime) -> list[dict[str, Any]]:
-    params = {
-        "start_after": start_dt.isoformat(),
-        "end_before": end_dt.isoformat(),
-    }
-    resp = requests.get(f"{ROMM_URL}/api/play-sessions", headers=HEADERS, params=params, timeout=30)
-    resp.raise_for_status()
-    payload = resp.json()
-    return payload.get("items", payload) if isinstance(payload, dict) else payload
+    all_sessions: list[dict[str, Any]] = []
+    offset = 0
+    limit = 500
 
-
-def fetch_browser_audit_events(start_dt: dt.datetime, end_dt: dt.datetime) -> list[dict[str, Any]]:
-    """
-    Attempts to fetch rom.player_load audit log entries to classify device_id=None
-    browser sessions into Mobile Web vs. Desktop Web using User-Agent strings.
-    Falls back gracefully if audit logs are disabled or pruned.
-    """
-    try:
+    while True:
         params = {
-            "action": "rom.player_load",
-            "start_after": (start_dt - dt.timedelta(minutes=5)).isoformat(),
-            "end_before": (end_dt + dt.timedelta(minutes=5)).isoformat(),
-            "limit": 1000,
+            "start_after": start_dt.isoformat(),
+            "end_before": end_dt.isoformat(),
+            "limit": limit,
+            "offset": offset,
         }
-        resp = requests.get(f"{ROMM_URL}/api/audit-log", headers=HEADERS, params=params, timeout=20)
-        if resp.status_code != 200:
-            return []
+        resp = requests.get(f"{ROMM_URL}/api/play-sessions", headers=HEADERS, params=params, timeout=30)
+        resp.raise_for_status()
         payload = resp.json()
-        return payload.get("items", payload) if isinstance(payload, dict) else payload
-    except Exception:
-        return []
+
+        if isinstance(payload, list):
+            batch = payload
+            total = None
+        elif isinstance(payload, dict):
+            batch = payload.get("items") or payload.get("data") or payload.get("results") or []
+            total = payload.get("total")
+        else:
+            batch = []
+            total = None
+
+        if not batch:
+            break
+
+        all_sessions.extend(batch)
+        if len(batch) < limit:
+            break
+        if total is not None and len(all_sessions) >= int(total):
+            break
+        offset += limit
+
+    filtered: list[dict[str, Any]] = []
+    for s in all_sessions:
+        ts = parse_iso(
+            s.get("start_time")
+            or s.get("start")
+            or s.get("started_at")
+            or s.get("created_at")
+        )
+        if ts is None:
+            filtered.append(s)
+        elif start_dt <= ts <= end_dt:
+            filtered.append(s)
+
+    return filtered
 
 
-def classify_browser_session(
-    session: dict[str, Any],
-    parsed_start: dt.datetime | None,
-    audit_events: list[dict[str, Any]],
-) -> str:
-    if not parsed_start or not audit_events:
-        return "Web Browser"
-
-    rom_id = session.get("rom_id")
-    best_ua = ""
-    best_delta = 180.0  # Match within 3 minutes of player load
-
-    for ev in audit_events:
-        details = ev.get("details") or ev.get("metadata") or {}
-        ev_rom = details.get("rom_id") or ev.get("target_id")
-        if rom_id is not None and ev_rom is not None and str(ev_rom) != str(rom_id):
-            continue
-        ev_dt = parse_iso(ev.get("created_at") or ev.get("timestamp"))
-        if not ev_dt:
-            continue
-        delta = abs((parsed_start - ev_dt).total_seconds())
-        if delta <= best_delta:
-            best_delta = delta
-            best_ua = (
-                ev.get("user_agent")
-                or details.get("user_agent")
-                or details.get("headers", {}).get("user-agent", "")
-            )
-
-    if best_ua:
-        return "Mobile Web" if MOBILE_UA_REGEX.search(best_ua) else "Desktop Web"
+def classify_browser_session(session: dict[str, Any]) -> str:
+    ip = str(
+        session.get("client_ip")
+        or session.get("ip_address")
+        or session.get("ip")
+        or ""
+    ).strip()
+    if ip and ip in MOBILE_IPS:
+        return "Mobile Web"
+    if ip and ip in DESKTOP_IPS:
+        return "Desktop Web"
     return "Web Browser"
+
+
+def _parse_rom_item(rom: dict[str, Any]) -> tuple[int, dict[str, Any]] | None:
+    if not isinstance(rom, dict) or "id" not in rom:
+        return None
+    rid = int(rom["id"])
+    cover = rom.get("url_cover") or rom.get("path_cover_small") or ""
+    if cover.startswith("/"):
+        cover = f"{ROMM_URL}{cover}"
+    platform = (
+        rom.get("platform_display_name")
+        or rom.get("platform_custom_name")
+        or rom.get("platform_name")
+        or (rom.get("platform") or {}).get("name")
+        or rom.get("platform_slug")
+        or "Unknown"
+    )
+    name = (
+        rom.get("name")
+        or rom.get("title")
+        or rom.get("fs_name_no_tags")
+        or rom.get("fs_name_no_ext")
+        or f"ROM #{rid}"
+    )
+    return rid, {"name": name, "platform": platform, "cover": cover}
 
 
 def fetch_roms_metadata(rom_ids: list[int]) -> dict[int, dict[str, Any]]:
     if not rom_ids:
         return {}
     meta: dict[int, dict[str, Any]] = {}
-    for i in range(0, len(rom_ids), 200):
-        chunk = rom_ids[i : i + 200]
-        params = [("rom_ids", rid) for rid in chunk] + [("with_provider_metadata", "false")]
-        resp = requests.get(f"{ROMM_URL}/api/roms", headers=HEADERS, params=params, timeout=30)
-        resp.raise_for_status()
-        payload = resp.json()
-        items = payload.get("items", payload) if isinstance(payload, dict) else payload
-        for rom in items:
-            cover = rom.get("url_cover") or ""
-            if cover.startswith("/"):
-                cover = f"{ROMM_URL}{cover}"
-            meta[int(rom["id"])] = {
-                "name": rom.get("name") or rom.get("fs_name_no_ext") or f"ROM #{rom['id']}",
-                "platform": rom.get("platform_display_name") or rom.get("platform_slug") or "Unknown",
-                "cover": cover,
-            }
+    unique_ids = sorted({int(r) for r in rom_ids if r is not None and int(r) > 0})
+
+    for i in range(0, len(unique_ids), 200):
+        chunk = unique_ids[i : i + 200]
+        for param_name in ("rom_ids", "ids"):
+            missing = [rid for rid in chunk if rid not in meta]
+            if not missing:
+                break
+            params: list[tuple[str, Any]] = [(param_name, rid) for rid in missing] + [
+                ("limit", len(missing)),
+                ("with_provider_metadata", "false"),
+            ]
+            try:
+                resp = requests.get(f"{ROMM_URL}/api/roms", headers=HEADERS, params=params, timeout=30)
+                if resp.status_code != 200:
+                    continue
+                payload = resp.json()
+                items = (
+                    payload.get("items")
+                    or payload.get("data")
+                    or payload.get("results")
+                    or (payload if isinstance(payload, list) else [])
+                )
+                for item in items:
+                    parsed = _parse_rom_item(item)
+                    if parsed and parsed[0] in set(missing):
+                        meta[parsed[0]] = parsed[1]
+            except Exception:
+                continue
+
+    # Fallback to individual /api/roms/{id} lookups for any unresolved IDs
+    for rid in unique_ids:
+        if rid in meta:
+            continue
+        try:
+            resp = requests.get(f"{ROMM_URL}/api/roms/{rid}", headers=HEADERS, timeout=15)
+            if resp.status_code == 200:
+                parsed = _parse_rom_item(resp.json())
+                if parsed:
+                    meta[parsed[0]] = parsed[1]
+        except Exception:
+            continue
+
     return meta
 
 
 def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> dict[str, Any]:
     start_dt, end_dt, label, slug = get_month_bounds(year, month)
     sessions = fetch_play_sessions(start_dt, end_dt)
-    audit_events = fetch_browser_audit_events(start_dt, end_dt)
 
     rom_ids = list({int(s["rom_id"]) for s in sessions if s.get("rom_id") is not None})
     roms = fetch_roms_metadata(rom_ids)
@@ -194,20 +258,25 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
     longest_session: dict[str, Any] = {"seconds": 0, "game": None, "device": None, "date": None}
 
     for s in sessions:
-        dur = int(s.get("duration_seconds") or 0)
+        dur = extract_duration_seconds(s)
         if dur <= 0:
             continue
         valid_sessions += 1
         rom_id = int(s["rom_id"]) if s.get("rom_id") is not None else -1
         dev_id = s.get("device_id")
 
-        start_raw = s.get("start") or s.get("started_at") or s.get("created_at")
+        start_raw = (
+            s.get("start_time")
+            or s.get("start")
+            or s.get("started_at")
+            or s.get("created_at")
+        )
         parsed_dt = parse_iso(start_raw)
 
         if dev_id:
             dev_name = devices.get(str(dev_id), f"Device {str(dev_id)[:6]}")
         else:
-            dev_name = classify_browser_session(s, parsed_dt, audit_events)
+            dev_name = classify_browser_session(s)
 
         rom_info = roms.get(rom_id, {"name": f"ROM #{rom_id}", "platform": "Unknown", "cover": ""})
 
@@ -450,7 +519,6 @@ def update_manifest(data_dir: Path) -> None:
         except Exception as exc:
             print(f"Warning: skipping malformed JSON {path.name}: {exc}", file=sys.stderr)
 
-    # Sort so wrapped reports appear first per year, followed by reverse-chronological months
     reports.sort(key=lambda r: (r.get("year") or 0, 99 if r["type"] == "wrapped" else (r.get("month") or 0)), reverse=True)
 
     manifest = {
@@ -498,7 +566,6 @@ def main() -> None:
 
     elif args.mode == "wrapped":
         target_year = args.year or now.year
-        # If running mid-December, ensure December's partial data is captured first if token is available
         if target_year == now.year and now.month == 12 and ROMM_TOKEN:
             devices = fetch_devices()
             dec_report = generate_monthly_report(target_year, 12, devices)

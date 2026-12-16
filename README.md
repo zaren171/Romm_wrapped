@@ -4,8 +4,8 @@ A lightweight Python data collector and zero-build static web viewer that turns 
 
 ## Features
 
-- **Monthly JSON Archives (`data/YYYY-MM.json`):** Fetches play sessions, registered devices, and game cover art via the RomM REST API and saves clean monthly snapshots.
-- **Device & Browser Breakdown:** Maps paired handhelds and consoles (e.g., muOS handheld, Steam Deck) by their RomM `device_id`, and automatically splits unregistered browser sessions (`device_id: null`) into **Mobile Web** vs. **Desktop Web** when RomM audit logs (`rom.player_load`) are enabled.
+- **Monthly JSON Archives (`data/YYYY-MM.json`):** Fetches play sessions (`start_time`, `end_time`, `duration_ms`), registered devices, and game cover art via the RomM REST API and saves clean monthly snapshots.
+- **Device & Browser Breakdown:** Maps paired handhelds and consoles (such as muOS handhelds or Steam Deck) by their RomM `device_id`, and classifies browser sessions (`device_id: null`) via optional `MOBILE_IPS` / `DESKTOP_IPS` mappings or `"Web Browser"`.
 - **Year-End Wrapped (`data/YYYY-wrapped.json`):** Compiles your saved monthly JSON files into an annual summary with monthly playtime trend bars, top games, platform totals, and marathon session highlights.
 - **Single Static Viewer (`index.html`):** Reads `data/manifest.json` dynamically—no HTML regeneration required when new months are added. Includes a top period switcher (`←` / dropdown / `→`), clickable monthly trend bars, and interactive per-device game filtering.
 
@@ -23,11 +23,10 @@ romm-replay/
 ## Setup
 
 ### 1. Create a RomM API Token
-In your RomM web UI, go to **Settings → API Tokens** and create a token with the following scopes:
+In your RomM web UI, go to **Settings → API Tokens** and create a token with:
 - `roms.user.read`
 - `devices.read`
 - `roms.read`
-- *(Optional)* `audit_log.read` (allows splitting browser sessions into Mobile Web vs. Desktop Web)
 
 ### 2. Install Dependencies
 ```bash
@@ -41,6 +40,9 @@ pip install -r requirements.txt
 export ROMM_URL=""
 export ROMM_TOKEN="rmm_your_client_api_token_here"
 export ROMM_DATA_DIR="./data"
+# Optional browser IP groupings if client IP is present on browser sessions:
+# export MOBILE_IPS="192.168.1.50"
+# export DESKTOP_IPS="192.168.1.10"
 ```
 
 ## Usage
@@ -49,10 +51,10 @@ export ROMM_DATA_DIR="./data"
 # Generate report for the previous calendar month (ideal for monthly cron)
 python3 romm_wrapped.py --mode monthly
 
-# Generate or refresh a specific month
-python3 romm_wrapped.py --mode monthly --month 2026-11
+# Generate or refresh a specific month (e.g. current month in December)
+python3 romm_wrapped.py --mode monthly --month 2026-12
 
-# Backfill all months of the current year up to today
+# Backfill all months of a year up to the current month
 python3 romm_wrapped.py --mode backfill --year 2026
 
 # Build the Year-End Wrapped summary from saved monthly JSONs
