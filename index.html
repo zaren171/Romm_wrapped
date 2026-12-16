@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RomM Replay</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #141923;
+    --surface-hover: #1b2230;
+    --border: #252e40;
+    --accent: #66c0f4;
+    --accent-purple: #a371f7;
+    --accent-green: #3fb950;
+    --accent-amber: #f0883e;
+    --text: #e6edf3;
+    --muted: #8b949e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top center, #162033 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 1.5rem 1rem 4rem;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* Top Navigation Bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: rgba(20, 25, 35, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.75rem; }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+    color: #0b0e14;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    letter-spacing: 0.06em;
+  }
+  .brand h1 { font-size: 1.2rem; margin: 0; letter-spacing: 0.02em; }
+  .nav-controls { display: flex; align-items: center; gap: 0.5rem; }
+  .nav-btn {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .nav-btn:hover:not(:disabled) { border-color: var(--accent); }
+  select#reportSelect {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 210px;
+  }
+
+  /* Hero Banner */
+  .hero {
+    text-align: center;
+    padding: 1.25rem 1rem 2rem;
+  }
+  .hero-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .hero h2 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    margin: 0.35rem 0;
+    background: linear-gradient(90deg, #ffffff 10%, var(--accent) 55%, var(--accent-purple) 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .kpi .val { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
+  .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Panels */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.35rem;
+    margin-bottom: 1.5rem;
+  }
+  .two-col .card { margin-bottom: 0; }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .card-header h3 { margin: 0; font-size: 1.05rem; }
+  .hint { font-size: 0.8rem; color: var(--muted); }
+
+  /* Device & Platform Bars */
+  .bar-item {
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    margin-bottom: 0.55rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .bar-item:hover { background: var(--surface-hover); }
+  .bar-item.active { background: var(--surface-hover); border-color: var(--accent); }
+  .bar-top { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 0.35rem; }
+  .bar-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+  .track { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  /* Trend Chart (Wrapped Monthly Bars) */
+  .chart-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    height: 155px;
+    padding-top: 1.5rem;
+  }
+  .chart-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+  .chart-val { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.25rem; }
+  .chart-bar {
+    width: 100%;
+    max-width: 42px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-purple));
+    border-radius: 6px 6px 2px 2px;
+    min-height: 4px;
+    transition: opacity 0.15s;
+  }
+  .chart-col:hover .chart-bar { opacity: 0.8; }
+  .chart-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; }
+
+  /* Filter Pills */
+  .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pill {
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--accent); color: #0b0e14; border-color: var(--accent); font-weight: 700; }
+
+  /* Game List */
+  .game-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .game-row:last-child { border-bottom: none; }
+  .rank { width: 28px; font-weight: 800; color: var(--muted); text-align: center; }
+  .rank.top3 { color: var(--accent); font-size: 1.05rem; }
+  .cover {
+    width: 46px;
+    height: 62px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .game-meta { flex: 1; min-width: 0; }
+  .game-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .game-details { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+  .game-stats { text-align: right; flex-shrink: 0; }
+  .game-stats strong { display: block; color: var(--accent); font-size: 1rem; }
+  .game-stats span { font-size: 0.78rem; color: var(--muted); }
+
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="topbar">
+    <div class="brand">
+      <span class="brand-badge">ROMM</span>
+      <h1>Replay</h1>
+    </div>
+    <div class="nav-controls">
+      <button id="prevBtn" class="nav-btn" title="Older report">&larr;</button>
+      <select id="reportSelect" aria-label="Select report period"></select>
+      <button id="nextBtn" class="nav-btn" title="Newer report">&rarr;</button>
+    </div>
+  </nav>
+
+  <main id="app">
+    <div class="empty-state">Loading play reports...</div>
+  </main>
+</div>
+
+<script>
+const DEVICE_COLORS = ["#66c0f4", "#a371f7", "#3fb950", "#f0883e", "#f778ba", "#79c0ff"];
+let manifest = [];
+let currentReport = null;
+let selectedDevice = "ALL";
+
+async function init() {
+  try {
+    const res = await fetch("data/manifest.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load data/manifest.json");
+    const json = await res.json();
+    manifest = json.reports || [];
+
+    if (!manifest.length) {
+      document.getElementById("app").innerHTML =
+        `<div class="empty-state">No reports found in <code>data/manifest.json</code>. Run <code>romm_wrapped.py</code> first.</div>`;
+      return;
+    }
+
+    populateSelector();
+    const hashSlug = location.hash.replace("#", "");
+    const initial = manifest.find(r => r.slug === hashSlug) || manifest[0];
+    await loadReport(initial.slug);
+  } catch (err) {
+    document.getElementById("app").innerHTML =
+      `<div class="empty-state">Error loading reports: ${err.message}<br><small>Make sure this folder is served via HTTP (not file://).</small></div>`;
+  }
+}
+
+function populateSelector() {
+  const select = document.getElementById("reportSelect");
+  select.innerHTML = "";
+
+  const wrappedGroup = document.createElement("optgroup");
+  wrappedGroup.label = "Year in Review";
+  const monthlyGroup = document.createElement("optgroup");
+  monthlyGroup.label = "Monthly Reports";
+
+  manifest.forEach(item => {
+    const opt = document.createElement("option");
+    opt.value = item.slug;
+    opt.textContent = `${item.title} (${item.total_formatted})`;
+    if (item.type === "wrapped") wrappedGroup.appendChild(opt);
+    else monthlyGroup.appendChild(opt);
+  });
+
+  if (wrappedGroup.children.length) select.appendChild(wrappedGroup);
+  if (monthlyGroup.children.length) select.appendChild(monthlyGroup);
+
+  select.addEventListener("change", e => loadReport(e.target.value));
+  document.getElementById("prevBtn").addEventListener("click", () => stepReport(1));
+  document.getElementById("nextBtn").addEventListener("click", () => stepReport(-1));
+}
+
+function stepReport(delta) {
+  const idx = manifest.findIndex(r => r.slug === currentReport?.slug);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < manifest.length) {
+    loadReport(manifest[nextIdx].slug);
+  }
+}
+
+async function loadReport(slug) {
+  const entry = manifest.find(r => r.slug === slug);
+  if (!entry) return;
+
+  const res = await fetch(entry.file, { cache: "no-store" });
+  currentReport = await res.json();
+  selectedDevice = "ALL";
+  location.hash = slug;
+
+  const select = document.getElementById("reportSelect");
+  select.value = slug;
+  const idx = manifest.findIndex(r => r.slug === slug);
+  document.getElementById("nextBtn").disabled = idx <= 0;
+  document.getElementById("prevBtn").disabled = idx >= manifest.length - 1;
+
+  renderReport();
+}
+
+function renderReport() {
+  const r = currentReport;
+  const isWrapped = r.type === "wrapped";
+
+  const deviceHtml = (r.devices || []).map((d, i) => {
+    const color = DEVICE_COLORS[i % DEVICE_COLORS.length];
+    const isActive = selectedDevice === d.device;
+    return `
+      <div class="bar-item ${isActive ? "active" : ""}" onclick="toggleDevice('${d.device.replace(/'/g, "\'")}')">
+        <div class="bar-top">
+          <strong>${d.device}</strong>
+          <span>${d.formatted_time} (${d.pct}%)</span>
+        </div>
+        <div class="track"><div class="fill" style="width:${d.pct}%; background:${color}"></div></div>
+        <div class="bar-sub">${d.sessions} sessions &bull; Top title: ${d.top_game || "N/A"}</div>
+      </div>
+    `;
+  }).join("");
+
+  const platformHtml = (r.platforms || []).slice(0, 6).map(p => `
+    <div class="bar-item" style="cursor:default">
+      <div class="bar-top">
+        <span>${p.platform}</span>
+        <span>${p.formatted_time} (${p.pct}%)</span>
+      </div>
+      <div class="track"><div class="fill" style="width:${p.pct}%; background:var(--accent-purple)"></div></div>
+    </div>
+  `).join("");
+
+  let trendSection = "";
+  if (isWrapped && r.monthly_trend?.length) {
+    const maxHours = Math.max(...r.monthly_trend.map(m => m.hours), 1);
+    const cols = r.monthly_trend.map(m => {
+      const heightPct = Math.max((m.hours / maxHours) * 100, 3);
+      return `
+        <div class="chart-col" onclick="loadReport('${m.slug}')" title="Open ${m.month} report">
+          <div class="chart-val">${m.hours}h</div>
+          <div class="chart-bar" style="height:${heightPct}%"></div>
+          <div class="chart-lbl">${m.month}</div>
+        </div>
+      `;
+    }).join("");
+    trendSection = `
+      <div class="card">
+        <div class="card-header">
+          <h3>Monthly Playtime Breakdown</h3>
+          <span class="hint">Click any month bar to jump to that month</span>
+        </div>
+        <div class="chart-wrap">${cols}</div>
+      </div>
+    `;
+  }
+
+  const pills = ["ALL", ...(r.devices || []).map(d => d.device)].map(dev => `
+    <button class="pill ${selectedDevice === dev ? "active" : ""}" onclick="toggleDevice('${dev.replace(/'/g, "\'")}')">
+      ${dev === "ALL" ? "All Devices" : dev}
+    </button>
+  `).join("");
+
+  const filteredGames = (r.games || []).filter(g =>
+    selectedDevice === "ALL" ? true : (g.devices && g.devices[selectedDevice] > 0)
+  );
+
+  const gamesHtml = filteredGames.slice(0, 15).map((g, idx) => {
+    const sec = selectedDevice === "ALL" ? g.seconds : g.devices[selectedDevice];
+    const hrs = Math.floor(sec / 3600);
+    const mins = Math.floor((sec % 3600) / 60);
+    const timeStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+    return `
+      <div class="game-row">
+        <div class="rank ${idx < 3 ? "top3" : ""}">#${idx + 1}</div>
+        <img class="cover" src="${g.cover || ""}" alt="" onerror="this.style.visibility='hidden'" />
+        <div class="game-meta">
+          <div class="game-title">${g.name}</div>
+          <div class="game-details">${g.platform} &bull; ${g.sessions} sessions &bull; Primary: ${g.primary_device}</div>
+        </div>
+        <div class="game-stats">
+          <strong>${timeStr}</strong>
+          <span>${g.pct}% of total</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const longest = r.longest_session || {};
+  const longestText = longest.seconds
+    ? `${longest.game} (${longest.formatted_time} on ${longest.device} &mdash; ${longest.date})`
+    : "No sessions recorded";
+
+  document.getElementById("app").innerHTML = `
+    <section class="hero">
+      <div class="hero-kicker">${isWrapped ? "Annual Recap" : "Monthly Summary"}</div>
+      <h2>${r.title}</h2>
+      <p>${isWrapped ? `Aggregated across ${r.months_included} months` : `Peak day of the week: ${r.peak_weekday}`}</p>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="val">${r.total_formatted}</div><div class="lbl">Total Playtime</div></div>
+      <div class="kpi"><div class="val">${r.unique_games}</div><div class="lbl">Games Played</div></div>
+      <div class="kpi"><div class="val">${r.total_sessions}</div><div class="lbl">Sessions</div></div>
+      <div class="kpi"><div class="val">${r.active_days}</div><div class="lbl">Active Days</div></div>
+    </section>
+
+    ${trendSection}
+
+    <section class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h3>Where You Played</h3>
+          <span class="hint">Click to filter games</span>
+        </div>
+        ${deviceHtml || "<p class='hint'>No device sessions recorded.</p>"}
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>Top Platforms</h3>
+          <span class="hint">By hours logged</span>
+        </div>
+        ${platformHtml || "<p class='hint'>No platform data.</p>"}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Most Played Games</h3>
+        <div class="pills">${pills}</div>
+      </div>
+      ${gamesHtml || "<p class='hint'>No games match this filter.</p>"}
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h3>Session Highlights</h3></div>
+      <p style="margin:0; font-size:0.95rem;"><strong>Longest Single Session:</strong> ${longestText}</p>
+    </section>
+  `;
+}
+
+function toggleDevice(dev) {
+  selectedDevice = (selectedDevice === dev && dev !== "ALL") ? "ALL" : dev;
+  renderReport();
+}
+
+init();
+</script>
+</body>
+</html>
