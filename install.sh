@@ -18,19 +18,48 @@ echo "=== RomM Wrapped Setup ==="
 echo "Directory: ${SCRIPT_DIR}"
 echo
 
-# 1. Check Python & requests
+# 1. Check Python & venv / resolved python3 binary
 if ! command -v python3 >/dev/null 2>&1; then
   echo "Error: python3 is required but not installed." >&2
   exit 1
 fi
 
-if ! python3 -c "import requests" >/dev/null 2>&1; then
-  echo "Warning: Python package 'requests' is not installed."
-  read -r -p "Install 'requests' now with pip3? [y/N]: " install_req
+VENV_DIR=""
+for candidate in "${SCRIPT_DIR}/.venv" "${SCRIPT_DIR}/venv" "${VIRTUAL_ENV:-}"; do
+  if [[ -n "$candidate" && -x "${candidate}/bin/python3" ]]; then
+    VENV_DIR="$candidate"
+    break
+  fi
+done
+
+if [[ -z "$VENV_DIR" ]]; then
+  read -r -p "No virtual environment found. Create a .venv in ${SCRIPT_DIR}? [Y/n]: " create_venv
+  if [[ ! "$create_venv" =~ ^[Nn]$ ]]; then
+    VENV_DIR="${SCRIPT_DIR}/.venv"
+    echo "Creating virtual environment at ${VENV_DIR}..."
+    python3 -m venv "$VENV_DIR"
+  fi
+fi
+
+if [[ -n "$VENV_DIR" ]]; then
+  # shellcheck disable=SC1091
+  source "${VENV_DIR}/bin/activate"
+fi
+
+PYTHON_BIN="$(which python3)"
+echo "Using Python interpreter: ${PYTHON_BIN}"
+
+if ! "$PYTHON_BIN" -c "import requests" >/dev/null 2>&1; then
+  echo "Warning: Python package 'requests' is not installed in ${PYTHON_BIN}."
+  read -r -p "Install 'requests' now using '${PYTHON_BIN} -m pip'? [y/N]: " install_req
   if [[ "$install_req" =~ ^[Yy]$ ]]; then
-    pip3 install --user requests
+    if [[ -n "$VENV_DIR" ]]; then
+      "$PYTHON_BIN" -m pip install requests
+    else
+      "$PYTHON_BIN" -m pip install --user requests
+    fi
   else
-    echo "Please install 'requests' before running romm_wrapped.py."
+    echo "Please install 'requests' for ${PYTHON_BIN} before running romm_wrapped.py."
   fi
 fi
 
@@ -111,14 +140,22 @@ fi
 
 # 3. Write .env file
 {
-  printf 'ROMM_URL="%s"\n' "$ROMM_URL"
-  printf 'ROMM_TOKEN="%s"\n' "$ROMM_TOKEN"
-  printf 'ROMM_DATA_DIR="%s"\n' "$ROMM_DATA_DIR"
-  [[ -n "${MOBILE_IPS:-}" ]] && printf 'MOBILE_IPS="%s"\n' "$MOBILE_IPS"
-  [[ -n "${DESKTOP_IPS:-}" ]] && printf 'DESKTOP_IPS="%s"\n' "$DESKTOP_IPS"
-  [[ -n "${RA_USER:-}" ]] && printf 'RA_USER="%s"\n' "$RA_USER"
-  [[ -n "${RA_API_KEY:-}" ]] && printf 'RA_API_KEY="%s"\n' "$RA_API_KEY"
-  [[ -n "${RA_API_BASE:-}" ]] && printf 'RA_API_BASE="%s"\n' "$RA_API_BASE"
+  printf 'ROMM_URL="%s"
+' "$ROMM_URL"
+  printf 'ROMM_TOKEN="%s"
+' "$ROMM_TOKEN"
+  printf 'ROMM_DATA_DIR="%s"
+' "$ROMM_DATA_DIR"
+  [[ -n "${MOBILE_IPS:-}" ]] && printf 'MOBILE_IPS="%s"
+' "$MOBILE_IPS"
+  [[ -n "${DESKTOP_IPS:-}" ]] && printf 'DESKTOP_IPS="%s"
+' "$DESKTOP_IPS"
+  [[ -n "${RA_USER:-}" ]] && printf 'RA_USER="%s"
+' "$RA_USER"
+  [[ -n "${RA_API_KEY:-}" ]] && printf 'RA_API_KEY="%s"
+' "$RA_API_KEY"
+  [[ -n "${RA_API_BASE:-}" ]] && printf 'RA_API_BASE="%s"
+' "$RA_API_BASE"
 } > "$ENV_FILE"
 
 chmod 600 "$ENV_FILE"
@@ -132,19 +169,23 @@ if [[ ! "$install_cron" =~ ^[Nn]$ ]]; then
   if ! command -v crontab >/dev/null 2>&1; then
     echo "Warning: 'crontab' command not found. Skipping cron setup."
   else
-    MONTHLY_CMD="0 3 1 * * /bin/bash -c 'set -a && source \"${ENV_FILE}\" && set +a && python3 \"${PY_SCRIPT}\" --mode monthly >> \"${LOG_FILE}\" 2>&1' # romm-wrapped-monthly"
-    WRAPPED_CMD="15 3 1 1 * /bin/bash -c 'set -a && source \"${ENV_FILE}\" && set +a && python3 \"${PY_SCRIPT}\" --mode wrapped --year \$(date -d \"yesterday\" +\%Y) >> \"${LOG_FILE}\" 2>&1' # romm-wrapped-yearly"
+    MONTHLY_CMD="0 3 1 * * /bin/bash -c 'set -a && source "${ENV_FILE}" && set +a && "${PYTHON_BIN}" "${PY_SCRIPT}" --mode monthly >> "${LOG_FILE}" 2>&1' # romm-wrapped-monthly"
+    WRAPPED_CMD="15 3 1 1 * /bin/bash -c 'set -a && source "${ENV_FILE}" && set +a && "${PYTHON_BIN}" "${PY_SCRIPT}" --mode wrapped --year \$(date -d "yesterday" +\%Y) >> "${LOG_FILE}" 2>&1' # romm-wrapped-wrapped"
 
     existing_cron="$(crontab -l 2>/dev/null || true)"
-    cleaned_cron="$(printf '%s\n' "$existing_cron" | grep -v '# romm-replay-monthly' | grep -v '# romm-replay-wrapped' | grep -v '# romm-wrapped-monthly' | grep -v '# romm-wrapped-yearly' || true)"
+    cleaned_cron="$(printf '%s
+' "$existing_cron" | grep -v '# romm-wrapped-monthly' | grep -v '# romm-wrapped-wrapped' || true)"
 
     {
-      [[ -n "$cleaned_cron" ]] && printf '%s\n' "$cleaned_cron"
-      printf '%s\n' "$MONTHLY_CMD"
-      printf '%s\n' "$WRAPPED_CMD"
+      [[ -n "$cleaned_cron" ]] && printf '%s
+' "$cleaned_cron"
+      printf '%s
+' "$MONTHLY_CMD"
+      printf '%s
+' "$WRAPPED_CMD"
     } | crontab -
 
-    echo "Installed crontab entries:"
+    echo "Installed crontab entries using ${PYTHON_BIN}:"
     echo "  - Monthly report: 3:00 AM on the 1st of every month"
     echo "  - Yearly wrapped: 3:15 AM on January 1st"
     echo "Logs will be written to: ${LOG_FILE}"
@@ -165,11 +206,11 @@ if [[ "$run_backfill" =~ ^[Yy]$ ]]; then
   set +a
 
   echo "Running backfill for ${target_year}..."
-  python3 "$PY_SCRIPT" --mode backfill --year "$target_year"
+  "$PYTHON_BIN" "$PY_SCRIPT" --mode backfill --year "$target_year"
   echo "Building wrapped summary for ${target_year}..."
-  python3 "$PY_SCRIPT" --mode wrapped --year "$target_year"
+  "$PYTHON_BIN" "$PY_SCRIPT" --mode wrapped --year "$target_year"
   echo "Backfill and wrapped summary complete!"
 fi
 
 echo
-echo "Setup complete! You can now serve ${SCRIPT_DIR} over HTTP (e.g. 'python3 -m http.server 8080')."
+echo "Setup complete! You can now serve ${SCRIPT_DIR} over HTTP (e.g. '${PYTHON_BIN} -m http.server 8080')."
