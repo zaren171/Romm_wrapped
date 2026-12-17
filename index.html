@@ -304,33 +304,153 @@
   .track { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
   .fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
+  .trend-card {
+    position: relative;
+    overflow: visible;
+  }
   .chart-wrap {
+    position: relative;
     display: flex;
     align-items: flex-end;
-    gap: 0.5rem;
-    height: 220px;
-    padding-top: 1.75rem;
+    gap: 0.55rem;
+    height: 280px;
+    padding-top: 2rem;
   }
   .chart-col {
+    position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100%;
     justify-content: flex-end;
-    cursor: pointer;
+    cursor: default;
+    min-width: 0;
   }
-  .chart-val { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.25rem; }
-  .chart-bar {
+  .chart-val {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    white-space: nowrap;
+  }
+  .chart-stack {
     width: 100%;
-    max-width: 42px;
-    background: linear-gradient(180deg, var(--accent), var(--accent-purple));
-    border-radius: 6px 6px 2px 2px;
+    max-width: 48px;
     min-height: 4px;
-    transition: opacity 0.15s;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+    border-radius: 7px 7px 3px 3px;
+    background: rgba(11, 14, 20, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .chart-col:hover .chart-bar { opacity: 0.8; }
-  .chart-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; }
+  .chart-col:hover .chart-stack {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .chart-seg {
+    width: 100%;
+    min-height: 2px;
+    transition: opacity 0.14s ease, filter 0.14s ease;
+  }
+  .chart-seg.dimmed {
+    opacity: 0.38;
+  }
+  .chart-seg.highlighted {
+    filter: brightness(1.18);
+  }
+  .chart-lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    white-space: nowrap;
+  }
+  .steam-tooltip {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    display: none;
+    width: 310px;
+    max-width: calc(100vw - 24px);
+    background: rgba(24, 30, 42, 0.97);
+    backdrop-filter: blur(12px);
+    border: 1px solid #3a4760;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    font-size: 0.82rem;
+  }
+  .steam-tt-head {
+    background: rgba(13, 17, 25, 0.85);
+    padding: 0.55rem 0.75rem;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .steam-tt-sub {
+    padding: 0.32rem 0.75rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .steam-tt-body {
+    display: flex;
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+    align-items: flex-start;
+  }
+  .steam-tt-cover {
+    width: 52px;
+    height: 70px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .steam-tt-list {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+  .steam-tt-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    line-height: 1.25;
+    padding: 0.14rem 0.25rem;
+    border-radius: 4px;
+  }
+  .steam-tt-row.active {
+    background: rgba(102, 192, 244, 0.16);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .steam-tt-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .steam-tt-gname {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .steam-tt-gpct {
+    color: var(--muted);
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+  .steam-tt-row.active .steam-tt-gpct {
+    color: var(--accent);
+  }
 
   .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .pill {
@@ -406,6 +526,26 @@
     background: rgba(163, 113, 247, 0.16);
     color: var(--accent-purple);
   }
+  .ach-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .ach-link:hover {
+    transform: translateY(-2px);
+  }
+  .ach-link:hover .spot-badge {
+    border-color: var(--accent);
+  }
+  .ra-game-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
   .ach-complete {
     background: rgba(63, 185, 80, 0.18);
     color: var(--accent-green);
@@ -430,6 +570,7 @@
   <main id="app">
     <div class="empty-state">Loading play reports...</div>
   </main>
+  <div id="steamTooltip" class="steam-tooltip" role="tooltip"></div>
 </div>
 
 <script>
@@ -495,6 +636,7 @@ function stepReport(delta) {
 }
 
 async function loadReport(slug) {
+  hideSteamTooltip();
   const entry = manifest.find(r => r.slug === slug);
   if (!entry) return;
 
@@ -564,11 +706,14 @@ function renderTop5Spotlights(report) {
       const shown = achs.slice(0, 8);
       const extraCount = Math.max(earnedYear - shown.length, achs.length - shown.length, 0);
 
-      const badgesHtml = shown.map(a =>
-        a.badge_url
-          ? `<img class="spot-badge" src="${a.badge_url}" alt="${a.title || "Achievement"}" title="${a.title || "Achievement"}${a.points ? ` (${a.points} pts)` : ""}" loading="lazy" onerror="this.style.display='none'" />`
-          : ""
-      ).join("");
+      const badgesHtml = shown.map(a => {
+        if (!a.badge_url) return "";
+        const label = `${a.title || "Achievement"}${a.points ? ` (${a.points} pts)` : ""}`;
+        const img = `<img class="spot-badge" src="${a.badge_url}" alt="${label}" title="${label}" loading="lazy" onerror="this.closest('.ach-link, .spot-badge').style.display='none'" />`;
+        return a.id
+          ? `<a class="ach-link" href="https://retroachievements.org/achievement/${a.id}" target="_blank" rel="noopener noreferrer" title="View on RetroAchievements: ${label}">${img}</a>`
+          : img;
+      }).join("");
 
       achRowHtml = `
         <div class="spot-ach-row">
@@ -613,7 +758,7 @@ function renderTop5Spotlights(report) {
   `;
 }
 
-function renderWrappedAchievements(ra) {
+function renderWrappedAchievements(ra, games = []) {
   if (!ra || !ra.ra_enabled_games) return "";
 
   const earnedCount = Number(ra.achievements_earned || 0);
@@ -628,14 +773,34 @@ function renderWrappedAchievements(ra) {
       ).join(" ")
     : `<span class="hint">None completed this year</span>`;
 
+  const gameByRomId = new Map((games || []).map(g => [Number(g.rom_id), g]));
+
   const gameProgressHtml = (ra.games_with_achievements || []).slice(0, 6).map(g => {
     const yearLabel = g.earned_in_period > 0 ? `+${g.earned_in_period} this year &bull; ` : "";
+    const fullGame = gameByRomId.get(Number(g.rom_id));
+    const achs = (fullGame && fullGame.ra && Array.isArray(fullGame.ra.earned_achievements))
+      ? fullGame.ra.earned_achievements
+      : [];
+
+    const badgesHtml = achs.filter(a => a && a.badge_url).map(a => {
+      const label = `${a.title || "Achievement"}${a.points ? ` (${a.points} pts)` : ""}`;
+      const img = `<img class="spot-badge" src="${a.badge_url}" alt="${label}" title="${label}" loading="lazy" onerror="this.closest('.ach-link, .spot-badge').style.display='none'" />`;
+      return a.id
+        ? `<a class="ach-link" href="https://retroachievements.org/achievement/${a.id}" target="_blank" rel="noopener noreferrer" title="View on RetroAchievements: ${label}">${img}</a>`
+        : img;
+    }).join("");
+
+    const badgesBlock = badgesHtml
+      ? `<div class="ra-game-badges">${badgesHtml}</div>`
+      : "";
+
     return `
       <div class="bar-item" style="cursor:default">
         <div class="bar-top">
           <span><strong>${g.name}</strong> <span class="hint">(${g.platform})</span></span>
           <span>${yearLabel}${g.unlocked_all_time}/${g.total_achievements} total</span>
         </div>
+        ${badgesBlock}
       </div>
     `;
   }).join("");
@@ -652,6 +817,7 @@ function renderWrappedAchievements(ra) {
 }
 
 function renderReport() {
+  hideSteamTooltip();
   const r = currentReport;
   const isWrapped = r.type === "wrapped";
   const unlockedCount = getAchievementsUnlockedCount(r);
@@ -694,24 +860,124 @@ function renderReport() {
 
   let trendSection = "";
   if (isWrapped && r.monthly_trend?.length) {
-    const maxHours = Math.max(...r.monthly_trend.map(m => m.hours), 1);
-    const cols = r.monthly_trend.map(m => {
-      const heightPct = Math.max((m.hours / maxHours) * 100, 3);
+    const TOP10_COLORS = [
+      "#57b862",
+      "#d96b6b",
+      "#419ec7",
+      "#8b5cf6",
+      "#e09132",
+      "#38bdf8",
+      "#ec4899",
+      "#14b8a6",
+      "#eab308",
+      "#818cf8",
+    ];
+    const OTHER_COLOR = "#7c8b99";
+
+    const gameLookup = new Map((r.games || []).map(g => [Number(g.rom_id), g]));
+    const top10Ids = (r.games || []).slice(0, 10).map(g => Number(g.rom_id));
+    const colorByRom = new Map();
+    top10Ids.forEach((rid, idx) => {
+      colorByRom.set(rid, TOP10_COLORS[idx % TOP10_COLORS.length]);
+    });
+
+    const yearTotalSec = Math.max(Number(r.total_seconds || 0), 1);
+    const maxMonthSec = Math.max(...r.monthly_trend.map(m => Number(m.seconds || 0)), 1);
+
+    const cols = r.monthly_trend.map((m, mIdx) => {
+      const mSec = Number(m.seconds || 0);
+      const heightPct = mSec > 0 ? Math.max((mSec / maxMonthSec) * 100, 4) : 2;
+      const yearSharePct = ((mSec / yearTotalSec) * 100).toFixed(0);
+
+      // Build month slices from m.games if present, else fallback to single bar
+      const rawGames = Array.isArray(m.games) && m.games.length
+        ? m.games
+        : (mSec > 0 ? [{ rom_id: -1, seconds: mSec }] : []);
+
+      const grouped = new Map();
+      let otherSec = 0;
+      for (const item of rawGames) {
+        const rid = Number(item.rom_id);
+        const gSec = Number(item.seconds || 0);
+        if (gSec <= 0) continue;
+        if (colorByRom.has(rid)) {
+          grouped.set(rid, (grouped.get(rid) || 0) + gSec);
+        } else {
+          otherSec += gSec;
+        }
+      }
+
+      const slices = [];
+      for (const [rid, gSec] of Array.from(grouped.entries()).sort((a, b) => b[1] - a[1])) {
+        const gMeta = gameLookup.get(rid) || { name: `Game #${rid}`, cover: "" };
+        slices.push({
+          key: `rom-${rid}`,
+          romId: rid,
+          name: gMeta.name,
+          cover: gMeta.cover || "",
+          seconds: gSec,
+          pctOfMonth: mSec > 0 ? Math.round((gSec / mSec) * 100) : 0,
+          color: colorByRom.get(rid),
+          isOther: false,
+        });
+      }
+      if (otherSec > 0) {
+        slices.push({
+          key: "other",
+          romId: null,
+          name: "Other games",
+          cover: "",
+          seconds: otherSec,
+          pctOfMonth: mSec > 0 ? Math.round((otherSec / mSec) * 100) : 0,
+          color: OTHER_COLOR,
+          isOther: true,
+        });
+      }
+
+      const segsHtml = slices.length
+        ? slices.map((sl, sIdx) => {
+            const segShare = mSec > 0 ? (sl.seconds / mSec) * 100 : 0;
+            return `<div
+              class="chart-seg"
+              data-month-idx="${mIdx}"
+              data-seg-idx="${sIdx}"
+              style="height:${segShare}%; background:${sl.color};"
+              onpointerenter="handleSegPointerEnter(event, ${mIdx}, ${sIdx})"
+              onpointermove="handleSegPointerMove(event)"
+              onpointerleave="handleSegPointerLeave(event)"
+            ></div>`;
+          }).join("")
+        : `<div class="chart-seg" style="height:100%; background:rgba(124,139,153,0.22);"></div>`;
+
+      // Store slice metadata on window for tooltip rendering
+      window.__steamMonthSlices = window.__steamMonthSlices || [];
+      window.__steamMonthSlices[mIdx] = {
+        monthLabel: `${m.month} ${r.year}`,
+        yearSharePct,
+        hoursLabel: `${m.hours}h`,
+        slices,
+      };
+
       return `
-        <div class="chart-col" onclick="loadReport('${m.slug}')" title="Open ${m.month} report">
+        <div
+          class="chart-col"
+          onmouseleave="hideSteamTooltip()"
+          title="${m.month} (${m.hours}h)"
+        >
           <div class="chart-val">${m.hours}h</div>
-          <div class="chart-bar" style="height:${heightPct}%"></div>
+          <div class="chart-stack" style="height:${heightPct}%">${segsHtml}</div>
           <div class="chart-lbl">${m.month}</div>
         </div>
       `;
     }).join("");
+
     trendSection = `
-      <div class="card">
+      <div class="card trend-card">
         <div class="card-header">
-          <h3>Monthly Playtime Breakdown</h3>
-          <span class="hint">Click any month bar to jump to that month</span>
+          <h3>Your Playtime by Month</h3>
+          <span class="hint">Top 10 games colored &bull; Hover or tap segments to inspect</span>
         </div>
-        <div class="chart-wrap">${cols}</div>
+        <div class="chart-wrap" id="steamMonthlyChart">${cols}</div>
       </div>
     `;
   }
@@ -771,7 +1037,7 @@ function renderReport() {
     ? `${longest.game} (${longest.formatted_time} on ${longest.device} &mdash; ${longest.date})`
     : "No sessions recorded";
 
-  const raSection = isWrapped ? renderWrappedAchievements(r.ra_summary) : "";
+  const raSection = isWrapped ? renderWrappedAchievements(r.ra_summary, r.games) : "";
 
   document.getElementById("app").innerHTML = `
     <section class="hero">
@@ -829,6 +1095,160 @@ function toggleDevice(dev) {
   renderReport();
 }
 
+
+let activeTooltipTouchState = null;
+
+function getClientCoords(evt) {
+  if (!evt) return { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4 };
+  if (evt.touches && evt.touches.length) {
+    return { x: evt.touches[0].clientX, y: evt.touches[0].clientY };
+  }
+  if (evt.changedTouches && evt.changedTouches.length) {
+    return { x: evt.changedTouches[0].clientX, y: evt.changedTouches[0].clientY };
+  }
+  if (typeof evt.clientX === "number" && typeof evt.clientY === "number") {
+    return { x: evt.clientX, y: evt.clientY };
+  }
+  return { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4 };
+}
+
+function handleSegPointerEnter(evt, monthIdx, activeSegIdx) {
+  if (evt && evt.pointerType === "touch") {
+    // On touch devices, first tap opens/updates tooltip; tapping again or tapping outside dismisses
+    const sameSegment =
+      activeTooltipTouchState &&
+      activeTooltipTouchState.monthIdx === monthIdx &&
+      activeTooltipTouchState.segIdx === activeSegIdx &&
+      document.getElementById("steamTooltip")?.style.display === "block";
+
+    if (sameSegment) {
+      hideSteamTooltip();
+      return;
+    }
+    evt.stopPropagation();
+    activeTooltipTouchState = { monthIdx, segIdx: activeSegIdx };
+    showSteamTooltip(evt, monthIdx, activeSegIdx);
+    return;
+  }
+  showSteamTooltip(evt, monthIdx, activeSegIdx);
+}
+
+function handleSegPointerMove(evt) {
+  if (evt && evt.pointerType === "touch") return;
+  moveSteamTooltip(evt);
+}
+
+function handleSegPointerLeave(evt) {
+  if (evt && evt.pointerType === "touch") return;
+  hideSteamTooltip();
+}
+
+function showSteamTooltip(evt, monthIdx, activeSegIdx) {
+  if (evt) evt.stopPropagation();
+  const data = (window.__steamMonthSlices || [])[monthIdx];
+  if (!data || !data.slices.length) return;
+
+  const tt = document.getElementById("steamTooltip");
+  if (!tt) return;
+
+  // Highlight hovered segment and dim others in that month stack
+  const allStacks = document.querySelectorAll(".chart-stack");
+  const stackEl = allStacks[monthIdx] || null;
+  if (stackEl) {
+    stackEl.querySelectorAll(".chart-seg").forEach((el, idx) => {
+      el.classList.remove("highlighted", "dimmed");
+      if (idx === activeSegIdx) el.classList.add("highlighted");
+      else el.classList.add("dimmed");
+    });
+  }
+
+  const activeSlice = data.slices[activeSegIdx] || data.slices[0];
+  const coverSrc = activeSlice.cover || "";
+  const coverHtml = coverSrc
+    ? `<img class="steam-tt-cover" src="${coverSrc}" alt="" onerror="this.style.display='none'" />`
+    : `<div class="steam-tt-cover" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.7rem;">${data.hoursLabel}</div>`;
+
+  const rowsHtml = data.slices.slice(0, 6).map((sl, idx) => {
+    const isAct = idx === activeSegIdx;
+    return `
+      <div class="steam-tt-row ${isAct ? "active" : ""}">
+        <span class="steam-tt-dot" style="background:${sl.color}"></span>
+        <span class="steam-tt-gname" title="${sl.name}">${sl.name}</span>
+        <span class="steam-tt-gpct">${sl.pctOfMonth}%</span>
+      </div>
+    `;
+  }).join("");
+
+  tt.innerHTML = `
+    <div class="steam-tt-head">${data.yearSharePct}% of this year's playtime was in ${data.monthLabel}</div>
+    <div class="steam-tt-sub">Of that time (${data.hoursLabel}):</div>
+    <div class="steam-tt-body">
+      ${coverHtml}
+      <div class="steam-tt-list">${rowsHtml}</div>
+    </div>
+  `;
+
+  tt.style.display = "block";
+  moveSteamTooltip(evt);
+}
+
+function moveSteamTooltip(evt) {
+  const tt = document.getElementById("steamTooltip");
+  if (!tt || tt.style.display === "none") return;
+  const { x, y } = getClientCoords(evt);
+  const pad = 14;
+  const rect = tt.getBoundingClientRect();
+
+  // On narrow screens, center tooltip comfortably near top/bottom of viewport
+  if (window.innerWidth <= 600) {
+    const left = Math.max(12, (window.innerWidth - rect.width) / 2);
+    const top = y > window.innerHeight * 0.55
+      ? Math.max(12, y - rect.height - 20)
+      : Math.min(window.innerHeight - rect.height - 12, y + 20);
+    tt.style.left = `${left}px`;
+    tt.style.top = `${Math.max(12, top)}px`;
+    return;
+  }
+
+  let left = x + pad;
+  let top = y - rect.height * 0.45;
+
+  if (left + rect.width > window.innerWidth - 12) {
+    left = x - rect.width - pad;
+  }
+  if (top < 12) top = 12;
+  if (top + rect.height > window.innerHeight - 12) {
+    top = window.innerHeight - rect.height - 12;
+  }
+  tt.style.left = `${Math.max(12, left)}px`;
+  tt.style.top = `${top}px`;
+}
+
+function hideSteamTooltip() {
+  activeTooltipTouchState = null;
+  const tt = document.getElementById("steamTooltip");
+  if (tt) tt.style.display = "none";
+  document.querySelectorAll(".chart-seg").forEach(el => {
+    el.classList.remove("highlighted", "dimmed");
+  });
+}
+
+document.addEventListener("pointerdown", evt => {
+  const tt = document.getElementById("steamTooltip");
+  if (!tt || tt.style.display === "none") return;
+  if (tt.contains(evt.target)) return;
+  if (evt.target && evt.target.closest && evt.target.closest(".chart-seg")) return;
+  hideSteamTooltip();
+}, true);
+
+document.addEventListener("scroll", () => {
+  if (activeTooltipTouchState) hideSteamTooltip();
+}, { passive: true });
+
+window.addEventListener("hashchange", hideSteamTooltip);
+document.addEventListener("keydown", evt => {
+  if (evt.key === "Escape") hideSteamTooltip();
+});
 init();
 </script>
 </body>

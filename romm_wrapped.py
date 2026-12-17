@@ -639,14 +639,11 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
 
         month_num = int(mdata.get("month", 1))
         months_seen_nums.append(month_num)
-        monthly_trend.append({
-            "slug": mdata.get("slug"),
-            "month_num": month_num,
-            "month": calendar.month_abbr[month_num],
-            "seconds": m_sec,
-            "hours": round(m_sec / 3600, 1),
-            "formatted_time": format_duration(m_sec),
-        })
+        month_game_secs: dict[int, int] = defaultdict(int)
+        for g in mdata.get("games", []):
+            g_sec = int(g.get("seconds") or 0)
+            if g_sec > 0:
+                month_game_secs[int(g["rom_id"])] += g_sec
 
         for d in mdata.get("devices", []):
             dev = d["device"]
@@ -702,6 +699,20 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         ls = mdata.get("longest_session", {})
         if ls.get("seconds", 0) > longest_session["seconds"]:
             longest_session = ls
+
+        sorted_m_games = [
+            {"rom_id": rid, "seconds": sec}
+            for rid, sec in sorted(month_game_secs.items(), key=lambda x: x[1], reverse=True)
+        ]
+        monthly_trend.append({
+            "slug": mdata.get("slug"),
+            "month_num": month_num,
+            "month": calendar.month_abbr[month_num],
+            "seconds": m_sec,
+            "hours": round(m_sec / 3600, 1),
+            "formatted_time": format_duration(m_sec),
+            "games": sorted_m_games,
+        })
 
     device_list = []
     for dev, ddata in sorted(by_device.items(), key=lambda x: x[1]["seconds"], reverse=True):
