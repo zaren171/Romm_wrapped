@@ -107,7 +107,158 @@
     text-align: center;
   }
   .kpi .val { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
+  .kpi .val.ra-val { color: var(--accent-purple); }
   .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi .sub-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* Steam-style Top 5 Spotlight Cards */
+  .spotlight-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1.75rem 0 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .spotlight-card {
+    background: linear-gradient(145deg, rgba(25, 34, 52, 0.95), rgba(16, 21, 31, 0.95));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.6rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .spotlight-top {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    margin-bottom: 1.15rem;
+  }
+  .spotlight-cover {
+    width: 92px;
+    height: 124px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .spotlight-info { flex: 1; min-width: 0; }
+  .spotlight-rank {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .spotlight-title {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    line-height: 1.15;
+  }
+  .spotlight-platform {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 0.3rem 0 0.85rem;
+  }
+  .spotlight-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+  }
+  .spot-stat strong {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .spot-stat span {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .spot-chart-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+  .spot-chart {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.45rem;
+    align-items: end;
+    height: 150px;
+    background: rgba(11, 14, 20, 0.55);
+    border: 1px solid rgba(37, 46, 64, 0.7);
+    border-radius: 12px;
+    padding: 1rem 0.75rem 0.55rem;
+  }
+  .spot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+  }
+  .spot-bar {
+    width: 100%;
+    max-width: 32px;
+    min-height: 4px;
+    border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-purple));
+  }
+  .spot-bar.zero {
+    background: rgba(139, 148, 158, 0.18);
+    min-height: 2px;
+  }
+  .spot-lbl {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .spot-ach-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.9rem;
+    margin-top: 0.95rem;
+  }
+  .spot-ach-summary {
+    font-size: 0.88rem;
+  }
+  .spot-ach-summary strong { color: var(--accent-purple); }
+  .spot-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .spot-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    object-fit: cover;
+  }
+  .spot-badge-more {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 0 0.35rem;
+  }
+  @media (max-width: 600px) {
+    .spotlight-top { gap: 0.9rem; }
+    .spotlight-cover { width: 70px; height: 94px; }
+    .spot-chart { height: 125px; gap: 0.25rem; padding: 0.75rem 0.4rem 0.45rem; }
+    .spot-lbl { font-size: 0.58rem; }
+  }
 
   .two-col {
     display: grid;
@@ -157,8 +308,8 @@
     display: flex;
     align-items: flex-end;
     gap: 0.5rem;
-    height: 155px;
-    padding-top: 1.5rem;
+    height: 220px;
+    padding-top: 1.75rem;
   }
   .chart-col {
     flex: 1;
@@ -361,6 +512,107 @@ async function loadReport(slug) {
   renderReport();
 }
 
+function getAchievementsUnlockedCount(report) {
+  if (!report || !report.ra_summary || !report.ra_summary.ra_enabled_games) return null;
+  if (report.ra_summary.achievements_earned !== undefined && report.ra_summary.achievements_earned !== null) {
+    return Number(report.ra_summary.achievements_earned);
+  }
+  const games = report.games || [];
+  let sum = 0;
+  let found = false;
+  for (const g of games) {
+    if (g.ra && g.ra.earned_this_year !== undefined) {
+      sum += Number(g.ra.earned_this_year || 0);
+      found = true;
+    } else if (g.ra && g.ra.earned_this_month !== undefined) {
+      sum += Number(g.ra.earned_this_month || 0);
+      found = true;
+    }
+  }
+  return found ? sum : null;
+}
+
+function renderTop5Spotlights(report) {
+  const top5 = (report.games || []).slice(0, 5);
+  if (!top5.length) return "";
+
+  const cards = top5.map((g, idx) => {
+    const streakVal = g.longest_streak ? `${g.longest_streak} ${g.longest_streak === 1 ? "day" : "days"}` : "—";
+    const months = g.monthly_playtime || [];
+    const maxSec = Math.max(...months.map(m => m.seconds || 0), 1);
+
+    const chartHtml = months.length ? `
+      <div class="spot-chart-label">Monthly Playtime (${report.year})</div>
+      <div class="spot-chart">
+        ${months.map(m => {
+          const isZero = !m.seconds;
+          const heightPct = isZero ? 3 : Math.max((m.seconds / maxSec) * 100, 12);
+          return `
+            <div class="spot-col" title="${m.month}: ${m.formatted_time}">
+              <div class="spot-bar ${isZero ? "zero" : ""}" style="height:${heightPct}%"></div>
+              <div class="spot-lbl">${m.month.charAt(0)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    ` : "";
+
+    let achRowHtml = "";
+    if (g.ra && g.ra.total_achievements > 0) {
+      const earnedYear = Number(g.ra.earned_this_year || 0);
+      const achs = g.ra.earned_achievements || [];
+      const shown = achs.slice(0, 8);
+      const extraCount = Math.max(earnedYear - shown.length, achs.length - shown.length, 0);
+
+      const badgesHtml = shown.map(a =>
+        a.badge_url
+          ? `<img class="spot-badge" src="${a.badge_url}" alt="${a.title || "Achievement"}" title="${a.title || "Achievement"}${a.points ? ` (${a.points} pts)` : ""}" loading="lazy" onerror="this.style.display='none'" />`
+          : ""
+      ).join("");
+
+      achRowHtml = `
+        <div class="spot-ach-row">
+          <div class="spot-ach-summary">
+            Unlocked <strong>${earnedYear}</strong> ${earnedYear === 1 ? "achievement" : "achievements"} this year
+            <span class="hint">&bull; ${g.ra.total_unlocked_all_time}/${g.ra.total_achievements} total</span>
+          </div>
+          ${badgesHtml ? `<div class="spot-badges">${badgesHtml}${extraCount > 0 ? `<span class="spot-badge-more">+${extraCount} more</span>` : ""}</div>` : ""}
+        </div>
+      `;
+    }
+
+    return `
+      <article class="spotlight-card">
+        <div class="spotlight-top">
+          <img class="spotlight-cover" src="${g.cover || ""}" alt="" onerror="this.style.visibility='hidden'" />
+          <div class="spotlight-info">
+            <div class="spotlight-rank">#${idx + 1} Most Played</div>
+            <h3 class="spotlight-title">${g.name}</h3>
+            <div class="spotlight-platform">${g.platform} &bull; ${g.formatted_time}</div>
+            <div class="spotlight-stats">
+              <div class="spot-stat"><strong>${g.pct}%</strong><span>Of Total Time</span></div>
+              <div class="spot-stat"><strong>${g.sessions}</strong><span>Sessions</span></div>
+              <div class="spot-stat"><strong>${streakVal}</strong><span>Longest Streak</span></div>
+            </div>
+          </div>
+        </div>
+        ${chartHtml}
+        ${achRowHtml}
+      </article>
+    `;
+  }).join("");
+
+  return `
+    <section>
+      <div class="spotlight-section-title">
+        <span>Top 5 Games of ${report.year}</span>
+        <span class="hint">Monthly playtime &amp; highlights</span>
+      </div>
+      ${cards}
+    </section>
+  `;
+}
+
 function renderWrappedAchievements(ra) {
   if (!ra || !ra.ra_enabled_games) return "";
 
@@ -402,6 +654,18 @@ function renderWrappedAchievements(ra) {
 function renderReport() {
   const r = currentReport;
   const isWrapped = r.type === "wrapped";
+  const unlockedCount = getAchievementsUnlockedCount(r);
+  const ptsCount = unlockedCount !== null ? Number(r.ra_summary?.points_earned || 0) : 0;
+
+  const achievementsKpiHtml = unlockedCount !== null ? `
+    <div class="kpi">
+      <div class="val ra-val">${unlockedCount}</div>
+      <div class="lbl">Achievements Unlocked</div>
+      ${ptsCount > 0 ? `<div class="sub-lbl">${ptsCount} pts</div>` : ""}
+    </div>
+  ` : "";
+
+  const spotlightsSection = isWrapped ? renderTop5Spotlights(r) : "";
 
   const deviceHtml = (r.devices || []).map((d, i) => {
     const color = DEVICE_COLORS[i % DEVICE_COLORS.length];
@@ -521,8 +785,10 @@ function renderReport() {
       <div class="kpi"><div class="val">${r.unique_games}</div><div class="lbl">Games Played</div></div>
       <div class="kpi"><div class="val">${r.total_sessions}</div><div class="lbl">Sessions</div></div>
       <div class="kpi"><div class="val">${r.active_days}</div><div class="lbl">Active Days</div></div>
+      ${achievementsKpiHtml}
     </section>
 
+    ${spotlightsSection}
     ${trendSection}
     ${raSection}
 
