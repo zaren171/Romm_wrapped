@@ -28,7 +28,7 @@ from typing import Any
 import requests
 
 # --- CONFIGURATION (Override via Environment Variables) ---
-ROMM_URL = os.getenv("ROMM_URL", "").rstrip("/")
+ROMM_URL = os.getenv("ROMM_URL", "").strip().rstrip("/")
 ROMM_TOKEN = os.getenv("ROMM_TOKEN", "")
 DATA_DIR = Path(os.getenv("ROMM_DATA_DIR", "./data"))
 MOBILE_IPS = {ip.strip() for ip in os.getenv("MOBILE_IPS", "").split(",") if ip.strip()}
@@ -50,7 +50,10 @@ def ra_enabled() -> bool:
     return bool(RA_USER and RA_API_KEY)
 
 
-def require_token() -> None:
+def require_romm_config() -> None:
+    if not ROMM_URL:
+        print("Error: ROMM_URL environment variable is not set.", file=sys.stderr)
+        sys.exit(1)
     if not ROMM_TOKEN:
         print("Error: ROMM_TOKEN environment variable is not set.", file=sys.stderr)
         sys.exit(1)
@@ -889,7 +892,7 @@ def main() -> None:
     now = dt.datetime.now(dt.timezone.utc)
 
     if args.mode == "monthly":
-        require_token()
+        require_romm_config()
         if args.month:
             year, month = map(int, args.month.split("-"))
         else:
@@ -904,7 +907,7 @@ def main() -> None:
         print(f"Saved monthly report: {out_path}")
 
     elif args.mode == "backfill":
-        require_token()
+        require_romm_config()
         target_year = args.year or now.year
         max_month = now.month if target_year == now.year else 12
         devices = fetch_devices()
@@ -916,7 +919,7 @@ def main() -> None:
 
     elif args.mode == "wrapped":
         target_year = args.year or now.year
-        if target_year == now.year and now.month == 12 and ROMM_TOKEN:
+        if target_year == now.year and now.month == 12 and ROMM_URL and ROMM_TOKEN:
             devices = fetch_devices()
             dec_report = generate_monthly_report(target_year, 12, devices)
             (DATA_DIR / f"{dec_report['slug']}.json").write_text(json.dumps(dec_report, indent=2), encoding="utf-8")

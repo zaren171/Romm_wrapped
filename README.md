@@ -1,78 +1,66 @@
 # RomM Replay
 
-A lightweight Python data collector and zero-build static web viewer that turns your self-hosted [RomM](https://github.com/rommapp/romm) play session history into monthly recaps and a Steam Replay-style **Year in Review ("Wrapped")** page.
+A self-hosted static web dashboard and Python generator for monthly play recaps and Year-End Wrapped summaries built from a RomM library, with optional RetroAchievements unlock tracking and badge links.
 
 ## Features
 
-- **Monthly JSON Archives (`data/YYYY-MM.json`):** Fetches play sessions (`start_time`, `end_time`, `duration_ms`), registered devices, and game cover art via the RomM REST API and saves clean monthly snapshots.
-- **Device & Browser Breakdown:** Maps paired handhelds and consoles (such as muOS handhelds or Steam Deck) by their RomM `device_id`, and classifies browser sessions (`device_id: null`) via optional `MOBILE_IPS` / `DESKTOP_IPS` mappings or `"Web Browser"`.
-- **Year-End Wrapped (`data/YYYY-wrapped.json`):** Compiles your saved monthly JSON files into an annual summary with monthly playtime trend bars, top games, platform totals, and marathon session highlights.
-- **Single Static Viewer (`index.html`):** Reads `data/manifest.json` dynamically—no HTML regeneration required when new months are added. Includes a top period switcher (`←` / dropdown / `→`), clickable monthly trend bars, and interactive per-device game filtering.
+* **Monthly & Year-End Wrapped Reports:** Generates `data/YYYY-MM.json`, `data/YYYY-wrapped.json`, and `data/manifest.json` from `romm_wrapped.py`.
 
-## Repository Structure
+* **Stacked Monthly Playtime Chart:** Displays monthly totals with colored segments for the top 10 games and hover/tap tooltips showing game shares and cover art (without navigating away when tapping bars on mobile).
 
-```text
-romm-replay/
-├── romm_wrapped.py      # API collector, Wrapped aggregator, and manifest updater
-├── index.html           # Standalone static frontend (dark-mode Steam Replay UI)
-├── requirements.txt     # Python dependencies (requests)
-├── .gitignore           # Ignores generated data/*.json and local env files
-└── data/                # Generated JSON archives + manifest.json
-```
+* **Top 5 Game Spotlights:** Highlights the top 5 games of the year with total/session/streak stats, a 12-month mini bar chart, and earned RetroAchievements badges.
 
-## Setup
+* **Device & Platform Breakdown:** Filter the Most Played Games list by device (`All Devices` or individual devices) and inspect session/platform totals.
 
-### 1. Create a RomM API Token
-In your RomM web UI, go to **Settings → API Tokens** and create a token with:
-- `roms.user.read`
-- `devices.read`
-- `roms.read`
+* **RetroAchievements Integration (Optional):** When `RA_USER` and `RA_API_KEY` are configured, queries RetroAchievements progress (`API_GetGameInfoAndUserProgress.php`) to attach monthly/annual earned counts, points, 100% completion tags, badge thumbnails, and direct links to `retroachievements.org/achievement/<id>`.
 
-### 2. Install Dependencies
+## Environment Variables
+
+Set these environment variables before running `romm_wrapped.py` (for example in your shell, cron job, or `.env`/systemd environment):
+
+| Variable | Required | Default | Description | 
+| ----- | ----- | ----- | ----- | 
+| `ROMM_URL` | Yes | `""` | Base URL of your RomM instance | 
+| `ROMM_TOKEN` | Yes (if auth required) | `""` | Bearer token or API credential for RomM | 
+| `ROMM_DATA_DIR` | No | `./data` | Output directory for generated JSON reports and `manifest.json` | 
+| `MOBILE_IPS` | No | `""` | Comma-separated IPs mapped to mobile device classification | 
+| `DESKTOP_IPS` | No | `""` | Comma-separated IPs mapped to desktop device classification | 
+| `RA_USER` | No | `""` | RetroAchievements username (enables RA lookups when paired with `RA_API_KEY`) | 
+| `RA_API_KEY` | No | `""` | RetroAchievements Web API key (enables RA lookups when paired with `RA_USER`) | 
+| `RA_API_BASE` | No | `https://retroachievements.org/API` | RetroAchievements API base URL | 
+
+### Example Setup with RetroAchievements
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 3. Configure Environment Variables
-```bash
-export ROMM_URL=""
-export ROMM_TOKEN="rmm_your_client_api_token_here"
+export ROMM_URL="https://your-romm.example.com"
+export ROMM_TOKEN="your-romm-token"
 export ROMM_DATA_DIR="./data"
-# Optional browser IP groupings if client IP is present on browser sessions:
-# export MOBILE_IPS="192.168.1.50"
-# export DESKTOP_IPS="192.168.1.10"
+export RA_USER="your-ra-username"
+export RA_API_KEY="your-ra-web-api-key"
 ```
 
 ## Usage
 
-```bash
-# Generate report for the previous calendar month (ideal for monthly cron)
-python3 romm_wrapped.py --mode monthly
+Run `romm_wrapped.py` from the project directory:
 
-# Generate or refresh a specific month (e.g. current month in December)
+```bash
+# Generate report for the current month (or a specific YYYY-MM)
+python3 romm_wrapped.py --mode monthly
 python3 romm_wrapped.py --mode monthly --month 2026-12
 
-# Backfill all months of a year up to the current month
+# Backfill all months for a target year
 python3 romm_wrapped.py --mode backfill --year 2026
 
-# Build the Year-End Wrapped summary from saved monthly JSONs
+# Compile Year-End Wrapped from saved monthly JSONs (includes December by default)
 python3 romm_wrapped.py --mode wrapped --year 2026
 ```
 
-Every run automatically updates `data/manifest.json`, which populates the dropdown menu at the top of `index.html`.
+## Serving the Frontend
 
-## Hosting & Automation
+Because the dashboard fetches `data/manifest.json` and individual report JSONs over HTTP, serve the folder with a local or self-hosted web server rather than opening `index.html` via `file://`:
 
-### Serving the Static Page
-Serve the repository root with Nginx, Caddy, or a lightweight container alongside RomM (note: `index.html` fetches `data/manifest.json` via `fetch()`, so it must be served over HTTP rather than opened as a `file://` URL).
-
-### Cron Schedule Example
-```cron
-# 1st of every month at 2:00 AM — archive the previous month
-0 2 1 * * ROMM_URL="" ROMM_TOKEN="rmm_xxx" /opt/romm-replay/.venv/bin/python /opt/romm-replay/romm_wrapped.py --mode monthly
-
-# December 15 at 2:00 AM — generate the Year-End Wrapped summary
-0 2 15 12 * ROMM_URL="" ROMM_TOKEN="rmm_xxx" /opt/romm-replay/.venv/bin/python /opt/romm-replay/romm_wrapped.py --mode wrapped
+```bash
+python3 -m http.server 8080
 ```
+
+*Coded with Gemini.*
