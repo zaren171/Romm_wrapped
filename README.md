@@ -12,7 +12,7 @@ A self-hosted static web dashboard and Python generator for monthly play recaps 
 
 ## Quick Start (Interactive Installer)
 
-The easiest way to set up RomM Wrapped is with the included `install.sh` script. It checks for `python3` and `requests`, walks you through creating a `.env` file (with `chmod 600`), installs idempotent `crontab` entries, and optionally runs a backfill for the current year.
+The easiest way to set up RomM Wrapped is with the included `install.sh` script. It automatically detects an existing virtual environment (or offers to create a `.venv`), resolves the exact `python3` interpreter for installing `requests`, walks you through creating a `.env` file (with `chmod 600`), installs idempotent `crontab` entries pointing to that interpreter, and optionally runs a backfill for the current year.
 
 ```bash
 chmod +x install.sh
@@ -68,7 +68,7 @@ set -a && source .env && set +a
 
 ## Usage
 
-Run `romm_wrapped.py` from the project directory:
+Run `romm_wrapped.py` from the project directory (if you used `.venv`, activate it first or call `.venv/bin/python3`):
 
 ```bash
 # Generate report for the previous calendar month (default)
@@ -88,7 +88,7 @@ python3 romm_wrapped.py --mode wrapped --year 2026
 
 Because `romm_wrapped.py` is a short-lived batch script designed to run the **day after** a month or year ends, `cron` is the simplest way to keep reports updated automatically. (`./install.sh` can set these up for you automatically.)
 
-To add them manually, open your crontab with `crontab -e` and add the following entries (replace `/path/to/` with your actual directory):
+To add them manually, open your crontab with `crontab -e` and add the following entries (replace `/path/to/` with your actual directory, and use `/path/to/.venv/bin/python3` if running inside a virtual environment):
 
 ```bash
 # Monthly report: runs at 3:00 AM on the 1st of every month for the previous month
