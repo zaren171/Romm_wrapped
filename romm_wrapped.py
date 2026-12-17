@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RomM Replay — Monthly & Year-End "Wrapped" Data Collector
+RomM Wrapped — Monthly & Year-End "Wrapped" Data Collector
 
 Pulls play sessions, registered devices, and game metadata from a RomM instance,
 optionally queries RetroAchievements (when RA_USER and RA_API_KEY are set) for
@@ -882,7 +882,7 @@ def update_manifest(data_dir: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RomM Replay JSON Generator")
+    parser = argparse.ArgumentParser(description="RomM Wrapped JSON Generator")
     parser.add_argument("--mode", choices=["monthly", "wrapped", "backfill"], default="monthly")
     parser.add_argument("--month", help="Target month in YYYY-MM format (default: previous calendar month)")
     parser.add_argument("--year", type=int, help="Target year for wrapped or backfill (default: current year)")

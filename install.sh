@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# RomM Replay — Interactive Setup Script
+# RomM Wrapped — Interactive Setup Script
 # Walks through .env configuration, installs crontab entries, and optionally runs a backfill.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,7 +14,7 @@ if [[ ! -f "$PY_SCRIPT" ]]; then
   exit 1
 fi
 
-echo "=== RomM Replay Setup ==="
+echo "=== RomM Wrapped Setup ==="
 echo "Directory: ${SCRIPT_DIR}"
 echo
 
@@ -111,22 +111,14 @@ fi
 
 # 3. Write .env file
 {
-  printf 'ROMM_URL="%s"
-' "$ROMM_URL"
-  printf 'ROMM_TOKEN="%s"
-' "$ROMM_TOKEN"
-  printf 'ROMM_DATA_DIR="%s"
-' "$ROMM_DATA_DIR"
-  [[ -n "${MOBILE_IPS:-}" ]] && printf 'MOBILE_IPS="%s"
-' "$MOBILE_IPS"
-  [[ -n "${DESKTOP_IPS:-}" ]] && printf 'DESKTOP_IPS="%s"
-' "$DESKTOP_IPS"
-  [[ -n "${RA_USER:-}" ]] && printf 'RA_USER="%s"
-' "$RA_USER"
-  [[ -n "${RA_API_KEY:-}" ]] && printf 'RA_API_KEY="%s"
-' "$RA_API_KEY"
-  [[ -n "${RA_API_BASE:-}" ]] && printf 'RA_API_BASE="%s"
-' "$RA_API_BASE"
+  printf 'ROMM_URL="%s"\n' "$ROMM_URL"
+  printf 'ROMM_TOKEN="%s"\n' "$ROMM_TOKEN"
+  printf 'ROMM_DATA_DIR="%s"\n' "$ROMM_DATA_DIR"
+  [[ -n "${MOBILE_IPS:-}" ]] && printf 'MOBILE_IPS="%s"\n' "$MOBILE_IPS"
+  [[ -n "${DESKTOP_IPS:-}" ]] && printf 'DESKTOP_IPS="%s"\n' "$DESKTOP_IPS"
+  [[ -n "${RA_USER:-}" ]] && printf 'RA_USER="%s"\n' "$RA_USER"
+  [[ -n "${RA_API_KEY:-}" ]] && printf 'RA_API_KEY="%s"\n' "$RA_API_KEY"
+  [[ -n "${RA_API_BASE:-}" ]] && printf 'RA_API_BASE="%s"\n' "$RA_API_BASE"
 } > "$ENV_FILE"
 
 chmod 600 "$ENV_FILE"
@@ -140,20 +132,16 @@ if [[ ! "$install_cron" =~ ^[Nn]$ ]]; then
   if ! command -v crontab >/dev/null 2>&1; then
     echo "Warning: 'crontab' command not found. Skipping cron setup."
   else
-    MONTHLY_CMD="0 3 1 * * /bin/bash -c 'set -a && source "${ENV_FILE}" && set +a && python3 "${PY_SCRIPT}" --mode monthly >> "${LOG_FILE}" 2>&1' # romm-replay-monthly"
-    WRAPPED_CMD="15 3 1 1 * /bin/bash -c 'set -a && source "${ENV_FILE}" && set +a && python3 "${PY_SCRIPT}" --mode wrapped --year \$(date -d "yesterday" +\%Y) >> "${LOG_FILE}" 2>&1' # romm-replay-wrapped"
+    MONTHLY_CMD="0 3 1 * * /bin/bash -c 'set -a && source \"${ENV_FILE}\" && set +a && python3 \"${PY_SCRIPT}\" --mode monthly >> \"${LOG_FILE}\" 2>&1' # romm-wrapped-monthly"
+    WRAPPED_CMD="15 3 1 1 * /bin/bash -c 'set -a && source \"${ENV_FILE}\" && set +a && python3 \"${PY_SCRIPT}\" --mode wrapped --year \$(date -d \"yesterday\" +\%Y) >> \"${LOG_FILE}\" 2>&1' # romm-wrapped-yearly"
 
     existing_cron="$(crontab -l 2>/dev/null || true)"
-    cleaned_cron="$(printf '%s
-' "$existing_cron" | grep -v '# romm-replay-monthly' | grep -v '# romm-replay-wrapped' || true)"
+    cleaned_cron="$(printf '%s\n' "$existing_cron" | grep -v '# romm-replay-monthly' | grep -v '# romm-replay-wrapped' | grep -v '# romm-wrapped-monthly' | grep -v '# romm-wrapped-yearly' || true)"
 
     {
-      [[ -n "$cleaned_cron" ]] && printf '%s
-' "$cleaned_cron"
-      printf '%s
-' "$MONTHLY_CMD"
-      printf '%s
-' "$WRAPPED_CMD"
+      [[ -n "$cleaned_cron" ]] && printf '%s\n' "$cleaned_cron"
+      printf '%s\n' "$MONTHLY_CMD"
+      printf '%s\n' "$WRAPPED_CMD"
     } | crontab -
 
     echo "Installed crontab entries:"

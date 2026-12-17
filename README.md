@@ -1,4 +1,4 @@
-# RomM Replay
+# RomM Wrapped
 
 A self-hosted static web dashboard and Python generator for monthly play recaps and Year-End Wrapped summaries built from a RomM library, with optional RetroAchievements unlock tracking and badge links.
 
@@ -12,7 +12,7 @@ A self-hosted static web dashboard and Python generator for monthly play recaps 
 
 ## Quick Start (Interactive Installer)
 
-The easiest way to set up RomM Replay is with the included `install.sh` script. It checks for `python3` and `requests`, walks you through creating a `.env` file (with `chmod 600`), installs idempotent `crontab` entries, and optionally runs a backfill for the current year.
+The easiest way to set up RomM Wrapped is with the included `install.sh` script. It checks for `python3` and `requests`, walks you through creating a `.env` file (with `chmod 600`), installs idempotent `crontab` entries, and optionally runs a backfill for the current year.
 
 ```bash
 chmod +x install.sh
