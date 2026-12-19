@@ -111,6 +111,15 @@
   .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
   .kpi .sub-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 0.25rem; }
 
+  @media (max-width: 600px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .kpi-grid .kpi:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
   /* Steam-style Top 5 Spotlight Cards */
   .spotlight-section-title {
     font-size: 1.05rem;
@@ -757,6 +766,7 @@ function renderTop5Spotlights(report) {
     </section>
   `;
 }
+
 
 function renderWrappedAchievements(ra, games = []) {
   if (!ra || !ra.ra_enabled_games) return "";
