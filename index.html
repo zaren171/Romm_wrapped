@@ -212,6 +212,13 @@
     justify-content: flex-end;
     height: 100%;
   }
+  .spot-val {
+    font-size: 0.64rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    line-height: 1;
+  }
   .spot-bar {
     width: 100%;
     max-width: 32px;
@@ -267,6 +274,7 @@
     .spotlight-cover { width: 70px; height: 94px; }
     .spot-chart { height: 125px; gap: 0.25rem; padding: 0.75rem 0.4rem 0.45rem; }
     .spot-lbl { font-size: 0.58rem; }
+    .spot-val { font-size: 0.55rem; }
   }
 
   .two-col {
@@ -559,6 +567,25 @@
     background: rgba(63, 185, 80, 0.18);
     color: var(--accent-green);
   }
+  .game-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .game-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cover-link {
+    display: inline-flex;
+    flex-shrink: 0;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .cover-link:hover .cover,
+  .cover-link:hover .spotlight-cover {
+    border-color: var(--accent);
+  }
   .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
 </style>
 </head>
@@ -683,6 +710,13 @@ function getAchievementsUnlockedCount(report) {
   return found ? sum : null;
 }
 
+function getRommGameUrl(report, game) {
+  if (!game || game.rom_id === undefined || game.rom_id === null) return "";
+  if (game.romm_url) return game.romm_url;
+  const base = (report && report.romm_url ? String(report.romm_url) : "").replace(/\/+$/, "");
+  return base ? `${base}/games/${game.rom_id}` : "";
+}
+
 function renderTop5Spotlights(report) {
   const top5 = (report.games || []).slice(0, 5);
   if (!top5.length) return "";
@@ -698,8 +732,13 @@ function renderTop5Spotlights(report) {
         ${months.map(m => {
           const isZero = !m.seconds;
           const heightPct = isZero ? 3 : Math.max((m.seconds / maxSec) * 100, 12);
+          const hoursVal = (m.hours !== undefined && m.hours !== null)
+            ? Number(m.hours)
+            : Number(((m.seconds || 0) / 3600).toFixed(1));
+          const unitLabel = isZero ? "0h" : `${hoursVal}h`;
           return `
             <div class="spot-col" title="${m.month}: ${m.formatted_time}">
+              <div class="spot-val">${unitLabel}</div>
               <div class="spot-bar ${isZero ? "zero" : ""}" style="height:${heightPct}%"></div>
               <div class="spot-lbl">${m.month.charAt(0)}</div>
             </div>
@@ -738,11 +777,23 @@ function renderTop5Spotlights(report) {
     return `
       <article class="spotlight-card">
         <div class="spotlight-top">
-          <img class="spotlight-cover" src="${g.cover || ""}" alt="" onerror="this.style.visibility='hidden'" />
-          <div class="spotlight-info">
-            <div class="spotlight-rank">#${idx + 1} Most Played</div>
-            <h3 class="spotlight-title">${g.name}</h3>
-            <div class="spotlight-platform">${g.platform} &bull; ${g.formatted_time}</div>
+          ${(() => {
+            const gameUrl = getRommGameUrl(report, g);
+            const imgTag = `<img class="spotlight-cover" src="${g.cover || ""}" alt="${g.name}" onerror="this.style.visibility='hidden'" />`;
+            const coverEl = gameUrl
+              ? `<a class="cover-link" href="${gameUrl}" target="_blank" rel="noopener noreferrer" title="Open ${g.name} in RomM">${imgTag}</a>`
+              : imgTag;
+            const titleEl = gameUrl
+              ? `<a class="game-link" href="${gameUrl}" target="_blank" rel="noopener noreferrer">${g.name}</a>`
+              : g.name;
+            return `
+              ${coverEl}
+              <div class="spotlight-info">
+                <div class="spotlight-rank">#${idx + 1} Most Played</div>
+                <h3 class="spotlight-title">${titleEl}</h3>
+                <div class="spotlight-platform">${g.platform} &bull; ${g.formatted_time}</div>
+            `;
+          })()}
             <div class="spotlight-stats">
               <div class="spot-stat"><strong>${g.pct}%</strong><span>Of Total Time</span></div>
               <div class="spot-stat"><strong>${g.sessions}</strong><span>Sessions</span></div>
@@ -766,7 +817,6 @@ function renderTop5Spotlights(report) {
     </section>
   `;
 }
-
 
 function renderWrappedAchievements(ra, games = []) {
   if (!ra || !ra.ra_enabled_games) return "";
@@ -1023,12 +1073,21 @@ function renderReport() {
       raBadge = `<span class="ach-tag">${g.ra.total_unlocked_all_time}/${g.ra.total_achievements} RA${yrText}</span>`;
     }
 
+    const gameUrl = getRommGameUrl(r, g);
+    const coverImg = `<img class="cover" src="${g.cover || ""}" alt="${g.name}" onerror="this.style.visibility='hidden'" />`;
+    const coverEl = gameUrl
+      ? `<a class="cover-link" href="${gameUrl}" target="_blank" rel="noopener noreferrer" title="Open ${g.name} in RomM">${coverImg}</a>`
+      : coverImg;
+    const titleEl = gameUrl
+      ? `<a class="game-link" href="${gameUrl}" target="_blank" rel="noopener noreferrer">${g.name}</a>`
+      : g.name;
+
     return `
       <div class="game-row">
         <div class="rank ${idx < 3 ? "top3" : ""}">#${idx + 1}</div>
-        <img class="cover" src="${g.cover || ""}" alt="" onerror="this.style.visibility='hidden'" />
+        ${coverEl}
         <div class="game-meta">
-          <div class="game-title" title="${g.name}">${g.name}${raBadge}</div>
+          <div class="game-title" title="${g.name}">${titleEl}${raBadge}</div>
           <div class="game-details">
             <span class="game-meta-fixed">${g.platform} &bull; ${g.sessions} sessions &bull;</span>
             <span class="game-device-trunc" title="Primary: ${g.primary_device}">Primary: ${g.primary_device}</span>

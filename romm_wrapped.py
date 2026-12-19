@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RomM Wrapped — Monthly & Year-End "Wrapped" Data Collector
+RomM Wrapped — Monthly & Year-End Data Collector
 
 Pulls play sessions, registered devices, and game metadata from a RomM instance,
 optionally queries RetroAchievements (when RA_USER and RA_API_KEY are set) for
@@ -28,7 +28,7 @@ from typing import Any
 import requests
 
 # --- CONFIGURATION (Override via Environment Variables) ---
-ROMM_URL = os.getenv("ROMM_URL", "").strip().rstrip("/")
+ROMM_URL = os.getenv("ROMM_URL", "").rstrip("/")
 ROMM_TOKEN = os.getenv("ROMM_TOKEN", "")
 DATA_DIR = Path(os.getenv("ROMM_DATA_DIR", "./data"))
 MOBILE_IPS = {ip.strip() for ip in os.getenv("MOBILE_IPS", "").split(",") if ip.strip()}
@@ -50,10 +50,7 @@ def ra_enabled() -> bool:
     return bool(RA_USER and RA_API_KEY)
 
 
-def require_romm_config() -> None:
-    if not ROMM_URL:
-        print("Error: ROMM_URL environment variable is not set.", file=sys.stderr)
-        sys.exit(1)
+def require_token() -> None:
     if not ROMM_TOKEN:
         print("Error: ROMM_TOKEN environment variable is not set.", file=sys.stderr)
         sys.exit(1)
@@ -570,6 +567,7 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
 
     return {
         "type": "monthly",
+        "romm_url": ROMM_URL,
         "slug": slug,
         "year": year,
         "month": month,
@@ -828,6 +826,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
 
     return {
         "type": "wrapped",
+        "romm_url": ROMM_URL,
         "slug": f"{year}-wrapped",
         "year": year,
         "title": f"{year} Year in Review",
@@ -888,11 +887,14 @@ def main() -> None:
     parser.add_argument("--year", type=int, help="Target year for wrapped or backfill (default: current year)")
     args = parser.parse_args()
 
+    if not ROMM_URL:
+        raise SystemExit("Error: ROMM_URL environment variable is required (e.g. https://your-romm.example.com).")
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc)
 
     if args.mode == "monthly":
-        require_romm_config()
+        require_token()
         if args.month:
             year, month = map(int, args.month.split("-"))
         else:
@@ -907,7 +909,7 @@ def main() -> None:
         print(f"Saved monthly report: {out_path}")
 
     elif args.mode == "backfill":
-        require_romm_config()
+        require_token()
         target_year = args.year or now.year
         max_month = now.month if target_year == now.year else 12
         devices = fetch_devices()
@@ -919,7 +921,7 @@ def main() -> None:
 
     elif args.mode == "wrapped":
         target_year = args.year or now.year
-        if target_year == now.year and now.month == 12 and ROMM_URL and ROMM_TOKEN:
+        if target_year == now.year and now.month == 12 and ROMM_TOKEN:
             devices = fetch_devices()
             dec_report = generate_monthly_report(target_year, 12, devices)
             (DATA_DIR / f"{dec_report['slug']}.json").write_text(json.dumps(dec_report, indent=2), encoding="utf-8")
