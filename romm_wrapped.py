@@ -238,11 +238,26 @@ def _parse_rom_item(rom: dict[str, Any]) -> tuple[int, dict[str, Any]] | None:
         or f"ROM #{rid}"
     )
     ra_id = rom.get("ra_id")
+    raw_genres = (
+        (rom.get("metadatum") or {}).get("genres")
+        or rom.get("genres")
+        or []
+    )
+    genres = []
+    if isinstance(raw_genres, list):
+        for g_item in raw_genres:
+            if isinstance(g_item, str) and g_item.strip():
+                genres.append(g_item.strip())
+            elif isinstance(g_item, dict):
+                g_name = g_item.get("name") or g_item.get("title") or ""
+                if isinstance(g_name, str) and g_name.strip():
+                    genres.append(g_name.strip())
     return rid, {
         "name": name,
         "platform": platform,
         "cover": cover,
         "ra_id": int(ra_id) if ra_id is not None and str(ra_id).isdigit() else None,
+        "genres": genres,
     }
 
 
@@ -422,6 +437,7 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
         lambda: {"seconds": 0, "sessions": 0, "devices": defaultdict(int), "dates": set()}
     )
     by_platform: dict[str, int] = defaultdict(int)
+    by_genre: dict[str, dict[str, Any]] = defaultdict(lambda: {"seconds": 0, "sessions": 0, "games": defaultdict(int)})
     by_weekday: dict[str, int] = defaultdict(int)
     by_day: dict[str, int] = defaultdict(int)
     longest_session: dict[str, Any] = {"seconds": 0, "game": None, "device": None, "date": None}
@@ -459,6 +475,10 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
         by_game[rom_id]["devices"][dev_name] += dur
 
         by_platform[rom_info["platform"]] += dur
+        for g_tag in rom_info.get("genres") or []:
+            by_genre[g_tag]["seconds"] += dur
+            by_genre[g_tag]["sessions"] += 1
+            by_genre[g_tag]["games"][rom_id] += dur
 
         if parsed_dt:
             day_str = parsed_dt.strftime("%Y-%m-%d")
@@ -528,6 +548,7 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
             "name": info["name"],
             "platform": info["platform"],
             "cover": info["cover"],
+            "genres": info.get("genres") or [],
             "seconds": gdata["seconds"],
             "formatted_time": format_duration(gdata["seconds"]),
             "sessions": gdata["sessions"],
@@ -548,6 +569,23 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
         }
         for plat, sec in sorted(by_platform.items(), key=lambda x: x[1], reverse=True)
     ]
+
+    genre_list = []
+    for g_name, ginfo in sorted(by_genre.items(), key=lambda x: x[1]["seconds"], reverse=True):
+        top_g_rom = max(ginfo["games"].items(), key=lambda x: x[1])[0] if ginfo["games"] else None
+        top_g_name = roms.get(top_g_rom, {}).get("name", "N/A") if top_g_rom is not None else "N/A"
+        top_g_sec = ginfo["games"][top_g_rom] if top_g_rom is not None else 0
+        genre_list.append({
+            "genre": g_name,
+            "seconds": ginfo["seconds"],
+            "hours": round(ginfo["seconds"] / 3600, 1),
+            "formatted_time": format_duration(ginfo["seconds"]),
+            "sessions": ginfo["sessions"],
+            "game_count": len(ginfo["games"]),
+            "pct": round((ginfo["seconds"] / total_seconds) * 100, 1) if total_seconds else 0,
+            "top_game": top_g_name,
+            "top_game_time": format_duration(top_g_sec),
+        })
 
     peak_day = max(by_weekday.items(), key=lambda x: x[1])[0] if by_weekday else "N/A"
 
@@ -582,6 +620,7 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
         "longest_session": longest_session,
         "devices": device_list,
         "platforms": platform_list,
+        "genres": genre_list,
         "games": game_list,
         "ra_summary": ra_summary,
         "daily_activity": dict(sorted(by_day.items())),
@@ -608,6 +647,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
             "name": "",
             "platform": "",
             "cover": "",
+            "genres": [],
             "seconds": 0,
             "sessions": 0,
             "devices": defaultdict(int),
@@ -621,6 +661,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         }
     )
     by_platform: dict[str, int] = defaultdict(int)
+    by_genre: dict[str, dict[str, Any]] = defaultdict(lambda: {"seconds": 0, "sessions": 0, "games": defaultdict(int)})
     by_weekday: dict[str, int] = defaultdict(int)
     monthly_trend: list[dict[str, Any]] = []
     months_seen_nums: list[int] = []
@@ -657,6 +698,8 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
             entry["name"] = g["name"]
             entry["platform"] = g["platform"]
             entry["cover"] = g.get("cover", "")
+            if g.get("genres"):
+                entry["genres"] = g.get("genres")
             entry["seconds"] += g["seconds"]
             entry["sessions"] += g["sessions"]
             entry["monthly_seconds"][month_num] += g["seconds"]
@@ -666,6 +709,10 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
             for dev_name, d_sec in g.get("devices", {}).items():
                 entry["devices"][dev_name] += d_sec
                 by_device[dev_name]["games"][rid] += d_sec
+            for g_tag in g.get("genres") or []:
+                by_genre[g_tag]["seconds"] += g["seconds"]
+                by_genre[g_tag]["sessions"] += g.get("sessions", 0)
+                by_genre[g_tag]["games"][rid] += g["seconds"]
 
             ra_g = g.get("ra")
             if isinstance(ra_g, dict):
@@ -786,6 +833,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
             "name": gdata["name"],
             "platform": gdata["platform"],
             "cover": gdata["cover"],
+            "genres": gdata.get("genres") or [],
             "seconds": gdata["seconds"],
             "formatted_time": format_duration(gdata["seconds"]),
             "sessions": gdata["sessions"],
@@ -806,6 +854,23 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         }
         for plat, sec in sorted(by_platform.items(), key=lambda x: x[1], reverse=True)
     ]
+
+    genre_list = []
+    for g_name, ginfo in sorted(by_genre.items(), key=lambda x: x[1]["seconds"], reverse=True):
+        top_g_rom = max(ginfo["games"].items(), key=lambda x: x[1])[0] if ginfo["games"] else None
+        top_g_name = by_game[top_g_rom]["name"] if top_g_rom in by_game else "N/A"
+        top_g_sec = ginfo["games"][top_g_rom] if top_g_rom is not None else 0
+        genre_list.append({
+            "genre": g_name,
+            "seconds": ginfo["seconds"],
+            "hours": round(ginfo["seconds"] / 3600, 1),
+            "formatted_time": format_duration(ginfo["seconds"]),
+            "sessions": ginfo["sessions"],
+            "game_count": len(ginfo["games"]),
+            "pct": round((ginfo["seconds"] / total_seconds) * 100, 1) if total_seconds else 0,
+            "top_game": top_g_name,
+            "top_game_time": format_duration(top_g_sec),
+        })
 
     ra_summary = None
     if ra_games_seen:
@@ -842,6 +907,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         "longest_session": longest_session,
         "devices": device_list,
         "platforms": platform_list,
+        "genres": genre_list,
         "games": game_list,
         "ra_summary": ra_summary,
         "monthly_trend": monthly_trend,

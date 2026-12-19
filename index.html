@@ -586,6 +586,124 @@
   .cover-link:hover .spotlight-cover {
     border-color: var(--accent);
   }
+  /* Genre Radar / Spider Chart */
+  .radar-card {
+    background: linear-gradient(155deg, rgba(22, 30, 44, 0.96), rgba(14, 19, 28, 0.98));
+  }
+  .radar-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .radar-toggle {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.18rem;
+    gap: 0.18rem;
+  }
+  .radar-toggle-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 999px;
+    padding: 0.28rem 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .radar-toggle-btn:hover {
+    color: var(--text);
+  }
+  .radar-toggle-btn.active {
+    background: var(--accent);
+    color: #0b0e14;
+    font-weight: 700;
+  }
+  .radar-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0 0.25rem;
+  }
+  .radar-svg {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+  .radar-node {
+    cursor: pointer;
+    transition: r 0.14s ease, filter 0.14s ease;
+  }
+  .radar-node:hover {
+    filter: brightness(1.25);
+  }
+  .radar-label-title {
+    fill: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .radar-label-sub {
+    fill: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .radar-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+  .radar-pill {
+    background: rgba(11, 14, 20, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .radar-pill strong {
+    color: var(--text);
+  }
+  .radar-tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    display: none;
+    background: rgba(24, 30, 42, 0.97);
+    backdrop-filter: blur(12px);
+    border: 1px solid #3a4760;
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    font-size: 0.82rem;
+    min-width: 190px;
+  }
+  .radar-tooltip .rt-title {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .radar-tooltip .rt-stat {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
+  }
+  .radar-tooltip .rt-top {
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+
   .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
 </style>
 </head>
@@ -607,6 +725,7 @@
     <div class="empty-state">Loading play reports...</div>
   </main>
   <div id="steamTooltip" class="steam-tooltip" role="tooltip"></div>
+  <div id="radarTooltip" class="radar-tooltip" role="tooltip"></div>
 </div>
 
 <script>
@@ -614,6 +733,7 @@ const DEVICE_COLORS = ["#66c0f4", "#a371f7", "#3fb950", "#f0883e", "#f778ba", "#
 let manifest = [];
 let currentReport = null;
 let selectedDevice = "ALL";
+let selectedGenreMetric = "time";
 
 async function init() {
   try {
@@ -673,6 +793,7 @@ function stepReport(delta) {
 
 async function loadReport(slug) {
   hideSteamTooltip();
+  hideRadarTooltip();
   const entry = manifest.find(r => r.slug === slug);
   if (!entry) return;
 
@@ -715,6 +836,213 @@ function getRommGameUrl(report, game) {
   if (game.romm_url) return game.romm_url;
   const base = (report && report.romm_url ? String(report.romm_url) : "").replace(/\/+$/, "");
   return base ? `${base}/games/${game.rom_id}` : "";
+}
+
+function getGenreGameCount(genreObj, report) {
+  if (genreObj && genreObj.game_count !== undefined && genreObj.game_count !== null) {
+    return Number(genreObj.game_count);
+  }
+  // Fallback: compute from report.games when viewing older JSON archives
+  const target = String(genreObj?.genre || "").toLowerCase();
+  if (!target || !report || !Array.isArray(report.games)) return 0;
+  return report.games.filter(g =>
+    Array.isArray(g.genres) && g.genres.some(tag => String(tag).toLowerCase() === target)
+  ).length;
+}
+
+function setGenreMetric(metric) {
+  selectedGenreMetric = metric === "games" ? "games" : "time";
+  hideRadarTooltip();
+  renderReport();
+}
+
+function renderGenreRadar(report) {
+  const genres = Array.isArray(report && report.genres) ? report.genres : [];
+  if (genres.length < 3) return "";
+
+  const isGames = selectedGenreMetric === "games";
+  const enriched = genres.map(g => ({
+    ...g,
+    _gameCount: getGenreGameCount(g, report),
+  }));
+
+  const sorted = [...enriched].sort((a, b) =>
+    isGames
+      ? (b._gameCount - a._gameCount || (b.seconds || 0) - (a.seconds || 0))
+      : ((b.seconds || 0) - (a.seconds || 0) || b._gameCount - a._gameCount)
+  );
+
+  const top = sorted.slice(0, 8);
+  const rest = sorted.slice(8, 16);
+  const totalUniqueGames = Math.max(Number(report?.unique_games || 0), 1);
+
+  const maxVal = Math.max(
+    ...top.map(g => (isGames ? Number(g._gameCount || 0) : Number(g.seconds || 0))),
+    1
+  );
+
+  const size = 420;
+  const cx = size / 2;
+  const cy = size / 2;
+  const maxR = 132;
+  const labelR = 166;
+  const levels = 4;
+  const n = top.length;
+
+  const angleFor = (idx) => (-Math.PI / 2) + (idx * 2 * Math.PI) / n;
+  const pt = (idx, r) => {
+    const a = angleFor(idx);
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  };
+
+  // Concentric polygon grid rings
+  let ringsSvg = "";
+  for (let lv = 1; lv <= levels; lv++) {
+    const r = (maxR * lv) / levels;
+    const pts = top.map((_, i) => pt(i, r).map(v => v.toFixed(1)).join(",")).join(" ");
+    ringsSvg += `<polygon points="${pts}" fill="none" stroke="rgba(139,148,158,0.22)" stroke-width="1" />`;
+  }
+
+  // Axis spokes
+  const spokesSvg = top.map((_, i) => {
+    const [x, y] = pt(i, maxR);
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(139,148,158,0.2)" stroke-width="1" />`;
+  }).join("");
+
+  // Data polygon
+  const dataCoords = top.map((g, i) => {
+    const v = isGames ? Number(g._gameCount || 0) : Number(g.seconds || 0);
+    const ratio = Math.max(v / maxVal, 0.08);
+    return pt(i, maxR * ratio);
+  });
+  const polyPts = dataCoords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+  // Store metadata on window for tooltip
+  window.__radarGenres = top;
+  window.__radarTotalGames = totalUniqueGames;
+
+  const nodesSvg = dataCoords.map(([x, y], i) => {
+    return `<circle
+      class="radar-node"
+      cx="${x.toFixed(1)}"
+      cy="${y.toFixed(1)}"
+      r="6"
+      fill="#0b0e14"
+      stroke="url(#radarStroke)"
+      stroke-width="2.5"
+      onpointerenter="showRadarTooltip(event, ${i})"
+      onpointermove="moveRadarTooltip(event)"
+      onpointerleave="hideRadarTooltip()"
+    />`;
+  }).join("");
+
+  const labelsSvg = top.map((g, i) => {
+    const [lx, ly] = pt(i, labelR);
+    const cos = Math.cos(angleFor(i));
+    const anchor = cos > 0.25 ? "start" : (cos < -0.25 ? "end" : "middle");
+    const shortName = String(g.genre || "").length > 16
+      ? String(g.genre).slice(0, 15) + "…"
+      : String(g.genre || "");
+    const subText = isGames
+      ? `${g._gameCount} ${g._gameCount === 1 ? "game" : "games"} &bull; ${Math.round((g._gameCount / totalUniqueGames) * 100)}%`
+      : `${g.hours !== undefined ? `${g.hours}h` : g.formatted_time} &bull; ${g.pct}%`;
+    return `
+      <g
+        style="cursor:pointer"
+        onpointerenter="showRadarTooltip(event, ${i})"
+        onpointermove="moveRadarTooltip(event)"
+        onpointerleave="hideRadarTooltip()"
+      >
+        <text class="radar-label-title" x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}">${shortName}</text>
+        <text class="radar-label-sub" x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="${anchor}">${subText}</text>
+      </g>
+    `;
+  }).join("");
+
+  const restHtml = rest.length
+    ? `<div class="radar-pills">${rest.map(g => {
+        const val = isGames
+          ? `${g._gameCount} ${g._gameCount === 1 ? "game" : "games"}`
+          : (g.hours !== undefined ? `${g.hours}h` : g.formatted_time);
+        return `<span class="radar-pill"><strong>${g.genre}</strong> ${val}</span>`;
+      }).join("")}</div>`
+    : "";
+
+  return `
+    <section class="card radar-card">
+      <div class="card-header">
+        <h3>Genre Profile</h3>
+        <div class="radar-controls">
+          <div class="radar-toggle" role="group" aria-label="Genre metric selector">
+            <button type="button" class="radar-toggle-btn ${!isGames ? "active" : ""}" onclick="setGenreMetric('time')">Playtime</button>
+            <button type="button" class="radar-toggle-btn ${isGames ? "active" : ""}" onclick="setGenreMetric('games')">Game Count</button>
+          </div>
+          <span class="hint">Top ${top.length} by ${isGames ? "games played" : "playtime"}</span>
+        </div>
+      </div>
+      <div class="radar-wrap">
+        <svg class="radar-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Genre ${isGames ? "game count" : "playtime"} radar chart">
+          <defs>
+            <linearGradient id="radarFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#66c0f4" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#a371f7" stop-opacity="0.32" />
+            </linearGradient>
+            <linearGradient id="radarStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#66c0f4" />
+              <stop offset="100%" stop-color="#a371f7" />
+            </linearGradient>
+          </defs>
+          ${ringsSvg}
+          ${spokesSvg}
+          <polygon points="${polyPts}" fill="url(#radarFill)" stroke="url(#radarStroke)" stroke-width="2.5" stroke-linejoin="round" />
+          ${nodesSvg}
+          ${labelsSvg}
+        </svg>
+        ${restHtml}
+      </div>
+    </section>
+  `;
+}
+
+function showRadarTooltip(evt, idx) {
+  const g = (window.__radarGenres || [])[idx];
+  const tt = document.getElementById("radarTooltip");
+  if (!g || !tt) return;
+  const gCount = Number(g._gameCount ?? g.game_count ?? 0);
+  const totalGames = Math.max(Number(window.__radarTotalGames || 0), 1);
+  const gPct = Math.round((gCount / totalGames) * 100);
+  const topLine = g.top_game && g.top_game !== "N/A"
+    ? `<div class="rt-top">Top Game: <strong>${g.top_game}</strong> (${g.top_game_time || ""})</div>`
+    : "";
+  const statLine = selectedGenreMetric === "games"
+    ? `${gCount} ${gCount === 1 ? "game" : "games"} (${gPct}%) &bull; ${g.formatted_time}`
+    : `${g.formatted_time} (${g.pct}%) &bull; ${gCount} ${gCount === 1 ? "game" : "games"}`;
+  tt.innerHTML = `
+    <div class="rt-title">${g.genre}</div>
+    <div class="rt-stat">${statLine}</div>
+    ${topLine}
+  `;
+  tt.style.display = "block";
+  moveRadarTooltip(evt);
+}
+
+function moveRadarTooltip(evt) {
+  const tt = document.getElementById("radarTooltip");
+  if (!tt || tt.style.display === "none") return;
+  const { x, y } = getClientCoords(evt);
+  const pad = 14;
+  const rect = tt.getBoundingClientRect();
+  let left = x + pad;
+  let top = y - rect.height - 10;
+  if (left + rect.width > window.innerWidth - 12) left = x - rect.width - pad;
+  if (top < 12) top = y + 16;
+  tt.style.left = `${Math.max(12, left)}px`;
+  tt.style.top = `${Math.max(12, top)}px`;
+}
+
+function hideRadarTooltip() {
+  const tt = document.getElementById("radarTooltip");
+  if (tt) tt.style.display = "none";
 }
 
 function renderTop5Spotlights(report) {
@@ -1106,6 +1434,7 @@ function renderReport() {
     ? `${longest.game} (${longest.formatted_time} on ${longest.device} &mdash; ${longest.date})`
     : "No sessions recorded";
 
+  const genreRadarSection = renderGenreRadar(r);
   const raSection = isWrapped ? renderWrappedAchievements(r.ra_summary, r.games) : "";
 
   document.getElementById("app").innerHTML = `
@@ -1125,6 +1454,7 @@ function renderReport() {
 
     ${spotlightsSection}
     ${trendSection}
+    ${genreRadarSection}
     ${raSection}
 
     <section class="two-col">
