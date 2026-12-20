@@ -4,6 +4,8 @@ A self-hosted static web dashboard and Python generator for monthly play recaps 
 
 An example webpage can be viewed here: [Example Wrapped Page](https://zaren171.github.io/Romm_wrapped/?data=example/reports#2026-wrapped)
 
+NOTE: On the real page, game names and images link back to their RomM URL, and achievements link to Retro Achievements.
+
 ## Features
 
 - **Monthly & Year-End Wrapped Reports:** Generates `data/YYYY-MM.json`, `data/YYYY-wrapped.json`, and `data/manifest.json` from `romm_wrapped.py`.
