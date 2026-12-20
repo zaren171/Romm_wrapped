@@ -704,6 +704,90 @@
     font-size: 0.76rem;
   }
 
+  /* Session Highlights Grid (Wrapped) */
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.9rem;
+  }
+  .highlight-tile {
+    background: rgba(11, 14, 20, 0.58);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+  .highlight-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .highlight-val {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .highlight-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* Suggested Games Grid (Wrapped) */
+  .suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 0.9rem;
+  }
+  .suggestion-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(11, 14, 20, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .suggestion-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .suggestion-cover {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .suggestion-body {
+    padding: 0.7rem 0.75rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+  .suggestion-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+  .suggestion-platform {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .suggestion-reason {
+    font-size: 0.74rem;
+    color: var(--accent);
+    margin-top: 0.15rem;
+  }
+
   .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
 </style>
 </head>
@@ -835,7 +919,7 @@ function getRommGameUrl(report, game) {
   if (!game || game.rom_id === undefined || game.rom_id === null) return "";
   if (game.romm_url) return game.romm_url;
   const base = (report && report.romm_url ? String(report.romm_url) : "").replace(/\/+$/, "");
-  return base ? `${base}/games/${game.rom_id}` : "";
+  return base ? `${base}/rom/${game.rom_id}` : "";
 }
 
 function getGenreGameCount(genreObj, report) {
@@ -1204,6 +1288,161 @@ function renderWrappedAchievements(ra, games = []) {
   `;
 }
 
+function renderWrappedSuggestions(report) {
+  const suggestions = Array.isArray(report && report.suggestions) ? report.suggestions : [];
+  if (!suggestions.length) return "";
+
+  const isFallback = suggestions.every(s => s.is_fallback);
+  const periodLabel = report && report.type === "wrapped" ? "Wrapped" : "month review";
+  const subtitle = isFallback
+    ? "No unplayed matches found — revisiting favorites from your top genres"
+    : `Unplayed games in your RomM library matching your ${periodLabel}`;
+
+  const cardsHtml = suggestions.map(s => {
+    const href = s.url || getRommGameUrl(report, s);
+    const reasonText = Array.isArray(s.reasons) && s.reasons.length ? s.reasons.join(" &bull; ") : "";
+    const tag = href ? "a" : "div";
+    const attrs = href
+      ? `href="${href}" target="_blank" rel="noopener noreferrer"`
+      : "";
+    return `
+      <${tag} class="suggestion-card" ${attrs}>
+        <img class="suggestion-cover" src="${s.cover || ""}" alt="${s.name}" loading="lazy" onerror="this.style.visibility='hidden'" />
+        <div class="suggestion-body">
+          <div class="suggestion-title">${s.name}</div>
+          <div class="suggestion-platform">${s.platform || "Unknown"}</div>
+          ${reasonText ? `<div class="suggestion-reason">${reasonText}</div>` : ""}
+        </div>
+      </${tag}>
+    `;
+  }).join("");
+
+  return `
+    <section class="card">
+      <div class="card-header">
+        <h3>Suggested Next in RomM</h3>
+        <span class="hint">${subtitle}</span>
+      </div>
+      <div class="suggestions-grid">${cardsHtml}</div>
+    </section>
+  `;
+}
+
+function formatJsDuration(seconds) {
+  const s = Math.max(0, Math.round(Number(seconds || 0)));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+function renderWrappedHighlights(r) {
+  const h = r.session_highlights || {};
+  const tiles = [];
+
+  const marathon = h.marathon || (r.longest_session && r.longest_session.seconds ? r.longest_session : null);
+  if (marathon && marathon.seconds) {
+    tiles.push(`
+      <div class="highlight-tile">
+        <div class="highlight-kicker">Marathon Session</div>
+        <div class="highlight-val">${marathon.formatted_time || formatJsDuration(marathon.seconds)}</div>
+        <div class="highlight-sub">${marathon.game || "Unknown"} on ${marathon.device || "Unknown"}${marathon.date ? ` &mdash; ${marathon.date}` : ""}</div>
+      </div>
+    `);
+  }
+
+  const avgSec = h.average_session?.seconds ?? (r.total_sessions ? Math.round((r.total_seconds || 0) / r.total_sessions) : 0);
+  if (avgSec > 0) {
+    tiles.push(`
+      <div class="highlight-tile">
+        <div class="highlight-kicker">Average Session</div>
+        <div class="highlight-val">${h.average_session?.formatted_time || formatJsDuration(avgSec)}</div>
+        <div class="highlight-sub">Across ${r.total_sessions || 0} sessions &bull; Peak month: ${r.peak_month || "N/A"}</div>
+      </div>
+    `);
+  }
+
+  let streak = h.best_streak;
+  if (!streak && Array.isArray(r.games) && r.games.length) {
+    const top = [...r.games].sort((a, b) => (b.longest_streak || 0) - (a.longest_streak || 0))[0];
+    if (top && top.longest_streak > 0) {
+      streak = { days: top.longest_streak, game: top.name, platform: top.platform };
+    }
+  }
+  if (streak && streak.days > 0) {
+    tiles.push(`
+      <div class="highlight-tile">
+        <div class="highlight-kicker">Longest Streak</div>
+        <div class="highlight-val">${streak.days} ${streak.days === 1 ? "day" : "days"}</div>
+        <div class="highlight-sub">${streak.game || ""}${streak.platform ? ` (${streak.platform})` : ""}</div>
+      </div>
+    `);
+  }
+
+  let oneAndDone = h.one_and_done;
+  if (!oneAndDone && Array.isArray(r.games)) {
+    const cands = r.games.filter(g => Number(g.sessions || 0) === 1 && Number(g.seconds || 0) > 0);
+    if (cands.length) {
+      const best = cands.sort((a, b) => b.seconds - a.seconds)[0];
+      oneAndDone = { name: best.name, platform: best.platform, formatted_time: best.formatted_time || formatJsDuration(best.seconds) };
+    }
+  }
+  if (oneAndDone) {
+    tiles.push(`
+      <div class="highlight-tile">
+        <div class="highlight-kicker">One &amp; Done</div>
+        <div class="highlight-val">${oneAndDone.name}</div>
+        <div class="highlight-sub">1 session &bull; ${oneAndDone.formatted_time}${oneAndDone.platform ? ` (${oneAndDone.platform})` : ""}</div>
+      </div>
+    `);
+  }
+
+  let hiddenGem = h.hidden_gem;
+  if (!hiddenGem && Array.isArray(r.games)) {
+    const cands = r.games.filter(g => Number(g.sessions || 0) >= 2 && Number(g.seconds || 0) > 0);
+    if (cands.length) {
+      const best = cands.sort((a, b) => (a.seconds / a.sessions) - (b.seconds / b.sessions))[0];
+      hiddenGem = {
+        name: best.name,
+        platform: best.platform,
+        sessions: best.sessions,
+        formatted_time: best.formatted_time || formatJsDuration(best.seconds),
+        avg_session_formatted: formatJsDuration(best.seconds / best.sessions),
+      };
+    }
+  }
+  if (hiddenGem) {
+    tiles.push(`
+      <div class="highlight-tile">
+        <div class="highlight-kicker">Hidden Gem</div>
+        <div class="highlight-val">${hiddenGem.name}</div>
+        <div class="highlight-sub">${hiddenGem.sessions} quick sessions &bull; avg ${hiddenGem.avg_session_formatted} (${hiddenGem.formatted_time} total)</div>
+      </div>
+    `);
+  }
+
+  if (h.time_of_day && h.time_of_day.peak_label) {
+    const tod = h.time_of_day;
+    tiles.push(`
+      <div class="highlight-tile">
+        <div class="highlight-kicker">Prime Gaming Hours</div>
+        <div class="highlight-val">${tod.peak_label}</div>
+        <div class="highlight-sub">${tod.peak_pct}% of playtime (${tod.peak_formatted})</div>
+      </div>
+    `);
+  }
+
+  if (!tiles.length) return "";
+  return `
+    <section class="card">
+      <div class="card-header">
+        <h3>Session Highlights</h3>
+        <span class="hint">Standout habits &amp; milestones from ${r.year}</span>
+      </div>
+      <div class="highlights-grid">${tiles.join("")}</div>
+    </section>
+  `;
+}
+
 function renderReport() {
   hideSteamTooltip();
   const r = currentReport;
@@ -1482,10 +1721,9 @@ function renderReport() {
       ${gamesHtml || "<p class='hint'>No games match this filter.</p>"}
     </section>
 
-    <section class="card">
-      <div class="card-header"><h3>Session Highlights</h3></div>
-      <p style="margin:0; font-size:0.95rem;"><strong>Longest Single Session:</strong> ${longestText}</p>
-    </section>
+    ${isWrapped ? renderWrappedHighlights(r) : ""}
+
+    ${renderWrappedSuggestions(r)}
   `;
 }
 

@@ -440,6 +440,7 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
     by_genre: dict[str, dict[str, Any]] = defaultdict(lambda: {"seconds": 0, "sessions": 0, "games": defaultdict(int)})
     by_weekday: dict[str, int] = defaultdict(int)
     by_day: dict[str, int] = defaultdict(int)
+    by_time_of_day: dict[str, int] = defaultdict(int)
     longest_session: dict[str, Any] = {"seconds": 0, "game": None, "device": None, "date": None}
 
     for s in sessions:
@@ -485,6 +486,16 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
             by_weekday[calendar.day_name[parsed_dt.weekday()]] += dur
             by_day[day_str] += dur
             by_game[rom_id]["dates"].add(day_str)
+            hr = parsed_dt.hour
+            if 5 <= hr < 12:
+                tod = "Morning"
+            elif 12 <= hr < 17:
+                tod = "Afternoon"
+            elif 17 <= hr < 22:
+                tod = "Evening"
+            else:
+                tod = "Late Night"
+            by_time_of_day[tod] += dur
 
         if dur > longest_session["seconds"]:
             longest_session = {
@@ -622,10 +633,193 @@ def generate_monthly_report(year: int, month: int, devices: dict[str, str]) -> d
         "platforms": platform_list,
         "genres": genre_list,
         "games": game_list,
+        "suggestions": build_wrapped_suggestions(game_list, genre_list, ROMM_URL),
         "ra_summary": ra_summary,
         "daily_activity": dict(sorted(by_day.items())),
         "weekday_activity": dict(by_weekday),
+        "time_of_day_activity": dict(by_time_of_day),
     }
+
+
+
+def _normalize_game_title(title: str) -> str:
+    return "".join(ch.lower() for ch in (title or "") if ch.isalnum())
+
+
+def _extract_similar_names(rom_payload: dict[str, Any]) -> list[str]:
+    meta = rom_payload.get("metadatum") if isinstance(rom_payload.get("metadatum"), dict) else {}
+    raw_lists = [
+        meta.get("similar_games"),
+        rom_payload.get("similar_games"),
+        meta.get("related_games"),
+    ]
+    names: list[str] = []
+    seen: set[str] = set()
+    for raw in raw_lists:
+        if not isinstance(raw, list):
+            continue
+        for item in raw:
+            name = ""
+            if isinstance(item, str):
+                name = item.strip()
+            elif isinstance(item, dict):
+                name = str(item.get("name") or item.get("title") or "").strip()
+            norm = _normalize_game_title(name)
+            if norm and norm not in seen:
+                seen.add(norm)
+                names.append(name)
+    return names
+
+
+def fetch_romm_library_catalog() -> list[dict[str, Any]]:
+    """Fetches a lightweight catalog of ROMs in RomM for library-matched recommendations."""
+    if not ROMM_URL or not ROMM_TOKEN:
+        return []
+    catalog: list[dict[str, Any]] = []
+    offset = 0
+    limit = 500
+    while True:
+        try:
+            resp = requests.get(
+                f"{ROMM_URL}/api/roms",
+                headers=HEADERS,
+                params={"limit": limit, "offset": offset, "with_provider_metadata": "false"},
+                timeout=30,
+            )
+            if resp.status_code != 200:
+                break
+            payload = resp.json()
+            items = (
+                payload.get("items")
+                or payload.get("data")
+                or payload.get("results")
+                or (payload if isinstance(payload, list) else [])
+            )
+            if not items:
+                break
+            for rom in items:
+                parsed = _parse_rom_item(rom)
+                if not parsed:
+                    continue
+                rid, info = parsed
+                catalog.append({
+                    "rom_id": rid,
+                    "name": info["name"],
+                    "norm_name": _normalize_game_title(info["name"]),
+                    "platform": info["platform"],
+                    "cover": info["cover"],
+                    "genres": info.get("genres") or [],
+                    "similar_names": _extract_similar_names(rom),
+                })
+            if len(items) < limit:
+                break
+            offset += limit
+        except Exception:
+            break
+    return catalog
+
+
+def build_wrapped_suggestions(
+    game_list: list[dict[str, Any]],
+    genre_list: list[dict[str, Any]],
+    romm_url: str,
+) -> list[dict[str, Any]]:
+    """
+    Builds library-matched game recommendations for Year in Review:
+    1. Prefers unplayed ROMs in RomM matching similar_games or top genres of played games.
+    2. If no unplayed games are available, falls back to top played ROMs in RomM.
+    """
+    played_ids = {int(g["rom_id"]) for g in game_list if g.get("rom_id") is not None}
+    played_norms = {_normalize_game_title(g.get("name", "")) for g in game_list if g.get("name")}
+    top_games = game_list[:12]
+
+    # Map normalized similar-game names -> list of played game titles that recommend them
+    similar_sources: dict[str, list[str]] = defaultdict(list)
+    played_genres_count: dict[str, int] = defaultdict(int)
+    for g in top_games:
+        g_name = g.get("name", "")
+        for tag in g.get("genres") or []:
+            played_genres_count[str(tag).lower()] += 1
+        rid = g.get("rom_id")
+        if rid and ROMM_URL and ROMM_TOKEN:
+            try:
+                resp = requests.get(f"{ROMM_URL}/api/roms/{rid}", headers=HEADERS, timeout=10)
+                if resp.status_code == 200:
+                    for sim_name in _extract_similar_names(resp.json()):
+                        sn = _normalize_game_title(sim_name)
+                        if sn and g_name not in similar_sources[sn]:
+                            similar_sources[sn].append(g_name)
+            except Exception:
+                continue
+
+    for g_entry in genre_list[:4]:
+        played_genres_count[str(g_entry.get("genre", "")).lower()] += 2
+
+    catalog = fetch_romm_library_catalog()
+    base_url = (romm_url or "").rstrip("/")
+
+    def _to_suggestion(item: dict[str, Any], reasons: list[str], score: int, is_fallback: bool = False) -> dict[str, Any]:
+        rid = int(item["rom_id"])
+        return {
+            "rom_id": rid,
+            "name": item["name"],
+            "platform": item["platform"],
+            "cover": item["cover"],
+            "url": f"{base_url}/rom/{rid}" if base_url else "",
+            "reasons": reasons[:2],
+            "score": score,
+            "is_fallback": is_fallback,
+        }
+
+    unplayed_scored: list[tuple[int, dict[str, Any]]] = []
+    for item in catalog:
+        rid = int(item["rom_id"])
+        norm = item["norm_name"]
+        if rid in played_ids or (norm and norm in played_norms):
+            continue
+
+        reasons: list[str] = []
+        score = 0
+
+        if norm in similar_sources:
+            srcs = similar_sources[norm]
+            score += 50 + len(srcs) * 20
+            reasons.append(f"Similar to {', '.join(srcs[:2])}")
+
+        matched_genres = [
+            tag for tag in (item.get("genres") or [])
+            if played_genres_count.get(str(tag).lower(), 0) > 0
+        ]
+        if matched_genres:
+            score += sum(played_genres_count[str(t).lower()] for t in matched_genres) * 5
+            reasons.append(f"Matches {', '.join(matched_genres[:2])}")
+
+        if score > 0:
+            unplayed_scored.append((score, _to_suggestion(item, reasons, score, is_fallback=False)))
+
+    unplayed_scored.sort(key=lambda x: (-x[0], x[1]["name"].lower()))
+    suggestions = [entry for _, entry in unplayed_scored[:8]]
+
+    # Fallback: if no unplayed games exist in RomM, recommend from most played games
+    if not suggestions and game_list:
+        for g in game_list[:8]:
+            rid = g.get("rom_id")
+            if rid is None:
+                continue
+            genres = g.get("genres") or []
+            reason = f"Matches {', '.join(genres[:2])}" if genres else "One of your most played games"
+            suggestions.append({
+                "rom_id": int(rid),
+                "name": g.get("name", ""),
+                "platform": g.get("platform", "Unknown"),
+                "cover": g.get("cover", ""),
+                "url": f"{base_url}/rom/{rid}" if base_url else "",
+                "reasons": [reason],
+                "score": int(g.get("seconds") or 0),
+                "is_fallback": True,
+            })
+
+    return suggestions
 
 
 def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
@@ -663,6 +857,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
     by_platform: dict[str, int] = defaultdict(int)
     by_genre: dict[str, dict[str, Any]] = defaultdict(lambda: {"seconds": 0, "sessions": 0, "games": defaultdict(int)})
     by_weekday: dict[str, int] = defaultdict(int)
+    by_time_of_day: dict[str, int] = defaultdict(int)
     monthly_trend: list[dict[str, Any]] = []
     months_seen_nums: list[int] = []
     longest_session: dict[str, Any] = {"seconds": 0, "game": None, "device": None, "date": None}
@@ -743,6 +938,9 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
 
         for wd, w_sec in mdata.get("weekday_activity", {}).items():
             by_weekday[wd] += w_sec
+
+        for tod, tod_sec in mdata.get("time_of_day_activity", {}).items():
+            by_time_of_day[tod] += tod_sec
 
         ls = mdata.get("longest_session", {})
         if ls.get("seconds", 0) > longest_session["seconds"]:
@@ -889,6 +1087,58 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
     peak_day = max(by_weekday.items(), key=lambda x: x[1])[0] if by_weekday else "N/A"
     peak_month = max(monthly_trend, key=lambda x: x["seconds"])["month"] if monthly_trend else "N/A"
 
+    # --- Session Highlights (Wrapped) ---
+    avg_session_sec = int(round(total_seconds / total_sessions)) if total_sessions else 0
+    top_streak_game = max(game_list, key=lambda g: g.get("longest_streak") or 0, default=None)
+
+    one_and_done_candidates = [g for g in game_list if int(g.get("sessions") or 0) == 1 and int(g.get("seconds") or 0) > 0]
+    one_and_done_game = max(one_and_done_candidates, key=lambda g: g["seconds"], default=None)
+
+    # Hidden gem: multi-session game with shortest average session time (frequent quick-pick favorite)
+    hidden_gem_candidates = [g for g in game_list if int(g.get("sessions") or 0) >= 2 and int(g.get("seconds") or 0) > 0]
+    hidden_gem_game = min(
+        hidden_gem_candidates,
+        key=lambda g: (g["seconds"] / max(g["sessions"], 1)),
+        default=None,
+    )
+
+    tod_total = sum(by_time_of_day.values())
+    time_of_day_summary = None
+    if tod_total > 0:
+        peak_tod, peak_tod_sec = max(by_time_of_day.items(), key=lambda x: x[1])
+        time_of_day_summary = {
+            "peak_label": peak_tod,
+            "peak_pct": round((peak_tod_sec / tod_total) * 100, 1),
+            "peak_formatted": format_duration(peak_tod_sec),
+            "breakdown": dict(by_time_of_day),
+        }
+
+    session_highlights = {
+        "marathon": longest_session if longest_session.get("seconds") else None,
+        "average_session": {
+            "seconds": avg_session_sec,
+            "formatted_time": format_duration(avg_session_sec),
+        },
+        "best_streak": {
+            "days": int(top_streak_game.get("longest_streak") or 0),
+            "game": top_streak_game.get("name"),
+            "platform": top_streak_game.get("platform"),
+        } if top_streak_game and (top_streak_game.get("longest_streak") or 0) > 0 else None,
+        "one_and_done": {
+            "name": one_and_done_game.get("name"),
+            "platform": one_and_done_game.get("platform"),
+            "formatted_time": one_and_done_game.get("formatted_time"),
+        } if one_and_done_game else None,
+        "hidden_gem": {
+            "name": hidden_gem_game.get("name"),
+            "platform": hidden_gem_game.get("platform"),
+            "sessions": hidden_gem_game.get("sessions"),
+            "formatted_time": hidden_gem_game.get("formatted_time"),
+            "avg_session_formatted": format_duration(int(round(hidden_gem_game["seconds"] / max(hidden_gem_game["sessions"], 1)))),
+        } if hidden_gem_game else None,
+        "time_of_day": time_of_day_summary,
+    }
+
     return {
         "type": "wrapped",
         "romm_url": ROMM_URL,
@@ -909,6 +1159,7 @@ def build_wrapped_from_months(year: int, data_dir: Path) -> dict[str, Any]:
         "platforms": platform_list,
         "genres": genre_list,
         "games": game_list,
+        "suggestions": build_wrapped_suggestions(game_list, genre_list, ROMM_URL),
         "ra_summary": ra_summary,
         "monthly_trend": monthly_trend,
     }
