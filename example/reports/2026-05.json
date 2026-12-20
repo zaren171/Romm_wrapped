@@ -1,0 +1,406 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-05",
+  "year": 2026,
+  "month": 5,
+  "title": "May 2026",
+  "generated_at": "2026-05-31T23:55:00+00:00",
+  "total_seconds": 37200,
+  "total_formatted": "10h 20m",
+  "total_sessions": 10,
+  "unique_games": 3,
+  "active_days": 9,
+  "peak_weekday": "Saturday",
+  "longest_session": {
+    "seconds": 6678,
+    "formatted_time": "1h 51m",
+    "game": "Cobalt Hollow",
+    "device": "Steam Deck",
+    "date": "May 16, 2026"
+  },
+  "devices": [
+    {
+      "device": "Retroid Pocket",
+      "seconds": 21330,
+      "formatted_time": "5h 55m",
+      "sessions": 5,
+      "pct": 57.3,
+      "top_game": "Cobalt Hollow"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 6930,
+      "formatted_time": "1h 55m",
+      "sessions": 2,
+      "pct": 18.6,
+      "top_game": "Cobalt Hollow"
+    },
+    {
+      "device": "Desktop PC",
+      "seconds": 4620,
+      "formatted_time": "1h 17m",
+      "sessions": 2,
+      "pct": 12.4,
+      "top_game": "Neon Strike DX"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 4320,
+      "formatted_time": "1h 12m",
+      "sessions": 1,
+      "pct": 11.6,
+      "top_game": "Timber & Tide"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 19800,
+      "formatted_time": "5h 30m",
+      "pct": 53.2
+    },
+    {
+      "platform": "Nintendo DS",
+      "seconds": 10800,
+      "formatted_time": "3h 0m",
+      "pct": 29.0
+    },
+    {
+      "platform": "Arcade",
+      "seconds": 6600,
+      "formatted_time": "1h 50m",
+      "pct": 17.7
+    }
+  ],
+  "genres": [
+    {
+      "genre": "Adventure",
+      "seconds": 30600,
+      "hours": 8.5,
+      "formatted_time": "8h 30m",
+      "sessions": 7,
+      "game_count": 2,
+      "pct": 82.3,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 30m"
+    },
+    {
+      "genre": "Platformer",
+      "seconds": 19800,
+      "hours": 5.5,
+      "formatted_time": "5h 30m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 53.2,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 30m"
+    },
+    {
+      "genre": "Metroidvania",
+      "seconds": 19800,
+      "hours": 5.5,
+      "formatted_time": "5h 30m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 53.2,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 30m"
+    },
+    {
+      "genre": "Simulation",
+      "seconds": 10800,
+      "hours": 3.0,
+      "formatted_time": "3h 0m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 29.0,
+      "top_game": "Timber & Tide",
+      "top_game_time": "3h 0m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 10800,
+      "hours": 3.0,
+      "formatted_time": "3h 0m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 29.0,
+      "top_game": "Timber & Tide",
+      "top_game_time": "3h 0m"
+    },
+    {
+      "genre": "Shooter",
+      "seconds": 6600,
+      "hours": 1.8,
+      "formatted_time": "1h 50m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 17.7,
+      "top_game": "Neon Strike DX",
+      "top_game_time": "1h 50m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 6600,
+      "hours": 1.8,
+      "formatted_time": "1h 50m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 17.7,
+      "top_game": "Neon Strike DX",
+      "top_game_time": "1h 50m"
+    },
+    {
+      "genre": "Action",
+      "seconds": 6600,
+      "hours": 1.8,
+      "formatted_time": "1h 50m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 17.7,
+      "top_game": "Neon Strike DX",
+      "top_game_time": "1h 50m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 103,
+      "name": "Cobalt Hollow",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/cobalt-hollow.svg",
+      "genres": [
+        "Platformer",
+        "Metroidvania",
+        "Adventure"
+      ],
+      "seconds": 19800,
+      "formatted_time": "5h 30m",
+      "sessions": 4,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 12870,
+        "Steam Deck": 6930
+      },
+      "active_dates": [
+        "2026-05-08",
+        "2026-05-16",
+        "2026-05-23",
+        "2026-05-25"
+      ],
+      "longest_streak": 1,
+      "pct": 53.2,
+      "ra": {
+        "ra_game_id": 9103,
+        "total_achievements": 24,
+        "total_unlocked_all_time": 6,
+        "earned_this_month": 3,
+        "points_this_month": 36,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Subterranean Map",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-05-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Double Vault",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-05-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Echo Chamber",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-05-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 108,
+      "name": "Timber & Tide",
+      "platform": "Nintendo DS",
+      "cover": "example/assets/covers/timber-and-tide.svg",
+      "genres": [
+        "Simulation",
+        "Adventure",
+        "Puzzle"
+      ],
+      "seconds": 10800,
+      "formatted_time": "3h 0m",
+      "sessions": 3,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 6480,
+        "Mobile Web": 4320
+      },
+      "active_dates": [
+        "2026-05-04",
+        "2026-05-08",
+        "2026-05-27"
+      ],
+      "longest_streak": 1,
+      "pct": 29.0,
+      "ra": null
+    },
+    {
+      "rom_id": 107,
+      "name": "Neon Strike DX",
+      "platform": "Arcade",
+      "cover": "example/assets/covers/neon-strike-dx.svg",
+      "genres": [
+        "Shooter",
+        "Arcade",
+        "Action"
+      ],
+      "seconds": 6600,
+      "formatted_time": "1h 50m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 4620,
+        "Retroid Pocket": 1980
+      },
+      "active_dates": [
+        "2026-05-18",
+        "2026-05-19",
+        "2026-05-26"
+      ],
+      "longest_streak": 2,
+      "pct": 17.7,
+      "ra": {
+        "ra_game_id": 9107,
+        "total_achievements": 15,
+        "total_unlocked_all_time": 2,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Chain x50",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-05-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 2,
+    "achievements_earned": 4,
+    "points_earned": 46,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 103,
+        "name": "Cobalt Hollow",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/cobalt-hollow.svg",
+        "unlocked_all_time": 6,
+        "total_achievements": 24,
+        "earned_in_period": 3
+      },
+      {
+        "rom_id": 107,
+        "name": "Neon Strike DX",
+        "platform": "Arcade",
+        "cover": "example/assets/covers/neon-strike-dx.svg",
+        "unlocked_all_time": 2,
+        "total_achievements": 15,
+        "earned_in_period": 1
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-05-04": 3403,
+    "2026-05-08": 8189,
+    "2026-05-16": 6678,
+    "2026-05-18": 2540,
+    "2026-05-19": 1993,
+    "2026-05-23": 5263,
+    "2026-05-25": 3101,
+    "2026-05-26": 2067,
+    "2026-05-27": 3966
+  },
+  "weekday_activity": {
+    "Friday": 8189,
+    "Saturday": 11941,
+    "Monday": 9044,
+    "Wednesday": 3966,
+    "Tuesday": 4060
+  },
+  "time_of_day_activity": {
+    "Evening": 17088,
+    "Morning": 8671,
+    "Afternoon": 3403,
+    "Late Night": 8038
+  }
+}

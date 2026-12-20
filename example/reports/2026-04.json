@@ -1,0 +1,416 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-04",
+  "year": 2026,
+  "month": 4,
+  "title": "April 2026",
+  "generated_at": "2026-04-30T23:55:00+00:00",
+  "total_seconds": 37500,
+  "total_formatted": "10h 25m",
+  "total_sessions": 11,
+  "unique_games": 3,
+  "active_days": 10,
+  "peak_weekday": "Wednesday",
+  "longest_session": {
+    "seconds": 6187,
+    "formatted_time": "1h 43m",
+    "game": "Starlight Drifters",
+    "device": "Steam Deck",
+    "date": "Apr 16, 2026"
+  },
+  "devices": [
+    {
+      "device": "Desktop PC",
+      "seconds": 15120,
+      "formatted_time": "4h 12m",
+      "sessions": 2,
+      "pct": 40.3,
+      "top_game": "Starlight Drifters"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 10260,
+      "formatted_time": "2h 51m",
+      "sessions": 3,
+      "pct": 27.4,
+      "top_game": "Starlight Drifters"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 9480,
+      "formatted_time": "2h 38m",
+      "sessions": 4,
+      "pct": 25.3,
+      "top_game": "Cobalt Hollow"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 2640,
+      "formatted_time": "44m",
+      "sessions": 2,
+      "pct": 7.0,
+      "top_game": "Solstice Puzzle"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "PlayStation",
+      "seconds": 21600,
+      "formatted_time": "6h 0m",
+      "pct": 57.6
+    },
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 12600,
+      "formatted_time": "3h 30m",
+      "pct": 33.6
+    },
+    {
+      "platform": "SNES",
+      "seconds": 3300,
+      "formatted_time": "55m",
+      "pct": 8.8
+    }
+  ],
+  "genres": [
+    {
+      "genre": "Action",
+      "seconds": 21600,
+      "hours": 6.0,
+      "formatted_time": "6h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 57.6,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "6h 0m"
+    },
+    {
+      "genre": "Sci-Fi",
+      "seconds": 21600,
+      "hours": 6.0,
+      "formatted_time": "6h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 57.6,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "6h 0m"
+    },
+    {
+      "genre": "RPG",
+      "seconds": 21600,
+      "hours": 6.0,
+      "formatted_time": "6h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 57.6,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "6h 0m"
+    },
+    {
+      "genre": "Platformer",
+      "seconds": 12600,
+      "hours": 3.5,
+      "formatted_time": "3h 30m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 33.6,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "3h 30m"
+    },
+    {
+      "genre": "Metroidvania",
+      "seconds": 12600,
+      "hours": 3.5,
+      "formatted_time": "3h 30m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 33.6,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "3h 30m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 12600,
+      "hours": 3.5,
+      "formatted_time": "3h 30m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 33.6,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "3h 30m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 3300,
+      "hours": 0.9,
+      "formatted_time": "55m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 8.8,
+      "top_game": "Solstice Puzzle",
+      "top_game_time": "55m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 3300,
+      "hours": 0.9,
+      "formatted_time": "55m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 8.8,
+      "top_game": "Solstice Puzzle",
+      "top_game_time": "55m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 102,
+      "name": "Starlight Drifters",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/starlight-drifters.svg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "RPG"
+      ],
+      "seconds": 21600,
+      "formatted_time": "6h 0m",
+      "sessions": 4,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 15120,
+        "Steam Deck": 6480
+      },
+      "active_dates": [
+        "2026-04-14",
+        "2026-04-16",
+        "2026-04-24",
+        "2026-04-29"
+      ],
+      "longest_streak": 1,
+      "pct": 57.6,
+      "ra": {
+        "ra_game_id": 9102,
+        "total_achievements": 40,
+        "total_unlocked_all_time": 4,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Nebula Crossing",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-04-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Rogue Freighter",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-04-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 103,
+      "name": "Cobalt Hollow",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/cobalt-hollow.svg",
+      "genres": [
+        "Platformer",
+        "Metroidvania",
+        "Adventure"
+      ],
+      "seconds": 12600,
+      "formatted_time": "3h 30m",
+      "sessions": 3,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 8820,
+        "Steam Deck": 3780
+      },
+      "active_dates": [
+        "2026-04-15",
+        "2026-04-18",
+        "2026-04-29"
+      ],
+      "longest_streak": 1,
+      "pct": 33.6,
+      "ra": {
+        "ra_game_id": 9103,
+        "total_achievements": 24,
+        "total_unlocked_all_time": 3,
+        "earned_this_month": 3,
+        "points_this_month": 36,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Lantern Lit",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-04-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Crystal Dash",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-04-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Hollow Guardian",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-04-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 110,
+      "name": "Solstice Puzzle",
+      "platform": "SNES",
+      "cover": "example/assets/covers/solstice-puzzle.svg",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "seconds": 3300,
+      "formatted_time": "55m",
+      "sessions": 4,
+      "primary_device": "Mobile Web",
+      "devices": {
+        "Mobile Web": 2640,
+        "Retroid Pocket": 660
+      },
+      "active_dates": [
+        "2026-04-03",
+        "2026-04-08",
+        "2026-04-12",
+        "2026-04-27"
+      ],
+      "longest_streak": 1,
+      "pct": 8.8,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 2,
+    "achievements_earned": 5,
+    "points_earned": 56,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 103,
+        "name": "Cobalt Hollow",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/cobalt-hollow.svg",
+        "unlocked_all_time": 3,
+        "total_achievements": 24,
+        "earned_in_period": 3
+      },
+      {
+        "rom_id": 102,
+        "name": "Starlight Drifters",
+        "platform": "PlayStation",
+        "cover": "example/assets/covers/starlight-drifters.svg",
+        "unlocked_all_time": 4,
+        "total_achievements": 40,
+        "earned_in_period": 2
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-04-03": 580,
+    "2026-04-08": 970,
+    "2026-04-12": 1003,
+    "2026-04-14": 6169,
+    "2026-04-15": 3534,
+    "2026-04-16": 6187,
+    "2026-04-18": 3499,
+    "2026-04-24": 3546,
+    "2026-04-27": 747,
+    "2026-04-29": 11265
+  },
+  "weekday_activity": {
+    "Tuesday": 6169,
+    "Thursday": 6187,
+    "Friday": 4126,
+    "Wednesday": 15769,
+    "Saturday": 3499,
+    "Sunday": 1003,
+    "Monday": 747
+  },
+  "time_of_day_activity": {
+    "Late Night": 13286,
+    "Afternoon": 6187,
+    "Evening": 18027
+  }
+}

@@ -819,16 +819,39 @@ let currentReport = null;
 let selectedDevice = "ALL";
 let selectedGenreMetric = "time";
 
+function resolveDataDir() {
+  const raw = new URLSearchParams(location.search).get("data");
+  if (!raw) return "data";
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("//") || trimmed.includes(":")) return "data";
+  const cleaned = trimmed.replace(/^\/+|\/+$/g, "");
+  const parts = cleaned.split("/").filter(Boolean);
+  if (!parts.length || parts.some(p => p === "." || p === ".." || !/^[a-zA-Z0-9._-]+$/.test(p))) {
+    return "data";
+  }
+  return parts.join("/");
+}
+
+const DATA_DIR = resolveDataDir();
+
+function resolveReportFile(entry) {
+  const file = String(entry?.file || "").replace(/^\/+/, "");
+  if (file.startsWith(`${DATA_DIR}/`)) return file;
+  const name = file.split("/").pop();
+  return name ? `${DATA_DIR}/${name}` : "";
+}
+
 async function init() {
   try {
-    const res = await fetch("data/manifest.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("Could not load data/manifest.json");
+    const manifestPath = `${DATA_DIR}/manifest.json`;
+    const res = await fetch(manifestPath, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Could not load ${manifestPath}`);
     const json = await res.json();
     manifest = json.reports || [];
 
     if (!manifest.length) {
       document.getElementById("app").innerHTML =
-        `<div class="empty-state">No reports found in <code>data/manifest.json</code>. Run <code>romm_wrapped.py</code> first.</div>`;
+        `<div class="empty-state">No reports found in <code>${manifestPath}</code>. Run <code>romm_wrapped.py</code> first.</div>`;
       return;
     }
 
@@ -881,7 +904,7 @@ async function loadReport(slug) {
   const entry = manifest.find(r => r.slug === slug);
   if (!entry) return;
 
-  const res = await fetch(entry.file, { cache: "no-store" });
+  const res = await fetch(resolveReportFile(entry), { cache: "no-store" });
   currentReport = await res.json();
   selectedDevice = "ALL";
   location.hash = slug;

@@ -1,0 +1,468 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-08",
+  "year": 2026,
+  "month": 8,
+  "title": "August 2026",
+  "generated_at": "2026-08-31T23:55:00+00:00",
+  "total_seconds": 69900,
+  "total_formatted": "19h 25m",
+  "total_sessions": 19,
+  "unique_games": 4,
+  "active_days": 15,
+  "peak_weekday": "Friday",
+  "longest_session": {
+    "seconds": 6875,
+    "formatted_time": "1h 54m",
+    "game": "Ashen Citadel",
+    "device": "Steam Deck",
+    "date": "Aug 28, 2026"
+  },
+  "devices": [
+    {
+      "device": "Steam Deck",
+      "seconds": 28800,
+      "formatted_time": "8h 0m",
+      "sessions": 5,
+      "pct": 41.2,
+      "top_game": "Chrono Rift"
+    },
+    {
+      "device": "Desktop PC",
+      "seconds": 24000,
+      "formatted_time": "6h 40m",
+      "sessions": 5,
+      "pct": 34.3,
+      "top_game": "Ashen Citadel"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 10680,
+      "formatted_time": "2h 58m",
+      "sessions": 4,
+      "pct": 15.3,
+      "top_game": "Pixel Tactics Zero"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 6420,
+      "formatted_time": "1h 47m",
+      "sessions": 5,
+      "pct": 9.2,
+      "top_game": "Pixel Tactics Zero"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "SNES",
+      "seconds": 35100,
+      "formatted_time": "9h 45m",
+      "pct": 50.2
+    },
+    {
+      "platform": "PlayStation 2",
+      "seconds": 21600,
+      "formatted_time": "6h 0m",
+      "pct": 30.9
+    },
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 13200,
+      "formatted_time": "3h 40m",
+      "pct": 18.9
+    }
+  ],
+  "genres": [
+    {
+      "genre": "RPG",
+      "seconds": 66000,
+      "hours": 18.3,
+      "formatted_time": "18h 20m",
+      "sessions": 14,
+      "game_count": 3,
+      "pct": 94.4,
+      "top_game": "Chrono Rift",
+      "top_game_time": "8h 40m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 38700,
+      "hours": 10.8,
+      "formatted_time": "10h 45m",
+      "sessions": 13,
+      "game_count": 3,
+      "pct": 55.4,
+      "top_game": "Ashen Citadel",
+      "top_game_time": "6h 0m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 31200,
+      "hours": 8.7,
+      "formatted_time": "8h 40m",
+      "sessions": 6,
+      "game_count": 1,
+      "pct": 44.6,
+      "top_game": "Chrono Rift",
+      "top_game_time": "8h 40m"
+    },
+    {
+      "genre": "Fantasy",
+      "seconds": 31200,
+      "hours": 8.7,
+      "formatted_time": "8h 40m",
+      "sessions": 6,
+      "game_count": 1,
+      "pct": 44.6,
+      "top_game": "Chrono Rift",
+      "top_game_time": "8h 40m"
+    },
+    {
+      "genre": "Action",
+      "seconds": 21600,
+      "hours": 6.0,
+      "formatted_time": "6h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 30.9,
+      "top_game": "Ashen Citadel",
+      "top_game_time": "6h 0m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 17100,
+      "hours": 4.8,
+      "formatted_time": "4h 45m",
+      "sessions": 9,
+      "game_count": 2,
+      "pct": 24.5,
+      "top_game": "Pixel Tactics Zero",
+      "top_game_time": "3h 40m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 101,
+      "name": "Chrono Rift",
+      "platform": "SNES",
+      "cover": "example/assets/covers/chrono-rift.svg",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Fantasy"
+      ],
+      "seconds": 31200,
+      "formatted_time": "8h 40m",
+      "sessions": 6,
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 23400,
+        "Desktop PC": 7800
+      },
+      "active_dates": [
+        "2026-08-05",
+        "2026-08-11",
+        "2026-08-17",
+        "2026-08-24",
+        "2026-08-28",
+        "2026-08-29"
+      ],
+      "longest_streak": 2,
+      "pct": 44.6,
+      "ra": {
+        "ra_game_id": 9101,
+        "total_achievements": 32,
+        "total_unlocked_all_time": 32,
+        "earned_this_month": 2,
+        "points_this_month": 30,
+        "completed_100_this_month": true,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Lost Sanctuary",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-08-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Temporal Drift",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-08-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 105,
+      "name": "Ashen Citadel",
+      "platform": "PlayStation 2",
+      "cover": "example/assets/covers/ashen-citadel.svg",
+      "genres": [
+        "Action",
+        "RPG",
+        "Strategy"
+      ],
+      "seconds": 21600,
+      "formatted_time": "6h 0m",
+      "sessions": 4,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 16200,
+        "Steam Deck": 5400
+      },
+      "active_dates": [
+        "2026-08-06",
+        "2026-08-09",
+        "2026-08-17",
+        "2026-08-28"
+      ],
+      "longest_streak": 1,
+      "pct": 30.9,
+      "ra": {
+        "ra_game_id": 9105,
+        "total_achievements": 36,
+        "total_unlocked_all_time": 5,
+        "earned_this_month": 2,
+        "points_this_month": 30,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "War Banner",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-08-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Siege Breaker",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-08-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 106,
+      "name": "Pixel Tactics Zero",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/pixel-tactics-zero.svg",
+      "genres": [
+        "Strategy",
+        "RPG",
+        "Puzzle"
+      ],
+      "seconds": 13200,
+      "formatted_time": "3h 40m",
+      "sessions": 4,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 9900,
+        "Mobile Web": 3300
+      },
+      "active_dates": [
+        "2026-08-02",
+        "2026-08-21",
+        "2026-08-27",
+        "2026-08-28"
+      ],
+      "longest_streak": 2,
+      "pct": 18.9,
+      "ra": {
+        "ra_game_id": 9106,
+        "total_achievements": 18,
+        "total_unlocked_all_time": 4,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "High Ground",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-08-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Skirmish Victor",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-08-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 110,
+      "name": "Solstice Puzzle",
+      "platform": "SNES",
+      "cover": "example/assets/covers/solstice-puzzle.svg",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "seconds": 3900,
+      "formatted_time": "1h 5m",
+      "sessions": 5,
+      "primary_device": "Mobile Web",
+      "devices": {
+        "Mobile Web": 3120,
+        "Retroid Pocket": 780
+      },
+      "active_dates": [
+        "2026-08-04",
+        "2026-08-08",
+        "2026-08-11",
+        "2026-08-15",
+        "2026-08-23"
+      ],
+      "longest_streak": 1,
+      "pct": 5.6,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 3,
+    "achievements_earned": 6,
+    "points_earned": 80,
+    "completed_100_games": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked": 32,
+        "total": 32
+      }
+    ],
+    "games_with_achievements": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked_all_time": 32,
+        "total_achievements": 32,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 105,
+        "name": "Ashen Citadel",
+        "platform": "PlayStation 2",
+        "cover": "example/assets/covers/ashen-citadel.svg",
+        "unlocked_all_time": 5,
+        "total_achievements": 36,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 106,
+        "name": "Pixel Tactics Zero",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/pixel-tactics-zero.svg",
+        "unlocked_all_time": 4,
+        "total_achievements": 18,
+        "earned_in_period": 2
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-08-02": 3240,
+    "2026-08-04": 849,
+    "2026-08-05": 6805,
+    "2026-08-06": 5251,
+    "2026-08-08": 520,
+    "2026-08-09": 4117,
+    "2026-08-11": 5444,
+    "2026-08-15": 576,
+    "2026-08-17": 10188,
+    "2026-08-21": 3155,
+    "2026-08-23": 963,
+    "2026-08-24": 6033,
+    "2026-08-27": 4229,
+    "2026-08-28": 14487,
+    "2026-08-29": 4043
+  },
+  "weekday_activity": {
+    "Wednesday": 6805,
+    "Tuesday": 6293,
+    "Monday": 16221,
+    "Friday": 17642,
+    "Saturday": 5139,
+    "Thursday": 9480,
+    "Sunday": 8320
+  },
+  "time_of_day_activity": {
+    "Morning": 7325,
+    "Evening": 23460,
+    "Late Night": 26883,
+    "Afternoon": 12232
+  }
+}

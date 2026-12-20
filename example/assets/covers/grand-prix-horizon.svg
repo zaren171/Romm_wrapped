@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <linearGradient id="bg-grand-prix-horizon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b1f3b"/>
+      <stop offset="65%" stop-color="#454ade"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </linearGradient>
+    <radialGradient id="glow-grand-prix-horizon" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#f9c74f" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f9c74f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="400" rx="14" fill="url(#bg-grand-prix-horizon)"/>
+  <rect width="300" height="400" rx="14" fill="url(#glow-grand-prix-horizon)"/>
+  <rect x="12" y="12" width="276" height="376" rx="10" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+  <rect x="26" y="26" width="142" height="26" rx="13" fill="rgba(11,14,20,0.65)" stroke="rgba(255,255,255,0.2)"/>
+  <text x="97" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#f9c74f">NINTENDO 64</text>
+  <g>
+        <polygon points="150,120 275,275 25,275" fill="#18121a" opacity="0.9"/>
+        <line x1="150" y1="120" x2="25" y2="275" stroke="#f9c74f" stroke-width="4"/>
+        <line x1="150" y1="120" x2="275" y2="275" stroke="#f9c74f" stroke-width="4"/>
+        <line x1="150" y1="138" x2="150" y2="270" stroke="#ffffff" stroke-width="4" stroke-dasharray="18 16"/>
+        <circle cx="150" cy="122" r="38" fill="#f9c74f" opacity="0.85"/>
+        <line x1="65" y1="122" x2="235" y2="122" stroke="#454ade" stroke-width="4" opacity="0.9"/>
+        </g>
+  <rect x="0" y="280" width="300" height="120" fill="rgba(11,14,20,0.72)"/>
+  <line x1="28" y1="280" x2="272" y2="280" stroke="#f9c74f" stroke-width="2" opacity="0.65"/>
+  <text x="150" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#f9c74f">APEX EDITION</text>
+  <text x="150" y="330" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="800" fill="#ffffff">Grand</text><text x="150" y="358" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="800" fill="#ffffff">Prix Horizon</text>
+</svg>

@@ -1,0 +1,634 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-12",
+  "year": 2026,
+  "month": 12,
+  "title": "December 2026",
+  "generated_at": "2026-12-31T23:55:00+00:00",
+  "total_seconds": 84600,
+  "total_formatted": "23h 30m",
+  "total_sessions": 20,
+  "unique_games": 6,
+  "active_days": 14,
+  "peak_weekday": "Thursday",
+  "longest_session": {
+    "seconds": 6668,
+    "formatted_time": "1h 51m",
+    "game": "Chrono Rift",
+    "device": "Desktop PC",
+    "date": "Dec 31, 2026"
+  },
+  "devices": [
+    {
+      "device": "Desktop PC",
+      "seconds": 41610,
+      "formatted_time": "11h 33m",
+      "sessions": 11,
+      "pct": 49.2,
+      "top_game": "Ashen Citadel"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 29730,
+      "formatted_time": "8h 15m",
+      "sessions": 5,
+      "pct": 35.1,
+      "top_game": "Chrono Rift"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 10980,
+      "formatted_time": "3h 3m",
+      "sessions": 3,
+      "pct": 13.0,
+      "top_game": "Ridgebreaker 64"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 2280,
+      "formatted_time": "38m",
+      "sessions": 1,
+      "pct": 2.7,
+      "top_game": "Timber & Tide"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "SNES",
+      "seconds": 29400,
+      "formatted_time": "8h 10m",
+      "pct": 34.8
+    },
+    {
+      "platform": "PlayStation",
+      "seconds": 15600,
+      "formatted_time": "4h 20m",
+      "pct": 18.4
+    },
+    {
+      "platform": "PlayStation 2",
+      "seconds": 15000,
+      "formatted_time": "4h 10m",
+      "pct": 17.7
+    },
+    {
+      "platform": "Nintendo 64",
+      "seconds": 11100,
+      "formatted_time": "3h 5m",
+      "pct": 13.1
+    },
+    {
+      "platform": "Arcade",
+      "seconds": 7800,
+      "formatted_time": "2h 10m",
+      "pct": 9.2
+    },
+    {
+      "platform": "Nintendo DS",
+      "seconds": 5700,
+      "formatted_time": "1h 35m",
+      "pct": 6.7
+    }
+  ],
+  "genres": [
+    {
+      "genre": "RPG",
+      "seconds": 60000,
+      "hours": 16.7,
+      "formatted_time": "16h 40m",
+      "sessions": 12,
+      "game_count": 3,
+      "pct": 70.9,
+      "top_game": "Chrono Rift",
+      "top_game_time": "8h 10m"
+    },
+    {
+      "genre": "Action",
+      "seconds": 38400,
+      "hours": 10.7,
+      "formatted_time": "10h 40m",
+      "sessions": 9,
+      "game_count": 3,
+      "pct": 45.4,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "4h 20m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 35100,
+      "hours": 9.8,
+      "formatted_time": "9h 45m",
+      "sessions": 8,
+      "game_count": 2,
+      "pct": 41.5,
+      "top_game": "Chrono Rift",
+      "top_game_time": "8h 10m"
+    },
+    {
+      "genre": "Fantasy",
+      "seconds": 29400,
+      "hours": 8.2,
+      "formatted_time": "8h 10m",
+      "sessions": 6,
+      "game_count": 1,
+      "pct": 34.8,
+      "top_game": "Chrono Rift",
+      "top_game_time": "8h 10m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 18900,
+      "hours": 5.2,
+      "formatted_time": "5h 15m",
+      "sessions": 6,
+      "game_count": 2,
+      "pct": 22.3,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 5m"
+    },
+    {
+      "genre": "Sci-Fi",
+      "seconds": 15600,
+      "hours": 4.3,
+      "formatted_time": "4h 20m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 18.4,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "4h 20m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 15000,
+      "hours": 4.2,
+      "formatted_time": "4h 10m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 17.7,
+      "top_game": "Ashen Citadel",
+      "top_game_time": "4h 10m"
+    },
+    {
+      "genre": "Racing",
+      "seconds": 11100,
+      "hours": 3.1,
+      "formatted_time": "3h 5m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 13.1,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 5m"
+    },
+    {
+      "genre": "Shooter",
+      "seconds": 7800,
+      "hours": 2.2,
+      "formatted_time": "2h 10m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 9.2,
+      "top_game": "Neon Strike DX",
+      "top_game_time": "2h 10m"
+    },
+    {
+      "genre": "Simulation",
+      "seconds": 5700,
+      "hours": 1.6,
+      "formatted_time": "1h 35m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 6.7,
+      "top_game": "Timber & Tide",
+      "top_game_time": "1h 35m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 5700,
+      "hours": 1.6,
+      "formatted_time": "1h 35m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 6.7,
+      "top_game": "Timber & Tide",
+      "top_game_time": "1h 35m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 101,
+      "name": "Chrono Rift",
+      "platform": "SNES",
+      "cover": "example/assets/covers/chrono-rift.svg",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Fantasy"
+      ],
+      "seconds": 29400,
+      "formatted_time": "8h 10m",
+      "sessions": 6,
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 22050,
+        "Desktop PC": 7350
+      },
+      "active_dates": [
+        "2026-12-03",
+        "2026-12-10",
+        "2026-12-16",
+        "2026-12-21",
+        "2026-12-25",
+        "2026-12-31"
+      ],
+      "longest_streak": 1,
+      "pct": 34.8,
+      "ra": {
+        "ra_game_id": 9101,
+        "total_achievements": 32,
+        "total_unlocked_all_time": 34,
+        "earned_this_month": 2,
+        "points_this_month": 30,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Aeon Vanguard",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "True Ending",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-12-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 102,
+      "name": "Starlight Drifters",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/starlight-drifters.svg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "RPG"
+      ],
+      "seconds": 15600,
+      "formatted_time": "4h 20m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 10920,
+        "Steam Deck": 4680
+      },
+      "active_dates": [
+        "2026-12-14",
+        "2026-12-19",
+        "2026-12-26"
+      ],
+      "longest_streak": 1,
+      "pct": 18.4,
+      "ra": {
+        "ra_game_id": 9102,
+        "total_achievements": 40,
+        "total_unlocked_all_time": 12,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Captain's Log",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Outer Rim Ace",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-12-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 105,
+      "name": "Ashen Citadel",
+      "platform": "PlayStation 2",
+      "cover": "example/assets/covers/ashen-citadel.svg",
+      "genres": [
+        "Action",
+        "RPG",
+        "Strategy"
+      ],
+      "seconds": 15000,
+      "formatted_time": "4h 10m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 12000,
+        "Steam Deck": 3000
+      },
+      "active_dates": [
+        "2026-12-03",
+        "2026-12-14",
+        "2026-12-17"
+      ],
+      "longest_streak": 1,
+      "pct": 17.7,
+      "ra": {
+        "ra_game_id": 9105,
+        "total_achievements": 36,
+        "total_unlocked_all_time": 7,
+        "earned_this_month": 2,
+        "points_this_month": 30,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Keep Restored",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Ashborn Duel",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-12-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 104,
+      "name": "Ridgebreaker 64",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/ridgebreaker-64.svg",
+      "genres": [
+        "Racing",
+        "Arcade"
+      ],
+      "seconds": 11100,
+      "formatted_time": "3h 5m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 6660,
+        "Retroid Pocket": 4440
+      },
+      "active_dates": [
+        "2026-12-03",
+        "2026-12-06",
+        "2026-12-31"
+      ],
+      "longest_streak": 1,
+      "pct": 13.1,
+      "ra": {
+        "ra_game_id": 9104,
+        "total_achievements": 20,
+        "total_unlocked_all_time": 8,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Track Record",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 107,
+      "name": "Neon Strike DX",
+      "platform": "Arcade",
+      "cover": "example/assets/covers/neon-strike-dx.svg",
+      "genres": [
+        "Shooter",
+        "Arcade",
+        "Action"
+      ],
+      "seconds": 7800,
+      "formatted_time": "2h 10m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 4680,
+        "Retroid Pocket": 3120
+      },
+      "active_dates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-08"
+      ],
+      "longest_streak": 2,
+      "pct": 9.2,
+      "ra": {
+        "ra_game_id": 9107,
+        "total_achievements": 15,
+        "total_unlocked_all_time": 4,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "One Credit",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 108,
+      "name": "Timber & Tide",
+      "platform": "Nintendo DS",
+      "cover": "example/assets/covers/timber-and-tide.svg",
+      "genres": [
+        "Simulation",
+        "Adventure",
+        "Puzzle"
+      ],
+      "seconds": 5700,
+      "formatted_time": "1h 35m",
+      "sessions": 2,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 3420,
+        "Mobile Web": 2280
+      },
+      "active_dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "longest_streak": 1,
+      "pct": 6.7,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 5,
+    "achievements_earned": 8,
+    "points_earned": 100,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked_all_time": 34,
+        "total_achievements": 32,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 102,
+        "name": "Starlight Drifters",
+        "platform": "PlayStation",
+        "cover": "example/assets/covers/starlight-drifters.svg",
+        "unlocked_all_time": 12,
+        "total_achievements": 40,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 105,
+        "name": "Ashen Citadel",
+        "platform": "PlayStation 2",
+        "cover": "example/assets/covers/ashen-citadel.svg",
+        "unlocked_all_time": 7,
+        "total_achievements": 36,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 104,
+        "name": "Ridgebreaker 64",
+        "platform": "Nintendo 64",
+        "cover": "example/assets/covers/ridgebreaker-64.svg",
+        "unlocked_all_time": 8,
+        "total_achievements": 20,
+        "earned_in_period": 1
+      },
+      {
+        "rom_id": 107,
+        "name": "Neon Strike DX",
+        "platform": "Arcade",
+        "cover": "example/assets/covers/neon-strike-dx.svg",
+        "unlocked_all_time": 4,
+        "total_achievements": 15,
+        "earned_in_period": 1
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-12-02": 3699,
+    "2026-12-03": 16770,
+    "2026-12-06": 4105,
+    "2026-12-08": 2003,
+    "2026-12-10": 4101,
+    "2026-12-14": 8713,
+    "2026-12-16": 3799,
+    "2026-12-17": 5529,
+    "2026-12-19": 6384,
+    "2026-12-21": 3892,
+    "2026-12-25": 6032,
+    "2026-12-26": 4097,
+    "2026-12-29": 3719,
+    "2026-12-31": 11757
+  },
+  "weekday_activity": {
+    "Thursday": 38157,
+    "Wednesday": 7498,
+    "Monday": 12605,
+    "Friday": 6032,
+    "Saturday": 10481,
+    "Sunday": 4105,
+    "Tuesday": 5722
+  },
+  "time_of_day_activity": {
+    "Evening": 36692,
+    "Afternoon": 20739,
+    "Morning": 17945,
+    "Late Night": 9224
+  }
+}

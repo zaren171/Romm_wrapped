@@ -1,0 +1,399 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-03",
+  "year": 2026,
+  "month": 3,
+  "title": "March 2026",
+  "generated_at": "2026-03-31T23:55:00+00:00",
+  "total_seconds": 31200,
+  "total_formatted": "8h 40m",
+  "total_sessions": 9,
+  "unique_games": 3,
+  "active_days": 9,
+  "peak_weekday": "Saturday",
+  "longest_session": {
+    "seconds": 5745,
+    "formatted_time": "1h 35m",
+    "game": "Starlight Drifters",
+    "device": "Desktop PC",
+    "date": "Mar 12, 2026"
+  },
+  "devices": [
+    {
+      "device": "Desktop PC",
+      "seconds": 22950,
+      "formatted_time": "6h 22m",
+      "sessions": 6,
+      "pct": 73.6,
+      "top_game": "Starlight Drifters"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 6090,
+      "formatted_time": "1h 41m",
+      "sessions": 2,
+      "pct": 19.5,
+      "top_game": "Starlight Drifters"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 2160,
+      "formatted_time": "36m",
+      "sessions": 1,
+      "pct": 6.9,
+      "top_game": "Neon Strike DX"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "PlayStation",
+      "seconds": 17400,
+      "formatted_time": "4h 50m",
+      "pct": 55.8
+    },
+    {
+      "platform": "Nintendo 64",
+      "seconds": 8400,
+      "formatted_time": "2h 20m",
+      "pct": 26.9
+    },
+    {
+      "platform": "Arcade",
+      "seconds": 5400,
+      "formatted_time": "1h 30m",
+      "pct": 17.3
+    }
+  ],
+  "genres": [
+    {
+      "genre": "Action",
+      "seconds": 22800,
+      "hours": 6.3,
+      "formatted_time": "6h 20m",
+      "sessions": 7,
+      "game_count": 2,
+      "pct": 73.1,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "4h 50m"
+    },
+    {
+      "genre": "Sci-Fi",
+      "seconds": 17400,
+      "hours": 4.8,
+      "formatted_time": "4h 50m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 55.8,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "4h 50m"
+    },
+    {
+      "genre": "RPG",
+      "seconds": 17400,
+      "hours": 4.8,
+      "formatted_time": "4h 50m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 55.8,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "4h 50m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 13800,
+      "hours": 3.8,
+      "formatted_time": "3h 50m",
+      "sessions": 5,
+      "game_count": 2,
+      "pct": 44.2,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "2h 20m"
+    },
+    {
+      "genre": "Racing",
+      "seconds": 8400,
+      "hours": 2.3,
+      "formatted_time": "2h 20m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 26.9,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "2h 20m"
+    },
+    {
+      "genre": "Shooter",
+      "seconds": 5400,
+      "hours": 1.5,
+      "formatted_time": "1h 30m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 17.3,
+      "top_game": "Neon Strike DX",
+      "top_game_time": "1h 30m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 102,
+      "name": "Starlight Drifters",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/starlight-drifters.svg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "RPG"
+      ],
+      "seconds": 17400,
+      "formatted_time": "4h 50m",
+      "sessions": 4,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 11310,
+        "Steam Deck": 6090
+      },
+      "active_dates": [
+        "2026-03-12",
+        "2026-03-13",
+        "2026-03-17",
+        "2026-03-28"
+      ],
+      "longest_streak": 2,
+      "pct": 55.8,
+      "ra": {
+        "ra_game_id": 9102,
+        "total_achievements": 40,
+        "total_unlocked_all_time": 2,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "First Jump",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-03-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Hull Integrity",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-03-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 104,
+      "name": "Ridgebreaker 64",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/ridgebreaker-64.svg",
+      "genres": [
+        "Racing",
+        "Arcade"
+      ],
+      "seconds": 8400,
+      "formatted_time": "2h 20m",
+      "sessions": 2,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 8400
+      },
+      "active_dates": [
+        "2026-03-07",
+        "2026-03-24"
+      ],
+      "longest_streak": 1,
+      "pct": 26.9,
+      "ra": {
+        "ra_game_id": 9104,
+        "total_achievements": 20,
+        "total_unlocked_all_time": 4,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Canyon Sprint",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-03-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Midnight Lap",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-03-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 107,
+      "name": "Neon Strike DX",
+      "platform": "Arcade",
+      "cover": "example/assets/covers/neon-strike-dx.svg",
+      "genres": [
+        "Shooter",
+        "Arcade",
+        "Action"
+      ],
+      "seconds": 5400,
+      "formatted_time": "1h 30m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 3240,
+        "Retroid Pocket": 2160
+      },
+      "active_dates": [
+        "2026-03-06",
+        "2026-03-21",
+        "2026-03-25"
+      ],
+      "longest_streak": 1,
+      "pct": 17.3,
+      "ra": {
+        "ra_game_id": 9107,
+        "total_achievements": 15,
+        "total_unlocked_all_time": 1,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Stage 3 Clear",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-03-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 3,
+    "achievements_earned": 5,
+    "points_earned": 50,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 104,
+        "name": "Ridgebreaker 64",
+        "platform": "Nintendo 64",
+        "cover": "example/assets/covers/ridgebreaker-64.svg",
+        "unlocked_all_time": 4,
+        "total_achievements": 20,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 102,
+        "name": "Starlight Drifters",
+        "platform": "PlayStation",
+        "cover": "example/assets/covers/starlight-drifters.svg",
+        "unlocked_all_time": 2,
+        "total_achievements": 40,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 107,
+        "name": "Neon Strike DX",
+        "platform": "Arcade",
+        "cover": "example/assets/covers/neon-strike-dx.svg",
+        "unlocked_all_time": 1,
+        "total_achievements": 15,
+        "earned_in_period": 1
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-03-06": 2112,
+    "2026-03-07": 4208,
+    "2026-03-12": 5745,
+    "2026-03-13": 3155,
+    "2026-03-17": 2983,
+    "2026-03-21": 1484,
+    "2026-03-24": 4192,
+    "2026-03-25": 1804,
+    "2026-03-28": 5517
+  },
+  "weekday_activity": {
+    "Thursday": 5745,
+    "Friday": 5267,
+    "Tuesday": 7175,
+    "Saturday": 11209,
+    "Wednesday": 1804
+  },
+  "time_of_day_activity": {
+    "Evening": 21897,
+    "Afternoon": 5095,
+    "Morning": 4208
+  }
+}

@@ -1,0 +1,547 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-11",
+  "year": 2026,
+  "month": 11,
+  "title": "November 2026",
+  "generated_at": "2026-11-30T23:55:00+00:00",
+  "total_seconds": 63300,
+  "total_formatted": "17h 35m",
+  "total_sessions": 19,
+  "unique_games": 5,
+  "active_days": 14,
+  "peak_weekday": "Sunday",
+  "longest_session": {
+    "seconds": 5872,
+    "formatted_time": "1h 37m",
+    "game": "Starlight Drifters",
+    "device": "Steam Deck",
+    "date": "Nov 19, 2026"
+  },
+  "devices": [
+    {
+      "device": "Desktop PC",
+      "seconds": 28890,
+      "formatted_time": "8h 1m",
+      "sessions": 7,
+      "pct": 45.6,
+      "top_game": "Starlight Drifters"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 19650,
+      "formatted_time": "5h 27m",
+      "sessions": 6,
+      "pct": 31.0,
+      "top_game": "Cobalt Hollow"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 11700,
+      "formatted_time": "3h 15m",
+      "sessions": 4,
+      "pct": 18.5,
+      "top_game": "Cobalt Hollow"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 3060,
+      "formatted_time": "51m",
+      "sessions": 2,
+      "pct": 4.8,
+      "top_game": "Solstice Puzzle"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "PlayStation",
+      "seconds": 24600,
+      "formatted_time": "6h 50m",
+      "pct": 38.9
+    },
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 18600,
+      "formatted_time": "5h 10m",
+      "pct": 29.4
+    },
+    {
+      "platform": "Nintendo 64",
+      "seconds": 13800,
+      "formatted_time": "3h 50m",
+      "pct": 21.8
+    },
+    {
+      "platform": "SNES",
+      "seconds": 3600,
+      "formatted_time": "1h 0m",
+      "pct": 5.7
+    },
+    {
+      "platform": "Arcade",
+      "seconds": 2700,
+      "formatted_time": "45m",
+      "pct": 4.3
+    }
+  ],
+  "genres": [
+    {
+      "genre": "Action",
+      "seconds": 24600,
+      "hours": 6.8,
+      "formatted_time": "6h 50m",
+      "sessions": 5,
+      "game_count": 1,
+      "pct": 38.9,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "6h 50m"
+    },
+    {
+      "genre": "Sci-Fi",
+      "seconds": 24600,
+      "hours": 6.8,
+      "formatted_time": "6h 50m",
+      "sessions": 5,
+      "game_count": 1,
+      "pct": 38.9,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "6h 50m"
+    },
+    {
+      "genre": "RPG",
+      "seconds": 24600,
+      "hours": 6.8,
+      "formatted_time": "6h 50m",
+      "sessions": 5,
+      "game_count": 1,
+      "pct": 38.9,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "6h 50m"
+    },
+    {
+      "genre": "Platformer",
+      "seconds": 18600,
+      "hours": 5.2,
+      "formatted_time": "5h 10m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 29.4,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 10m"
+    },
+    {
+      "genre": "Metroidvania",
+      "seconds": 18600,
+      "hours": 5.2,
+      "formatted_time": "5h 10m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 29.4,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 10m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 18600,
+      "hours": 5.2,
+      "formatted_time": "5h 10m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 29.4,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 10m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 16500,
+      "hours": 4.6,
+      "formatted_time": "4h 35m",
+      "sessions": 6,
+      "game_count": 2,
+      "pct": 26.1,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 50m"
+    },
+    {
+      "genre": "Racing",
+      "seconds": 13800,
+      "hours": 3.8,
+      "formatted_time": "3h 50m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 21.8,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 50m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 3600,
+      "hours": 1.0,
+      "formatted_time": "1h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 5.7,
+      "top_game": "Solstice Puzzle",
+      "top_game_time": "1h 0m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 3600,
+      "hours": 1.0,
+      "formatted_time": "1h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 5.7,
+      "top_game": "Solstice Puzzle",
+      "top_game_time": "1h 0m"
+    },
+    {
+      "genre": "Sports",
+      "seconds": 2700,
+      "hours": 0.8,
+      "formatted_time": "45m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 4.3,
+      "top_game": "Turbo Pinball '98",
+      "top_game_time": "45m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 102,
+      "name": "Starlight Drifters",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/starlight-drifters.svg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "RPG"
+      ],
+      "seconds": 24600,
+      "formatted_time": "6h 50m",
+      "sessions": 5,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 17220,
+        "Steam Deck": 7380
+      },
+      "active_dates": [
+        "2026-11-07",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22"
+      ],
+      "longest_streak": 4,
+      "pct": 38.9,
+      "ra": {
+        "ra_game_id": 9102,
+        "total_achievements": 40,
+        "total_unlocked_all_time": 10,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Valkyrie Wing",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-11-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Black Hole Skim",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-11-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 103,
+      "name": "Cobalt Hollow",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/cobalt-hollow.svg",
+      "genres": [
+        "Platformer",
+        "Metroidvania",
+        "Adventure"
+      ],
+      "seconds": 18600,
+      "formatted_time": "5h 10m",
+      "sessions": 4,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 11160,
+        "Steam Deck": 7440
+      },
+      "active_dates": [
+        "2026-11-04",
+        "2026-11-17",
+        "2026-11-22",
+        "2026-11-26"
+      ],
+      "longest_streak": 1,
+      "pct": 29.4,
+      "ra": {
+        "ra_game_id": 9103,
+        "total_achievements": 24,
+        "total_unlocked_all_time": 24,
+        "earned_this_month": 2,
+        "points_this_month": 24,
+        "completed_100_this_month": true,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "All Relics Found",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-11-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Cobalt Crown",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-11-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 104,
+      "name": "Ridgebreaker 64",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/ridgebreaker-64.svg",
+      "genres": [
+        "Racing",
+        "Arcade"
+      ],
+      "seconds": 13800,
+      "formatted_time": "3h 50m",
+      "sessions": 4,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 8970,
+        "Steam Deck": 4830
+      },
+      "active_dates": [
+        "2026-11-13",
+        "2026-11-22",
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "longest_streak": 2,
+      "pct": 21.8,
+      "ra": {
+        "ra_game_id": 9104,
+        "total_achievements": 20,
+        "total_unlocked_all_time": 7,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Gold Cup",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-11-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 110,
+      "name": "Solstice Puzzle",
+      "platform": "SNES",
+      "cover": "example/assets/covers/solstice-puzzle.svg",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "seconds": 3600,
+      "formatted_time": "1h 0m",
+      "sessions": 4,
+      "primary_device": "Mobile Web",
+      "devices": {
+        "Mobile Web": 3060,
+        "Retroid Pocket": 540
+      },
+      "active_dates": [
+        "2026-11-02",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-25"
+      ],
+      "longest_streak": 2,
+      "pct": 5.7,
+      "ra": null
+    },
+    {
+      "rom_id": 112,
+      "name": "Turbo Pinball '98",
+      "platform": "Arcade",
+      "cover": "example/assets/covers/turbo-pinball-98.svg",
+      "genres": [
+        "Arcade",
+        "Sports"
+      ],
+      "seconds": 2700,
+      "formatted_time": "45m",
+      "sessions": 2,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 2700
+      },
+      "active_dates": [
+        "2026-11-20",
+        "2026-11-24"
+      ],
+      "longest_streak": 1,
+      "pct": 4.3,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 3,
+    "achievements_earned": 5,
+    "points_earned": 54,
+    "completed_100_games": [
+      {
+        "rom_id": 103,
+        "name": "Cobalt Hollow",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/cobalt-hollow.svg",
+        "unlocked": 24,
+        "total": 24
+      }
+    ],
+    "games_with_achievements": [
+      {
+        "rom_id": 103,
+        "name": "Cobalt Hollow",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/cobalt-hollow.svg",
+        "unlocked_all_time": 24,
+        "total_achievements": 24,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 102,
+        "name": "Starlight Drifters",
+        "platform": "PlayStation",
+        "cover": "example/assets/covers/starlight-drifters.svg",
+        "unlocked_all_time": 10,
+        "total_achievements": 40,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 104,
+        "name": "Ridgebreaker 64",
+        "platform": "Nintendo 64",
+        "cover": "example/assets/covers/ridgebreaker-64.svg",
+        "unlocked_all_time": 7,
+        "total_achievements": 20,
+        "earned_in_period": 1
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-11-02": 723,
+    "2026-11-04": 4080,
+    "2026-11-07": 4116,
+    "2026-11-13": 2924,
+    "2026-11-17": 4223,
+    "2026-11-19": 5872,
+    "2026-11-20": 4903,
+    "2026-11-21": 6433,
+    "2026-11-22": 14729,
+    "2026-11-24": 1365,
+    "2026-11-25": 862,
+    "2026-11-26": 5346,
+    "2026-11-29": 2779,
+    "2026-11-30": 4945
+  },
+  "weekday_activity": {
+    "Wednesday": 4942,
+    "Tuesday": 5588,
+    "Sunday": 17508,
+    "Thursday": 11218,
+    "Saturday": 10549,
+    "Friday": 7827,
+    "Monday": 5668
+  },
+  "time_of_day_activity": {
+    "Evening": 25283,
+    "Late Night": 20449,
+    "Morning": 6384,
+    "Afternoon": 11184
+  }
+}

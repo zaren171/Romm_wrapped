@@ -1,0 +1,462 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-06",
+  "year": 2026,
+  "month": 6,
+  "title": "June 2026",
+  "generated_at": "2026-06-30T23:55:00+00:00",
+  "total_seconds": 65100,
+  "total_formatted": "18h 5m",
+  "total_sessions": 14,
+  "unique_games": 4,
+  "active_days": 11,
+  "peak_weekday": "Tuesday",
+  "longest_session": {
+    "seconds": 6849,
+    "formatted_time": "1h 54m",
+    "game": "Chrono Rift",
+    "device": "Steam Deck",
+    "date": "Jun 02, 2026"
+  },
+  "devices": [
+    {
+      "device": "Steam Deck",
+      "seconds": 35055,
+      "formatted_time": "9h 44m",
+      "sessions": 7,
+      "pct": 53.8,
+      "top_game": "Chrono Rift"
+    },
+    {
+      "device": "Desktop PC",
+      "seconds": 26925,
+      "formatted_time": "7h 28m",
+      "sessions": 6,
+      "pct": 41.4,
+      "top_game": "Starlight Drifters"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 3120,
+      "formatted_time": "52m",
+      "sessions": 1,
+      "pct": 4.8,
+      "top_game": "Valkyrie Run"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "PlayStation",
+      "seconds": 28200,
+      "formatted_time": "7h 50m",
+      "pct": 43.3
+    },
+    {
+      "platform": "SNES",
+      "seconds": 25200,
+      "formatted_time": "7h 0m",
+      "pct": 38.7
+    },
+    {
+      "platform": "Nintendo 64",
+      "seconds": 11700,
+      "formatted_time": "3h 15m",
+      "pct": 18.0
+    }
+  ],
+  "genres": [
+    {
+      "genre": "RPG",
+      "seconds": 45600,
+      "hours": 12.7,
+      "formatted_time": "12h 40m",
+      "sessions": 9,
+      "game_count": 2,
+      "pct": 70.0,
+      "top_game": "Chrono Rift",
+      "top_game_time": "7h 0m"
+    },
+    {
+      "genre": "Action",
+      "seconds": 28200,
+      "hours": 7.8,
+      "formatted_time": "7h 50m",
+      "sessions": 6,
+      "game_count": 2,
+      "pct": 43.3,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "5h 40m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 25200,
+      "hours": 7.0,
+      "formatted_time": "7h 0m",
+      "sessions": 5,
+      "game_count": 1,
+      "pct": 38.7,
+      "top_game": "Chrono Rift",
+      "top_game_time": "7h 0m"
+    },
+    {
+      "genre": "Fantasy",
+      "seconds": 25200,
+      "hours": 7.0,
+      "formatted_time": "7h 0m",
+      "sessions": 5,
+      "game_count": 1,
+      "pct": 38.7,
+      "top_game": "Chrono Rift",
+      "top_game_time": "7h 0m"
+    },
+    {
+      "genre": "Sci-Fi",
+      "seconds": 20400,
+      "hours": 5.7,
+      "formatted_time": "5h 40m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 31.3,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "5h 40m"
+    },
+    {
+      "genre": "Racing",
+      "seconds": 11700,
+      "hours": 3.2,
+      "formatted_time": "3h 15m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 18.0,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 15m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 11700,
+      "hours": 3.2,
+      "formatted_time": "3h 15m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 18.0,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 15m"
+    },
+    {
+      "genre": "Platformer",
+      "seconds": 7800,
+      "hours": 2.2,
+      "formatted_time": "2h 10m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 12.0,
+      "top_game": "Valkyrie Run",
+      "top_game_time": "2h 10m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 101,
+      "name": "Chrono Rift",
+      "platform": "SNES",
+      "cover": "example/assets/covers/chrono-rift.svg",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Fantasy"
+      ],
+      "seconds": 25200,
+      "formatted_time": "7h 0m",
+      "sessions": 5,
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 20160,
+        "Desktop PC": 5040
+      },
+      "active_dates": [
+        "2026-06-02",
+        "2026-06-11",
+        "2026-06-17",
+        "2026-06-26",
+        "2026-06-29"
+      ],
+      "longest_streak": 1,
+      "pct": 38.7,
+      "ra": {
+        "ra_game_id": 9101,
+        "total_achievements": 32,
+        "total_unlocked_all_time": 9,
+        "earned_this_month": 3,
+        "points_this_month": 45,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Sunken Observatory",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-06-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Frozen Era",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-06-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Paradox Breaker",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-06-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 102,
+      "name": "Starlight Drifters",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/starlight-drifters.svg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "RPG"
+      ],
+      "seconds": 20400,
+      "formatted_time": "5h 40m",
+      "sessions": 4,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 14280,
+        "Steam Deck": 6120
+      },
+      "active_dates": [
+        "2026-06-01",
+        "2026-06-09",
+        "2026-06-11",
+        "2026-06-26"
+      ],
+      "longest_streak": 1,
+      "pct": 31.3,
+      "ra": {
+        "ra_game_id": 9102,
+        "total_achievements": 40,
+        "total_unlocked_all_time": 6,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Solar Flare Run",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-06-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Dockyard Brawl",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-06-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 104,
+      "name": "Ridgebreaker 64",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/ridgebreaker-64.svg",
+      "genres": [
+        "Racing",
+        "Arcade"
+      ],
+      "seconds": 11700,
+      "formatted_time": "3h 15m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 7605,
+        "Steam Deck": 4095
+      },
+      "active_dates": [
+        "2026-06-04",
+        "2026-06-22",
+        "2026-06-24"
+      ],
+      "longest_streak": 1,
+      "pct": 18.0,
+      "ra": {
+        "ra_game_id": 9104,
+        "total_achievements": 20,
+        "total_unlocked_all_time": 5,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Apex Predator",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-06-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 109,
+      "name": "Valkyrie Run",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/valkyrie-run.svg",
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "seconds": 7800,
+      "formatted_time": "2h 10m",
+      "sessions": 2,
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 4680,
+        "Retroid Pocket": 3120
+      },
+      "active_dates": [
+        "2026-06-02",
+        "2026-06-27"
+      ],
+      "longest_streak": 1,
+      "pct": 12.0,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 3,
+    "achievements_earned": 6,
+    "points_earned": 75,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked_all_time": 9,
+        "total_achievements": 32,
+        "earned_in_period": 3
+      },
+      {
+        "rom_id": 102,
+        "name": "Starlight Drifters",
+        "platform": "PlayStation",
+        "cover": "example/assets/covers/starlight-drifters.svg",
+        "unlocked_all_time": 6,
+        "total_achievements": 40,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 104,
+        "name": "Ridgebreaker 64",
+        "platform": "Nintendo 64",
+        "cover": "example/assets/covers/ridgebreaker-64.svg",
+        "unlocked_all_time": 5,
+        "total_achievements": 20,
+        "earned_in_period": 1
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-06-01": 4885,
+    "2026-06-02": 10559,
+    "2026-06-04": 3052,
+    "2026-06-09": 5557,
+    "2026-06-11": 11657,
+    "2026-06-17": 4195,
+    "2026-06-22": 3908,
+    "2026-06-24": 4740,
+    "2026-06-26": 7889,
+    "2026-06-27": 4090,
+    "2026-06-29": 4568
+  },
+  "weekday_activity": {
+    "Tuesday": 16116,
+    "Thursday": 14709,
+    "Wednesday": 8935,
+    "Friday": 7889,
+    "Monday": 13361,
+    "Saturday": 4090
+  },
+  "time_of_day_activity": {
+    "Late Night": 9901,
+    "Morning": 14683,
+    "Evening": 27070,
+    "Afternoon": 13446
+  }
+}

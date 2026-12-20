@@ -1,0 +1,2588 @@
+{
+  "type": "wrapped",
+  "romm_url": "",
+  "slug": "2026-wrapped",
+  "year": 2026,
+  "title": "2026 Year in Review",
+  "generated_at": "2026-12-31T23:59:00+00:00",
+  "months_included": 12,
+  "total_seconds": 627000,
+  "total_formatted": "174h 10m",
+  "total_sessions": 163,
+  "unique_games": 12,
+  "active_days": 132,
+  "peak_weekday": "Saturday",
+  "peak_month": "Dec",
+  "longest_session": {
+    "seconds": 13680,
+    "formatted_time": "3h 48m",
+    "game": "Chrono Rift",
+    "device": "Steam Deck",
+    "date": "Jul 10, 2026"
+  },
+  "session_highlights": {
+    "marathon": {
+      "seconds": 13680,
+      "formatted_time": "3h 48m",
+      "game": "Chrono Rift",
+      "device": "Steam Deck",
+      "date": "Jul 10, 2026"
+    },
+    "average_session": {
+      "seconds": 3847,
+      "formatted_time": "1h 4m"
+    },
+    "best_streak": {
+      "days": 5,
+      "game": "Chrono Rift",
+      "platform": "SNES"
+    },
+    "one_and_done": {
+      "name": "Deepsea Salvage",
+      "platform": "Game Boy Advance",
+      "formatted_time": "2h 40m"
+    },
+    "hidden_gem": {
+      "name": "Solstice Puzzle",
+      "platform": "SNES",
+      "sessions": 17,
+      "formatted_time": "4h 0m",
+      "avg_session_formatted": "14m"
+    },
+    "time_of_day": {
+      "peak_label": "Evening",
+      "peak_pct": 44.4,
+      "peak_formatted": "77h 23m",
+      "breakdown": {
+        "Evening": 278585,
+        "Late Night": 149346,
+        "Morning": 86323,
+        "Afternoon": 112746
+      }
+    }
+  },
+  "devices": [
+    {
+      "device": "Desktop PC",
+      "seconds": 234285,
+      "formatted_time": "65h 4m",
+      "sessions": 58,
+      "pct": 37.4,
+      "top_game": "Starlight Drifters"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 217185,
+      "formatted_time": "60h 19m",
+      "sessions": 48,
+      "pct": 34.6,
+      "top_game": "Chrono Rift"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 142560,
+      "formatted_time": "39h 36m",
+      "sessions": 39,
+      "pct": 22.7,
+      "top_game": "Cobalt Hollow"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 32970,
+      "formatted_time": "9h 9m",
+      "sessions": 18,
+      "pct": 5.3,
+      "top_game": "Timber & Tide"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "SNES",
+      "seconds": 166800,
+      "formatted_time": "46h 20m",
+      "pct": 26.6
+    },
+    {
+      "platform": "PlayStation",
+      "seconds": 139500,
+      "formatted_time": "38h 45m",
+      "pct": 22.2
+    },
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 136800,
+      "formatted_time": "38h 0m",
+      "pct": 21.8
+    },
+    {
+      "platform": "Nintendo 64",
+      "seconds": 66600,
+      "formatted_time": "18h 30m",
+      "pct": 10.6
+    },
+    {
+      "platform": "PlayStation 2",
+      "seconds": 55800,
+      "formatted_time": "15h 30m",
+      "pct": 8.9
+    },
+    {
+      "platform": "Arcade",
+      "seconds": 34500,
+      "formatted_time": "9h 35m",
+      "pct": 5.5
+    },
+    {
+      "platform": "Nintendo DS",
+      "seconds": 27000,
+      "formatted_time": "7h 30m",
+      "pct": 4.3
+    }
+  ],
+  "genres": [
+    {
+      "genre": "RPG",
+      "seconds": 369600,
+      "hours": 102.7,
+      "formatted_time": "102h 40m",
+      "sessions": 78,
+      "game_count": 4,
+      "pct": 58.9,
+      "top_game": "Chrono Rift",
+      "top_game_time": "42h 20m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 277800,
+      "hours": 77.2,
+      "formatted_time": "77h 10m",
+      "sessions": 60,
+      "game_count": 4,
+      "pct": 44.3,
+      "top_game": "Chrono Rift",
+      "top_game_time": "42h 20m"
+    },
+    {
+      "genre": "Action",
+      "seconds": 224100,
+      "hours": 62.2,
+      "formatted_time": "62h 15m",
+      "sessions": 53,
+      "game_count": 4,
+      "pct": 35.7,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "34h 10m"
+    },
+    {
+      "genre": "Fantasy",
+      "seconds": 152400,
+      "hours": 42.3,
+      "formatted_time": "42h 20m",
+      "sessions": 31,
+      "game_count": 1,
+      "pct": 24.3,
+      "top_game": "Chrono Rift",
+      "top_game_time": "42h 20m"
+    },
+    {
+      "genre": "Sci-Fi",
+      "seconds": 123000,
+      "hours": 34.2,
+      "formatted_time": "34h 10m",
+      "sessions": 25,
+      "game_count": 1,
+      "pct": 19.6,
+      "top_game": "Starlight Drifters",
+      "top_game_time": "34h 10m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 108600,
+      "hours": 30.2,
+      "formatted_time": "30h 10m",
+      "sessions": 39,
+      "game_count": 3,
+      "pct": 17.3,
+      "top_game": "Ashen Citadel",
+      "top_game_time": "15h 30m"
+    },
+    {
+      "genre": "Platformer",
+      "seconds": 105300,
+      "hours": 29.2,
+      "formatted_time": "29h 15m",
+      "sessions": 24,
+      "game_count": 2,
+      "pct": 16.8,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "24h 40m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 101100,
+      "hours": 28.1,
+      "formatted_time": "28h 5m",
+      "sessions": 35,
+      "game_count": 3,
+      "pct": 16.1,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "18h 30m"
+    },
+    {
+      "genre": "Metroidvania",
+      "seconds": 88800,
+      "hours": 24.7,
+      "formatted_time": "24h 40m",
+      "sessions": 20,
+      "game_count": 1,
+      "pct": 14.2,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "24h 40m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 79800,
+      "hours": 22.2,
+      "formatted_time": "22h 10m",
+      "sessions": 36,
+      "game_count": 3,
+      "pct": 12.7,
+      "top_game": "Pixel Tactics Zero",
+      "top_game_time": "10h 40m"
+    },
+    {
+      "genre": "Racing",
+      "seconds": 66600,
+      "hours": 18.5,
+      "formatted_time": "18h 30m",
+      "sessions": 18,
+      "game_count": 1,
+      "pct": 10.6,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "18h 30m"
+    },
+    {
+      "genre": "Simulation",
+      "seconds": 36600,
+      "hours": 10.2,
+      "formatted_time": "10h 10m",
+      "sessions": 9,
+      "game_count": 2,
+      "pct": 5.8,
+      "top_game": "Timber & Tide",
+      "top_game_time": "7h 30m"
+    },
+    {
+      "genre": "Shooter",
+      "seconds": 28800,
+      "hours": 8.0,
+      "formatted_time": "8h 0m",
+      "sessions": 13,
+      "game_count": 1,
+      "pct": 4.6,
+      "top_game": "Neon Strike DX",
+      "top_game_time": "8h 0m"
+    },
+    {
+      "genre": "Sports",
+      "seconds": 5700,
+      "hours": 1.6,
+      "formatted_time": "1h 35m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 0.9,
+      "top_game": "Turbo Pinball '98",
+      "top_game_time": "1h 35m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 101,
+      "name": "Chrono Rift",
+      "platform": "SNES",
+      "cover": "example/assets/covers/chrono-rift.svg",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Fantasy"
+      ],
+      "seconds": 152400,
+      "formatted_time": "42h 20m",
+      "sessions": 31,
+      "longest_streak": 5,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 14400,
+          "hours": 4.0,
+          "formatted_time": "4h 0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 18600,
+          "hours": 5.2,
+          "formatted_time": "5h 10m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 25200,
+          "hours": 7.0,
+          "formatted_time": "7h 0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 33600,
+          "hours": 9.3,
+          "formatted_time": "9h 20m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 31200,
+          "hours": 8.7,
+          "formatted_time": "8h 40m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 29400,
+          "hours": 8.2,
+          "formatted_time": "8h 10m"
+        }
+      ],
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 113160,
+        "Desktop PC": 39240
+      },
+      "pct": 24.3,
+      "ra": {
+        "total_achievements": 32,
+        "total_unlocked_all_time": 34,
+        "earned_this_year": 16,
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "True Ending",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-12-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Aeon Vanguard",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Temporal Drift",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-08-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Lost Sanctuary",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-08-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Chrono Master",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Starlight Forge",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-07-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Mirror Spire",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Paradox Breaker",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-06-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Frozen Era",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-06-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Sunken Observatory",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-06-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Clockwork Wyrm",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-02-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Skybridge Duel",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-02-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Shard of Dawn",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-02-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Echoes of 1000 AD",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-01-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Pendulum Gate",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-01-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Timekeeper's Oath",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-01-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 102,
+      "name": "Starlight Drifters",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/starlight-drifters.svg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "RPG"
+      ],
+      "seconds": 123000,
+      "formatted_time": "34h 10m",
+      "sessions": 25,
+      "longest_streak": 4,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 17400,
+          "hours": 4.8,
+          "formatted_time": "4h 50m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 21600,
+          "hours": 6.0,
+          "formatted_time": "6h 0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 20400,
+          "hours": 5.7,
+          "formatted_time": "5h 40m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 23400,
+          "hours": 6.5,
+          "formatted_time": "6h 30m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 24600,
+          "hours": 6.8,
+          "formatted_time": "6h 50m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 15600,
+          "hours": 4.3,
+          "formatted_time": "4h 20m"
+        }
+      ],
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 84060,
+        "Steam Deck": 38940
+      },
+      "pct": 19.6,
+      "ra": {
+        "total_achievements": 40,
+        "total_unlocked_all_time": 12,
+        "earned_this_year": 12,
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Outer Rim Ace",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-12-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Captain's Log",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Black Hole Skim",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-11-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Valkyrie Wing",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-11-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Cipher Decoded",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-09-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Gravity Well",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-09-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Dockyard Brawl",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-06-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Solar Flare Run",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-06-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Rogue Freighter",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-04-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Nebula Crossing",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-04-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Hull Integrity",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-03-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "First Jump",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-03-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 103,
+      "name": "Cobalt Hollow",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/cobalt-hollow.svg",
+      "genres": [
+        "Platformer",
+        "Metroidvania",
+        "Adventure"
+      ],
+      "seconds": 88800,
+      "formatted_time": "24h 40m",
+      "sessions": 20,
+      "longest_streak": 4,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 12600,
+          "hours": 3.5,
+          "formatted_time": "3h 30m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 19800,
+          "hours": 5.5,
+          "formatted_time": "5h 30m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 16800,
+          "hours": 4.7,
+          "formatted_time": "4h 40m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 21000,
+          "hours": 5.8,
+          "formatted_time": "5h 50m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 18600,
+          "hours": 5.2,
+          "formatted_time": "5h 10m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        }
+      ],
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 58260,
+        "Steam Deck": 30540
+      },
+      "pct": 14.2,
+      "ra": {
+        "total_achievements": 24,
+        "total_unlocked_all_time": 24,
+        "earned_this_year": 12,
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Cobalt Crown",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-11-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "All Relics Found",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-11-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Speed Spelunker",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-10-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Flawless Ascent",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-10-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Depths Unsealed",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-09-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Spore Warden",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-09-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Echo Chamber",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-05-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Double Vault",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-05-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Subterranean Map",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-05-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Hollow Guardian",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-04-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Crystal Dash",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-04-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Lantern Lit",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-04-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 104,
+      "name": "Ridgebreaker 64",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/ridgebreaker-64.svg",
+      "genres": [
+        "Racing",
+        "Arcade"
+      ],
+      "seconds": 66600,
+      "formatted_time": "18h 30m",
+      "sessions": 18,
+      "longest_streak": 2,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 9000,
+          "hours": 2.5,
+          "formatted_time": "2h 30m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 8400,
+          "hours": 2.3,
+          "formatted_time": "2h 20m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 11700,
+          "hours": 3.2,
+          "formatted_time": "3h 15m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 12600,
+          "hours": 3.5,
+          "formatted_time": "3h 30m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 13800,
+          "hours": 3.8,
+          "formatted_time": "3h 50m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 11100,
+          "hours": 3.1,
+          "formatted_time": "3h 5m"
+        }
+      ],
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 43335,
+        "Retroid Pocket": 14340,
+        "Steam Deck": 8925
+      },
+      "pct": 10.6,
+      "ra": {
+        "total_achievements": 20,
+        "total_unlocked_all_time": 8,
+        "earned_this_year": 8,
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Track Record",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Gold Cup",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-11-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "No-Brake Run",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-07-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Apex Predator",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-06-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Midnight Lap",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-03-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Canyon Sprint",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-03-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Hairpin Drift",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-01-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Pole Position",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-01-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 105,
+      "name": "Ashen Citadel",
+      "platform": "PlayStation 2",
+      "cover": "example/assets/covers/ashen-citadel.svg",
+      "genres": [
+        "Action",
+        "RPG",
+        "Strategy"
+      ],
+      "seconds": 55800,
+      "formatted_time": "15h 30m",
+      "sessions": 11,
+      "longest_streak": 1,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 19200,
+          "hours": 5.3,
+          "formatted_time": "5h 20m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 21600,
+          "hours": 6.0,
+          "formatted_time": "6h 0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 15000,
+          "hours": 4.2,
+          "formatted_time": "4h 10m"
+        }
+      ],
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 43560,
+        "Steam Deck": 12240
+      },
+      "pct": 8.9,
+      "ra": {
+        "total_achievements": 36,
+        "total_unlocked_all_time": 7,
+        "earned_this_year": 7,
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Ashborn Duel",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-12-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Keep Restored",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/amber-bolt.svg"
+          },
+          {
+            "id": null,
+            "title": "Siege Breaker",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-08-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "War Banner",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-08-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Cinder Knight",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Iron Bastion",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-07-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Gate Breached",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 106,
+      "name": "Pixel Tactics Zero",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/pixel-tactics-zero.svg",
+      "genres": [
+        "Strategy",
+        "RPG",
+        "Puzzle"
+      ],
+      "seconds": 38400,
+      "formatted_time": "10h 40m",
+      "sessions": 11,
+      "longest_streak": 2,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 10800,
+          "hours": 3.0,
+          "formatted_time": "3h 0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 13200,
+          "hours": 3.7,
+          "formatted_time": "3h 40m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 14400,
+          "hours": 4.0,
+          "formatted_time": "4h 0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        }
+      ],
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 28620,
+        "Mobile Web": 9780
+      },
+      "pct": 6.1,
+      "ra": {
+        "total_achievements": 18,
+        "total_unlocked_all_time": 5,
+        "earned_this_year": 5,
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Tactician Rank",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-10-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Skirmish Victor",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-08-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "High Ground",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-08-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Zero Losses",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-02-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Flanking Maneuver",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-02-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 107,
+      "name": "Neon Strike DX",
+      "platform": "Arcade",
+      "cover": "example/assets/covers/neon-strike-dx.svg",
+      "genres": [
+        "Shooter",
+        "Arcade",
+        "Action"
+      ],
+      "seconds": 28800,
+      "formatted_time": "8h 0m",
+      "sessions": 13,
+      "longest_streak": 2,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 5400,
+          "hours": 1.5,
+          "formatted_time": "1h 30m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 6600,
+          "hours": 1.8,
+          "formatted_time": "1h 50m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 9000,
+          "hours": 2.5,
+          "formatted_time": "2h 30m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 7800,
+          "hours": 2.2,
+          "formatted_time": "2h 10m"
+        }
+      ],
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 18390,
+        "Retroid Pocket": 10410
+      },
+      "pct": 4.6,
+      "ra": {
+        "total_achievements": 15,
+        "total_unlocked_all_time": 4,
+        "earned_this_year": 4,
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "One Credit",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-12-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          },
+          {
+            "id": null,
+            "title": "Laser Matrix",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-09-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          },
+          {
+            "id": null,
+            "title": "Chain x50",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-05-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Stage 3 Clear",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-03-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 108,
+      "name": "Timber & Tide",
+      "platform": "Nintendo DS",
+      "cover": "example/assets/covers/timber-and-tide.svg",
+      "genres": [
+        "Simulation",
+        "Adventure",
+        "Puzzle"
+      ],
+      "seconds": 27000,
+      "formatted_time": "7h 30m",
+      "sessions": 8,
+      "longest_streak": 1,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 10800,
+          "hours": 3.0,
+          "formatted_time": "3h 0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 10500,
+          "hours": 2.9,
+          "formatted_time": "2h 55m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 5700,
+          "hours": 1.6,
+          "formatted_time": "1h 35m"
+        }
+      ],
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 15150,
+        "Mobile Web": 11850
+      },
+      "pct": 4.3,
+      "ra": null
+    },
+    {
+      "rom_id": 109,
+      "name": "Valkyrie Run",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/valkyrie-run.svg",
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "seconds": 16500,
+      "formatted_time": "4h 35m",
+      "sessions": 4,
+      "longest_streak": 2,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 7800,
+          "hours": 2.2,
+          "formatted_time": "2h 10m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 8700,
+          "hours": 2.4,
+          "formatted_time": "2h 25m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        }
+      ],
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 13380,
+        "Retroid Pocket": 3120
+      },
+      "pct": 2.6,
+      "ra": null
+    },
+    {
+      "rom_id": 110,
+      "name": "Solstice Puzzle",
+      "platform": "SNES",
+      "cover": "example/assets/covers/solstice-puzzle.svg",
+      "genres": [
+        "Puzzle",
+        "Strategy"
+      ],
+      "seconds": 14400,
+      "formatted_time": "4h 0m",
+      "sessions": 17,
+      "longest_streak": 2,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 3600,
+          "hours": 1.0,
+          "formatted_time": "1h 0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 3300,
+          "hours": 0.9,
+          "formatted_time": "55m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 3900,
+          "hours": 1.1,
+          "formatted_time": "1h 5m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 3600,
+          "hours": 1.0,
+          "formatted_time": "1h 0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        }
+      ],
+      "primary_device": "Mobile Web",
+      "devices": {
+        "Mobile Web": 11340,
+        "Retroid Pocket": 3060
+      },
+      "pct": 2.3,
+      "ra": null
+    },
+    {
+      "rom_id": 111,
+      "name": "Deepsea Salvage",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/deepsea-salvage.svg",
+      "genres": [
+        "Adventure",
+        "Simulation"
+      ],
+      "seconds": 9600,
+      "formatted_time": "2h 40m",
+      "sessions": 1,
+      "longest_streak": 1,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 9600,
+          "hours": 2.7,
+          "formatted_time": "2h 40m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        }
+      ],
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 9600
+      },
+      "pct": 1.5,
+      "ra": null
+    },
+    {
+      "rom_id": 112,
+      "name": "Turbo Pinball '98",
+      "platform": "Arcade",
+      "cover": "example/assets/covers/turbo-pinball-98.svg",
+      "genres": [
+        "Arcade",
+        "Sports"
+      ],
+      "seconds": 5700,
+      "formatted_time": "1h 35m",
+      "sessions": 4,
+      "longest_streak": 1,
+      "monthly_playtime": [
+        {
+          "month": "Jan",
+          "month_num": 1,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Feb",
+          "month_num": 2,
+          "seconds": 3000,
+          "hours": 0.8,
+          "formatted_time": "50m"
+        },
+        {
+          "month": "Mar",
+          "month_num": 3,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Apr",
+          "month_num": 4,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "May",
+          "month_num": 5,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jun",
+          "month_num": 6,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Jul",
+          "month_num": 7,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Aug",
+          "month_num": 8,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Sep",
+          "month_num": 9,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Oct",
+          "month_num": 10,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        },
+        {
+          "month": "Nov",
+          "month_num": 11,
+          "seconds": 2700,
+          "hours": 0.8,
+          "formatted_time": "45m"
+        },
+        {
+          "month": "Dec",
+          "month_num": 12,
+          "seconds": 0,
+          "hours": 0.0,
+          "formatted_time": "0m"
+        }
+      ],
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 5700
+      },
+      "pct": 0.9,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 7,
+    "achievements_earned": 64,
+    "points_earned": 779,
+    "completed_100_games": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked": 32,
+        "total": 32
+      },
+      {
+        "rom_id": 103,
+        "name": "Cobalt Hollow",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/cobalt-hollow.svg",
+        "unlocked": 24,
+        "total": 24
+      }
+    ],
+    "games_with_achievements": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked_all_time": 34,
+        "total_achievements": 32,
+        "earned_in_period": 16
+      },
+      {
+        "rom_id": 103,
+        "name": "Cobalt Hollow",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/cobalt-hollow.svg",
+        "unlocked_all_time": 24,
+        "total_achievements": 24,
+        "earned_in_period": 12
+      },
+      {
+        "rom_id": 102,
+        "name": "Starlight Drifters",
+        "platform": "PlayStation",
+        "cover": "example/assets/covers/starlight-drifters.svg",
+        "unlocked_all_time": 12,
+        "total_achievements": 40,
+        "earned_in_period": 12
+      },
+      {
+        "rom_id": 104,
+        "name": "Ridgebreaker 64",
+        "platform": "Nintendo 64",
+        "cover": "example/assets/covers/ridgebreaker-64.svg",
+        "unlocked_all_time": 8,
+        "total_achievements": 20,
+        "earned_in_period": 8
+      },
+      {
+        "rom_id": 105,
+        "name": "Ashen Citadel",
+        "platform": "PlayStation 2",
+        "cover": "example/assets/covers/ashen-citadel.svg",
+        "unlocked_all_time": 7,
+        "total_achievements": 36,
+        "earned_in_period": 7
+      },
+      {
+        "rom_id": 106,
+        "name": "Pixel Tactics Zero",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/pixel-tactics-zero.svg",
+        "unlocked_all_time": 5,
+        "total_achievements": 18,
+        "earned_in_period": 5
+      },
+      {
+        "rom_id": 107,
+        "name": "Neon Strike DX",
+        "platform": "Arcade",
+        "cover": "example/assets/covers/neon-strike-dx.svg",
+        "unlocked_all_time": 4,
+        "total_achievements": 15,
+        "earned_in_period": 4
+      }
+    ]
+  },
+  "monthly_trend": [
+    {
+      "slug": "2026-01",
+      "month_num": 1,
+      "month": "Jan",
+      "seconds": 27000,
+      "hours": 7.5,
+      "formatted_time": "7h 30m",
+      "games": [
+        {
+          "rom_id": 101,
+          "seconds": 14400
+        },
+        {
+          "rom_id": 104,
+          "seconds": 9000
+        },
+        {
+          "rom_id": 110,
+          "seconds": 3600
+        }
+      ]
+    },
+    {
+      "slug": "2026-02",
+      "month_num": 2,
+      "month": "Feb",
+      "seconds": 32400,
+      "hours": 9.0,
+      "formatted_time": "9h 0m",
+      "games": [
+        {
+          "rom_id": 101,
+          "seconds": 18600
+        },
+        {
+          "rom_id": 106,
+          "seconds": 10800
+        },
+        {
+          "rom_id": 112,
+          "seconds": 3000
+        }
+      ]
+    },
+    {
+      "slug": "2026-03",
+      "month_num": 3,
+      "month": "Mar",
+      "seconds": 31200,
+      "hours": 8.7,
+      "formatted_time": "8h 40m",
+      "games": [
+        {
+          "rom_id": 102,
+          "seconds": 17400
+        },
+        {
+          "rom_id": 104,
+          "seconds": 8400
+        },
+        {
+          "rom_id": 107,
+          "seconds": 5400
+        }
+      ]
+    },
+    {
+      "slug": "2026-04",
+      "month_num": 4,
+      "month": "Apr",
+      "seconds": 37500,
+      "hours": 10.4,
+      "formatted_time": "10h 25m",
+      "games": [
+        {
+          "rom_id": 102,
+          "seconds": 21600
+        },
+        {
+          "rom_id": 103,
+          "seconds": 12600
+        },
+        {
+          "rom_id": 110,
+          "seconds": 3300
+        }
+      ]
+    },
+    {
+      "slug": "2026-05",
+      "month_num": 5,
+      "month": "May",
+      "seconds": 37200,
+      "hours": 10.3,
+      "formatted_time": "10h 20m",
+      "games": [
+        {
+          "rom_id": 103,
+          "seconds": 19800
+        },
+        {
+          "rom_id": 108,
+          "seconds": 10800
+        },
+        {
+          "rom_id": 107,
+          "seconds": 6600
+        }
+      ]
+    },
+    {
+      "slug": "2026-06",
+      "month_num": 6,
+      "month": "Jun",
+      "seconds": 65100,
+      "hours": 18.1,
+      "formatted_time": "18h 5m",
+      "games": [
+        {
+          "rom_id": 101,
+          "seconds": 25200
+        },
+        {
+          "rom_id": 102,
+          "seconds": 20400
+        },
+        {
+          "rom_id": 104,
+          "seconds": 11700
+        },
+        {
+          "rom_id": 109,
+          "seconds": 7800
+        }
+      ]
+    },
+    {
+      "slug": "2026-07",
+      "month_num": 7,
+      "month": "Jul",
+      "seconds": 75000,
+      "hours": 20.8,
+      "formatted_time": "20h 50m",
+      "games": [
+        {
+          "rom_id": 101,
+          "seconds": 33600
+        },
+        {
+          "rom_id": 105,
+          "seconds": 19200
+        },
+        {
+          "rom_id": 104,
+          "seconds": 12600
+        },
+        {
+          "rom_id": 111,
+          "seconds": 9600
+        }
+      ]
+    },
+    {
+      "slug": "2026-08",
+      "month_num": 8,
+      "month": "Aug",
+      "seconds": 69900,
+      "hours": 19.4,
+      "formatted_time": "19h 25m",
+      "games": [
+        {
+          "rom_id": 101,
+          "seconds": 31200
+        },
+        {
+          "rom_id": 105,
+          "seconds": 21600
+        },
+        {
+          "rom_id": 106,
+          "seconds": 13200
+        },
+        {
+          "rom_id": 110,
+          "seconds": 3900
+        }
+      ]
+    },
+    {
+      "slug": "2026-09",
+      "month_num": 9,
+      "month": "Sep",
+      "seconds": 49200,
+      "hours": 13.7,
+      "formatted_time": "13h 40m",
+      "games": [
+        {
+          "rom_id": 102,
+          "seconds": 23400
+        },
+        {
+          "rom_id": 103,
+          "seconds": 16800
+        },
+        {
+          "rom_id": 107,
+          "seconds": 9000
+        }
+      ]
+    },
+    {
+      "slug": "2026-10",
+      "month_num": 10,
+      "month": "Oct",
+      "seconds": 54600,
+      "hours": 15.2,
+      "formatted_time": "15h 10m",
+      "games": [
+        {
+          "rom_id": 103,
+          "seconds": 21000
+        },
+        {
+          "rom_id": 106,
+          "seconds": 14400
+        },
+        {
+          "rom_id": 108,
+          "seconds": 10500
+        },
+        {
+          "rom_id": 109,
+          "seconds": 8700
+        }
+      ]
+    },
+    {
+      "slug": "2026-11",
+      "month_num": 11,
+      "month": "Nov",
+      "seconds": 63300,
+      "hours": 17.6,
+      "formatted_time": "17h 35m",
+      "games": [
+        {
+          "rom_id": 102,
+          "seconds": 24600
+        },
+        {
+          "rom_id": 103,
+          "seconds": 18600
+        },
+        {
+          "rom_id": 104,
+          "seconds": 13800
+        },
+        {
+          "rom_id": 110,
+          "seconds": 3600
+        },
+        {
+          "rom_id": 112,
+          "seconds": 2700
+        }
+      ]
+    },
+    {
+      "slug": "2026-12",
+      "month_num": 12,
+      "month": "Dec",
+      "seconds": 84600,
+      "hours": 23.5,
+      "formatted_time": "23h 30m",
+      "games": [
+        {
+          "rom_id": 101,
+          "seconds": 29400
+        },
+        {
+          "rom_id": 102,
+          "seconds": 15600
+        },
+        {
+          "rom_id": 105,
+          "seconds": 15000
+        },
+        {
+          "rom_id": 104,
+          "seconds": 11100
+        },
+        {
+          "rom_id": 107,
+          "seconds": 7800
+        },
+        {
+          "rom_id": 108,
+          "seconds": 5700
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-02",
+  "year": 2026,
+  "month": 2,
+  "title": "February 2026",
+  "generated_at": "2026-02-28T23:55:00+00:00",
+  "total_seconds": 32400,
+  "total_formatted": "9h 0m",
+  "total_sessions": 9,
+  "unique_games": 3,
+  "active_days": 8,
+  "peak_weekday": "Monday",
+  "longest_session": {
+    "seconds": 5071,
+    "formatted_time": "1h 24m",
+    "game": "Chrono Rift",
+    "device": "Steam Deck",
+    "date": "Feb 07, 2026"
+  },
+  "devices": [
+    {
+      "device": "Steam Deck",
+      "seconds": 13950,
+      "formatted_time": "3h 52m",
+      "sessions": 2,
+      "pct": 43.1,
+      "top_game": "Chrono Rift"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 8640,
+      "formatted_time": "2h 24m",
+      "sessions": 2,
+      "pct": 26.7,
+      "top_game": "Pixel Tactics Zero"
+    },
+    {
+      "device": "Desktop PC",
+      "seconds": 7650,
+      "formatted_time": "2h 7m",
+      "sessions": 4,
+      "pct": 23.6,
+      "top_game": "Chrono Rift"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 2160,
+      "formatted_time": "36m",
+      "sessions": 1,
+      "pct": 6.7,
+      "top_game": "Pixel Tactics Zero"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "SNES",
+      "seconds": 18600,
+      "formatted_time": "5h 10m",
+      "pct": 57.4
+    },
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 10800,
+      "formatted_time": "3h 0m",
+      "pct": 33.3
+    },
+    {
+      "platform": "Arcade",
+      "seconds": 3000,
+      "formatted_time": "50m",
+      "pct": 9.3
+    }
+  ],
+  "genres": [
+    {
+      "genre": "RPG",
+      "seconds": 29400,
+      "hours": 8.2,
+      "formatted_time": "8h 10m",
+      "sessions": 7,
+      "game_count": 2,
+      "pct": 90.7,
+      "top_game": "Chrono Rift",
+      "top_game_time": "5h 10m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 18600,
+      "hours": 5.2,
+      "formatted_time": "5h 10m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 57.4,
+      "top_game": "Chrono Rift",
+      "top_game_time": "5h 10m"
+    },
+    {
+      "genre": "Fantasy",
+      "seconds": 18600,
+      "hours": 5.2,
+      "formatted_time": "5h 10m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 57.4,
+      "top_game": "Chrono Rift",
+      "top_game_time": "5h 10m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 10800,
+      "hours": 3.0,
+      "formatted_time": "3h 0m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 33.3,
+      "top_game": "Pixel Tactics Zero",
+      "top_game_time": "3h 0m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 10800,
+      "hours": 3.0,
+      "formatted_time": "3h 0m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 33.3,
+      "top_game": "Pixel Tactics Zero",
+      "top_game_time": "3h 0m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 3000,
+      "hours": 0.8,
+      "formatted_time": "50m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 9.3,
+      "top_game": "Turbo Pinball '98",
+      "top_game_time": "50m"
+    },
+    {
+      "genre": "Sports",
+      "seconds": 3000,
+      "hours": 0.8,
+      "formatted_time": "50m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 9.3,
+      "top_game": "Turbo Pinball '98",
+      "top_game_time": "50m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 101,
+      "name": "Chrono Rift",
+      "platform": "SNES",
+      "cover": "example/assets/covers/chrono-rift.svg",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Fantasy"
+      ],
+      "seconds": 18600,
+      "formatted_time": "5h 10m",
+      "sessions": 4,
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 13950,
+        "Desktop PC": 4650
+      },
+      "active_dates": [
+        "2026-02-02",
+        "2026-02-03",
+        "2026-02-07",
+        "2026-02-16"
+      ],
+      "longest_streak": 2,
+      "pct": 57.4,
+      "ra": {
+        "ra_game_id": 9101,
+        "total_achievements": 32,
+        "total_unlocked_all_time": 6,
+        "earned_this_month": 3,
+        "points_this_month": 45,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Shard of Dawn",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-02-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Skybridge Duel",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-02-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Clockwork Wyrm",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-02-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 106,
+      "name": "Pixel Tactics Zero",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/pixel-tactics-zero.svg",
+      "genres": [
+        "Strategy",
+        "RPG",
+        "Puzzle"
+      ],
+      "seconds": 10800,
+      "formatted_time": "3h 0m",
+      "sessions": 3,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 8640,
+        "Mobile Web": 2160
+      },
+      "active_dates": [
+        "2026-02-01",
+        "2026-02-15",
+        "2026-02-18"
+      ],
+      "longest_streak": 1,
+      "pct": 33.3,
+      "ra": {
+        "ra_game_id": 9106,
+        "total_achievements": 18,
+        "total_unlocked_all_time": 2,
+        "earned_this_month": 2,
+        "points_this_month": 20,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Flanking Maneuver",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-02-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Zero Losses",
+            "points": 10,
+            "hardcore": false,
+            "earned_at": "2026-02-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 112,
+      "name": "Turbo Pinball '98",
+      "platform": "Arcade",
+      "cover": "example/assets/covers/turbo-pinball-98.svg",
+      "genres": [
+        "Arcade",
+        "Sports"
+      ],
+      "seconds": 3000,
+      "formatted_time": "50m",
+      "sessions": 2,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 3000
+      },
+      "active_dates": [
+        "2026-02-15",
+        "2026-02-26"
+      ],
+      "longest_streak": 1,
+      "pct": 9.3,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 2,
+    "achievements_earned": 5,
+    "points_earned": 65,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked_all_time": 6,
+        "total_achievements": 32,
+        "earned_in_period": 3
+      },
+      {
+        "rom_id": 106,
+        "name": "Pixel Tactics Zero",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/pixel-tactics-zero.svg",
+        "unlocked_all_time": 2,
+        "total_achievements": 18,
+        "earned_in_period": 2
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-02-01": 3448,
+    "2026-02-02": 4392,
+    "2026-02-03": 4479,
+    "2026-02-07": 5071,
+    "2026-02-15": 4942,
+    "2026-02-16": 4658,
+    "2026-02-18": 3790,
+    "2026-02-26": 1620
+  },
+  "weekday_activity": {
+    "Monday": 9050,
+    "Tuesday": 4479,
+    "Saturday": 5071,
+    "Sunday": 8390,
+    "Wednesday": 3790,
+    "Thursday": 1620
+  },
+  "time_of_day_activity": {
+    "Afternoon": 4392,
+    "Evening": 21730,
+    "Late Night": 4658,
+    "Morning": 1620
+  }
+}

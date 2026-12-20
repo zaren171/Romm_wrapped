@@ -1,0 +1,421 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-10",
+  "year": 2026,
+  "month": 10,
+  "title": "October 2026",
+  "generated_at": "2026-10-31T23:55:00+00:00",
+  "total_seconds": 54600,
+  "total_formatted": "15h 10m",
+  "total_sessions": 14,
+  "unique_games": 4,
+  "active_days": 12,
+  "peak_weekday": "Wednesday",
+  "longest_session": {
+    "seconds": 5529,
+    "formatted_time": "1h 32m",
+    "game": "Valkyrie Run",
+    "device": "Steam Deck",
+    "date": "Oct 25, 2026"
+  },
+  "devices": [
+    {
+      "device": "Retroid Pocket",
+      "seconds": 28980,
+      "formatted_time": "8h 3m",
+      "sessions": 6,
+      "pct": 53.1,
+      "top_game": "Cobalt Hollow"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 16050,
+      "formatted_time": "4h 27m",
+      "sessions": 4,
+      "pct": 29.4,
+      "top_game": "Valkyrie Run"
+    },
+    {
+      "device": "Mobile Web",
+      "seconds": 9570,
+      "formatted_time": "2h 39m",
+      "sessions": 4,
+      "pct": 17.5,
+      "top_game": "Timber & Tide"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 35400,
+      "formatted_time": "9h 50m",
+      "pct": 64.8
+    },
+    {
+      "platform": "Nintendo DS",
+      "seconds": 10500,
+      "formatted_time": "2h 55m",
+      "pct": 19.2
+    },
+    {
+      "platform": "PlayStation",
+      "seconds": 8700,
+      "formatted_time": "2h 25m",
+      "pct": 15.9
+    }
+  ],
+  "genres": [
+    {
+      "genre": "Adventure",
+      "seconds": 31500,
+      "hours": 8.8,
+      "formatted_time": "8h 45m",
+      "sessions": 8,
+      "game_count": 2,
+      "pct": 57.7,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 50m"
+    },
+    {
+      "genre": "Platformer",
+      "seconds": 29700,
+      "hours": 8.2,
+      "formatted_time": "8h 15m",
+      "sessions": 7,
+      "game_count": 2,
+      "pct": 54.4,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 50m"
+    },
+    {
+      "genre": "Puzzle",
+      "seconds": 24900,
+      "hours": 6.9,
+      "formatted_time": "6h 55m",
+      "sessions": 7,
+      "game_count": 2,
+      "pct": 45.6,
+      "top_game": "Pixel Tactics Zero",
+      "top_game_time": "4h 0m"
+    },
+    {
+      "genre": "Metroidvania",
+      "seconds": 21000,
+      "hours": 5.8,
+      "formatted_time": "5h 50m",
+      "sessions": 5,
+      "game_count": 1,
+      "pct": 38.5,
+      "top_game": "Cobalt Hollow",
+      "top_game_time": "5h 50m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 14400,
+      "hours": 4.0,
+      "formatted_time": "4h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 26.4,
+      "top_game": "Pixel Tactics Zero",
+      "top_game_time": "4h 0m"
+    },
+    {
+      "genre": "RPG",
+      "seconds": 14400,
+      "hours": 4.0,
+      "formatted_time": "4h 0m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 26.4,
+      "top_game": "Pixel Tactics Zero",
+      "top_game_time": "4h 0m"
+    },
+    {
+      "genre": "Simulation",
+      "seconds": 10500,
+      "hours": 2.9,
+      "formatted_time": "2h 55m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 19.2,
+      "top_game": "Timber & Tide",
+      "top_game_time": "2h 55m"
+    },
+    {
+      "genre": "Action",
+      "seconds": 8700,
+      "hours": 2.4,
+      "formatted_time": "2h 25m",
+      "sessions": 2,
+      "game_count": 1,
+      "pct": 15.9,
+      "top_game": "Valkyrie Run",
+      "top_game_time": "2h 25m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 103,
+      "name": "Cobalt Hollow",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/cobalt-hollow.svg",
+      "genres": [
+        "Platformer",
+        "Metroidvania",
+        "Adventure"
+      ],
+      "seconds": 21000,
+      "formatted_time": "5h 50m",
+      "sessions": 5,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 13650,
+        "Steam Deck": 7350
+      },
+      "active_dates": [
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-10",
+        "2026-10-13"
+      ],
+      "longest_streak": 4,
+      "pct": 38.5,
+      "ra": {
+        "ra_game_id": 9103,
+        "total_achievements": 24,
+        "total_unlocked_all_time": 10,
+        "earned_this_month": 2,
+        "points_this_month": 24,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Flawless Ascent",
+            "points": 12,
+            "hardcore": true,
+            "earned_at": "2026-10-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Speed Spelunker",
+            "points": 12,
+            "hardcore": false,
+            "earned_at": "2026-10-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 106,
+      "name": "Pixel Tactics Zero",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/pixel-tactics-zero.svg",
+      "genres": [
+        "Strategy",
+        "RPG",
+        "Puzzle"
+      ],
+      "seconds": 14400,
+      "formatted_time": "4h 0m",
+      "sessions": 4,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 10080,
+        "Mobile Web": 4320
+      },
+      "active_dates": [
+        "2026-10-02",
+        "2026-10-17",
+        "2026-10-21",
+        "2026-10-28"
+      ],
+      "longest_streak": 1,
+      "pct": 26.4,
+      "ra": {
+        "ra_game_id": 9106,
+        "total_achievements": 18,
+        "total_unlocked_all_time": 5,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Tactician Rank",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-10-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/emerald-shield.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 108,
+      "name": "Timber & Tide",
+      "platform": "Nintendo DS",
+      "cover": "example/assets/covers/timber-and-tide.svg",
+      "genres": [
+        "Simulation",
+        "Adventure",
+        "Puzzle"
+      ],
+      "seconds": 10500,
+      "formatted_time": "2h 55m",
+      "sessions": 3,
+      "primary_device": "Mobile Web",
+      "devices": {
+        "Mobile Web": 5250,
+        "Retroid Pocket": 5250
+      },
+      "active_dates": [
+        "2026-10-09",
+        "2026-10-18",
+        "2026-10-25"
+      ],
+      "longest_streak": 1,
+      "pct": 19.2,
+      "ra": null
+    },
+    {
+      "rom_id": 109,
+      "name": "Valkyrie Run",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/valkyrie-run.svg",
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "seconds": 8700,
+      "formatted_time": "2h 25m",
+      "sessions": 2,
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 8700
+      },
+      "active_dates": [
+        "2026-10-25",
+        "2026-10-26"
+      ],
+      "longest_streak": 2,
+      "pct": 15.9,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 2,
+    "achievements_earned": 3,
+    "points_earned": 34,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 103,
+        "name": "Cobalt Hollow",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/cobalt-hollow.svg",
+        "unlocked_all_time": 10,
+        "total_achievements": 24,
+        "earned_in_period": 2
+      },
+      {
+        "rom_id": 106,
+        "name": "Pixel Tactics Zero",
+        "platform": "Game Boy Advance",
+        "cover": "example/assets/covers/pixel-tactics-zero.svg",
+        "unlocked_all_time": 5,
+        "total_achievements": 18,
+        "earned_in_period": 1
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-10-02": 3507,
+    "2026-10-07": 5073,
+    "2026-10-08": 3130,
+    "2026-10-09": 9002,
+    "2026-10-10": 2805,
+    "2026-10-13": 5302,
+    "2026-10-17": 3404,
+    "2026-10-18": 2804,
+    "2026-10-21": 3640,
+    "2026-10-25": 8913,
+    "2026-10-26": 3171,
+    "2026-10-28": 3849
+  },
+  "weekday_activity": {
+    "Wednesday": 12562,
+    "Thursday": 3130,
+    "Friday": 12509,
+    "Saturday": 6209,
+    "Tuesday": 5302,
+    "Sunday": 11717,
+    "Monday": 3171
+  },
+  "time_of_day_activity": {
+    "Afternoon": 11710,
+    "Late Night": 10899,
+    "Evening": 24508,
+    "Morning": 7483
+  }
+}

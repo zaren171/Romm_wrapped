@@ -1,0 +1,477 @@
+{
+  "type": "monthly",
+  "romm_url": "",
+  "slug": "2026-07",
+  "year": 2026,
+  "month": 7,
+  "title": "July 2026",
+  "generated_at": "2026-07-31T23:55:00+00:00",
+  "total_seconds": 75000,
+  "total_formatted": "20h 50m",
+  "total_sessions": 15,
+  "unique_games": 4,
+  "active_days": 11,
+  "peak_weekday": "Saturday",
+  "longest_session": {
+    "seconds": 13680,
+    "formatted_time": "3h 48m",
+    "game": "Chrono Rift",
+    "device": "Steam Deck",
+    "date": "Jul 10, 2026"
+  },
+  "devices": [
+    {
+      "device": "Desktop PC",
+      "seconds": 31740,
+      "formatted_time": "8h 49m",
+      "sessions": 7,
+      "pct": 42.3,
+      "top_game": "Ashen Citadel"
+    },
+    {
+      "device": "Steam Deck",
+      "seconds": 27360,
+      "formatted_time": "7h 36m",
+      "sessions": 6,
+      "pct": 36.5,
+      "top_game": "Chrono Rift"
+    },
+    {
+      "device": "Retroid Pocket",
+      "seconds": 15900,
+      "formatted_time": "4h 25m",
+      "sessions": 2,
+      "pct": 21.2,
+      "top_game": "Deepsea Salvage"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "SNES",
+      "seconds": 33600,
+      "formatted_time": "9h 20m",
+      "pct": 44.8
+    },
+    {
+      "platform": "PlayStation 2",
+      "seconds": 19200,
+      "formatted_time": "5h 20m",
+      "pct": 25.6
+    },
+    {
+      "platform": "Nintendo 64",
+      "seconds": 12600,
+      "formatted_time": "3h 30m",
+      "pct": 16.8
+    },
+    {
+      "platform": "Game Boy Advance",
+      "seconds": 9600,
+      "formatted_time": "2h 40m",
+      "pct": 12.8
+    }
+  ],
+  "genres": [
+    {
+      "genre": "RPG",
+      "seconds": 52800,
+      "hours": 14.7,
+      "formatted_time": "14h 40m",
+      "sessions": 11,
+      "game_count": 2,
+      "pct": 70.4,
+      "top_game": "Chrono Rift",
+      "top_game_time": "9h 20m"
+    },
+    {
+      "genre": "Adventure",
+      "seconds": 43200,
+      "hours": 12.0,
+      "formatted_time": "12h 0m",
+      "sessions": 8,
+      "game_count": 2,
+      "pct": 57.6,
+      "top_game": "Chrono Rift",
+      "top_game_time": "9h 20m"
+    },
+    {
+      "genre": "Fantasy",
+      "seconds": 33600,
+      "hours": 9.3,
+      "formatted_time": "9h 20m",
+      "sessions": 7,
+      "game_count": 1,
+      "pct": 44.8,
+      "top_game": "Chrono Rift",
+      "top_game_time": "9h 20m"
+    },
+    {
+      "genre": "Action",
+      "seconds": 19200,
+      "hours": 5.3,
+      "formatted_time": "5h 20m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 25.6,
+      "top_game": "Ashen Citadel",
+      "top_game_time": "5h 20m"
+    },
+    {
+      "genre": "Strategy",
+      "seconds": 19200,
+      "hours": 5.3,
+      "formatted_time": "5h 20m",
+      "sessions": 4,
+      "game_count": 1,
+      "pct": 25.6,
+      "top_game": "Ashen Citadel",
+      "top_game_time": "5h 20m"
+    },
+    {
+      "genre": "Racing",
+      "seconds": 12600,
+      "hours": 3.5,
+      "formatted_time": "3h 30m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 16.8,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 30m"
+    },
+    {
+      "genre": "Arcade",
+      "seconds": 12600,
+      "hours": 3.5,
+      "formatted_time": "3h 30m",
+      "sessions": 3,
+      "game_count": 1,
+      "pct": 16.8,
+      "top_game": "Ridgebreaker 64",
+      "top_game_time": "3h 30m"
+    },
+    {
+      "genre": "Simulation",
+      "seconds": 9600,
+      "hours": 2.7,
+      "formatted_time": "2h 40m",
+      "sessions": 1,
+      "game_count": 1,
+      "pct": 12.8,
+      "top_game": "Deepsea Salvage",
+      "top_game_time": "2h 40m"
+    }
+  ],
+  "games": [
+    {
+      "rom_id": 101,
+      "name": "Chrono Rift",
+      "platform": "SNES",
+      "cover": "example/assets/covers/chrono-rift.svg",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Fantasy"
+      ],
+      "seconds": 33600,
+      "formatted_time": "9h 20m",
+      "sessions": 7,
+      "primary_device": "Steam Deck",
+      "devices": {
+        "Steam Deck": 23520,
+        "Desktop PC": 10080
+      },
+      "active_dates": [
+        "2026-07-10",
+        "2026-07-11",
+        "2026-07-12",
+        "2026-07-13",
+        "2026-07-14",
+        "2026-07-20",
+        "2026-07-25"
+      ],
+      "longest_streak": 5,
+      "pct": 44.8,
+      "ra": {
+        "ra_game_id": 9101,
+        "total_achievements": 32,
+        "total_unlocked_all_time": 12,
+        "earned_this_month": 3,
+        "points_this_month": 45,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Mirror Spire",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/rose-crown.svg"
+          },
+          {
+            "id": null,
+            "title": "Starlight Forge",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-07-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Chrono Master",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 105,
+      "name": "Ashen Citadel",
+      "platform": "PlayStation 2",
+      "cover": "example/assets/covers/ashen-citadel.svg",
+      "genres": [
+        "Action",
+        "RPG",
+        "Strategy"
+      ],
+      "seconds": 19200,
+      "formatted_time": "5h 20m",
+      "sessions": 4,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 15360,
+        "Steam Deck": 3840
+      },
+      "active_dates": [
+        "2026-07-04",
+        "2026-07-08",
+        "2026-07-20",
+        "2026-07-25"
+      ],
+      "longest_streak": 1,
+      "pct": 25.6,
+      "ra": {
+        "ra_game_id": 9105,
+        "total_achievements": 36,
+        "total_unlocked_all_time": 3,
+        "earned_this_month": 3,
+        "points_this_month": 45,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "Gate Breached",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/gold-star.svg"
+          },
+          {
+            "id": null,
+            "title": "Iron Bastion",
+            "points": 15,
+            "hardcore": false,
+            "earned_at": "2026-07-08T20:15:00+00:00",
+            "badge_url": "example/assets/badges/cyan-diamond.svg"
+          },
+          {
+            "id": null,
+            "title": "Cinder Knight",
+            "points": 15,
+            "hardcore": true,
+            "earned_at": "2026-07-12T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 104,
+      "name": "Ridgebreaker 64",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/ridgebreaker-64.svg",
+      "genres": [
+        "Racing",
+        "Arcade"
+      ],
+      "seconds": 12600,
+      "formatted_time": "3h 30m",
+      "sessions": 3,
+      "primary_device": "Desktop PC",
+      "devices": {
+        "Desktop PC": 6300,
+        "Retroid Pocket": 6300
+      },
+      "active_dates": [
+        "2026-07-08",
+        "2026-07-16",
+        "2026-07-21"
+      ],
+      "longest_streak": 1,
+      "pct": 16.8,
+      "ra": {
+        "ra_game_id": 9104,
+        "total_achievements": 20,
+        "total_unlocked_all_time": 6,
+        "earned_this_month": 1,
+        "points_this_month": 10,
+        "completed_100_this_month": false,
+        "earned_ids_this_month": [],
+        "earned_achievements": [
+          {
+            "id": null,
+            "title": "No-Brake Run",
+            "points": 10,
+            "hardcore": true,
+            "earned_at": "2026-07-04T20:15:00+00:00",
+            "badge_url": "example/assets/badges/purple-trophy.svg"
+          }
+        ]
+      }
+    },
+    {
+      "rom_id": 111,
+      "name": "Deepsea Salvage",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/deepsea-salvage.svg",
+      "genres": [
+        "Adventure",
+        "Simulation"
+      ],
+      "seconds": 9600,
+      "formatted_time": "2h 40m",
+      "sessions": 1,
+      "primary_device": "Retroid Pocket",
+      "devices": {
+        "Retroid Pocket": 9600
+      },
+      "active_dates": [
+        "2026-07-11"
+      ],
+      "longest_streak": 1,
+      "pct": 12.8,
+      "ra": null
+    }
+  ],
+  "suggestions": [
+    {
+      "rom_id": 201,
+      "name": "Ember Archive",
+      "platform": "SNES",
+      "cover": "example/assets/covers/ember-archive.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Chrono Rift",
+        "Matches RPG, Strategy"
+      ],
+      "score": 95,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 202,
+      "name": "Orbital Freight",
+      "platform": "PlayStation",
+      "cover": "example/assets/covers/orbital-freight.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Starlight Drifters",
+        "Matches Sci-Fi, Action"
+      ],
+      "score": 88,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 203,
+      "name": "Mossy Depths",
+      "platform": "Game Boy Advance",
+      "cover": "example/assets/covers/mossy-depths.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Cobalt Hollow",
+        "Matches Metroidvania, Platformer"
+      ],
+      "score": 82,
+      "is_fallback": false
+    },
+    {
+      "rom_id": 204,
+      "name": "Grand Prix Horizon",
+      "platform": "Nintendo 64",
+      "cover": "example/assets/covers/grand-prix-horizon.svg",
+      "url": "",
+      "reasons": [
+        "Similar to Ridgebreaker 64",
+        "Matches Racing, Arcade"
+      ],
+      "score": 76,
+      "is_fallback": false
+    }
+  ],
+  "ra_summary": {
+    "ra_enabled_games": 3,
+    "achievements_earned": 7,
+    "points_earned": 100,
+    "completed_100_games": [],
+    "games_with_achievements": [
+      {
+        "rom_id": 101,
+        "name": "Chrono Rift",
+        "platform": "SNES",
+        "cover": "example/assets/covers/chrono-rift.svg",
+        "unlocked_all_time": 12,
+        "total_achievements": 32,
+        "earned_in_period": 3
+      },
+      {
+        "rom_id": 105,
+        "name": "Ashen Citadel",
+        "platform": "PlayStation 2",
+        "cover": "example/assets/covers/ashen-citadel.svg",
+        "unlocked_all_time": 3,
+        "total_achievements": 36,
+        "earned_in_period": 3
+      },
+      {
+        "rom_id": 104,
+        "name": "Ridgebreaker 64",
+        "platform": "Nintendo 64",
+        "cover": "example/assets/covers/ridgebreaker-64.svg",
+        "unlocked_all_time": 6,
+        "total_achievements": 20,
+        "earned_in_period": 1
+      }
+    ]
+  },
+  "daily_activity": {
+    "2026-07-04": 3694,
+    "2026-07-08": 10904,
+    "2026-07-10": 13680,
+    "2026-07-11": 12969,
+    "2026-07-12": 3016,
+    "2026-07-13": 2738,
+    "2026-07-14": 3765,
+    "2026-07-16": 4099,
+    "2026-07-20": 5919,
+    "2026-07-21": 3869,
+    "2026-07-25": 10347
+  },
+  "weekday_activity": {
+    "Friday": 13680,
+    "Saturday": 27010,
+    "Sunday": 3016,
+    "Monday": 8657,
+    "Tuesday": 7634,
+    "Wednesday": 10904,
+    "Thursday": 4099
+  },
+  "time_of_day_activity": {
+    "Evening": 34272,
+    "Morning": 10206,
+    "Afternoon": 11238,
+    "Late Night": 19284
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "updated_at": "2026-12-31T23:59:00+00:00",
+  "reports": [
+    {
+      "slug": "2026-wrapped",
+      "file": "example/reports/2026-wrapped.json",
+      "type": "wrapped",
+      "title": "2026 Year in Review",
+      "year": 2026,
+      "month": null,
+      "total_formatted": "174h 10m"
+    },
+    {
+      "slug": "2026-12",
+      "file": "example/reports/2026-12.json",
+      "type": "monthly",
+      "title": "December 2026",
+      "year": 2026,
+      "month": 12,
+      "total_formatted": "23h 30m"
+    },
+    {
+      "slug": "2026-11",
+      "file": "example/reports/2026-11.json",
+      "type": "monthly",
+      "title": "November 2026",
+      "year": 2026,
+      "month": 11,
+      "total_formatted": "17h 35m"
+    },
+    {
+      "slug": "2026-10",
+      "file": "example/reports/2026-10.json",
+      "type": "monthly",
+      "title": "October 2026",
+      "year": 2026,
+      "month": 10,
+      "total_formatted": "15h 10m"
+    },
+    {
+      "slug": "2026-09",
+      "file": "example/reports/2026-09.json",
+      "type": "monthly",
+      "title": "September 2026",
+      "year": 2026,
+      "month": 9,
+      "total_formatted": "13h 40m"
+    },
+    {
+      "slug": "2026-08",
+      "file": "example/reports/2026-08.json",
+      "type": "monthly",
+      "title": "August 2026",
+      "year": 2026,
+      "month": 8,
+      "total_formatted": "19h 25m"
+    },
+    {
+      "slug": "2026-07",
+      "file": "example/reports/2026-07.json",
+      "type": "monthly",
+      "title": "July 2026",
+      "year": 2026,
+      "month": 7,
+      "total_formatted": "20h 50m"
+    },
+    {
+      "slug": "2026-06",
+      "file": "example/reports/2026-06.json",
+      "type": "monthly",
+      "title": "June 2026",
+      "year": 2026,
+      "month": 6,
+      "total_formatted": "18h 5m"
+    },
+    {
+      "slug": "2026-05",
+      "file": "example/reports/2026-05.json",
+      "type": "monthly",
+      "title": "May 2026",
+      "year": 2026,
+      "month": 5,
+      "total_formatted": "10h 20m"
+    },
+    {
+      "slug": "2026-04",
+      "file": "example/reports/2026-04.json",
+      "type": "monthly",
+      "title": "April 2026",
+      "year": 2026,
+      "month": 4,
+      "total_formatted": "10h 25m"
+    },
+    {
+      "slug": "2026-03",
+      "file": "example/reports/2026-03.json",
+      "type": "monthly",
+      "title": "March 2026",
+      "year": 2026,
+      "month": 3,
+      "total_formatted": "8h 40m"
+    },
+    {
+      "slug": "2026-02",
+      "file": "example/reports/2026-02.json",
+      "type": "monthly",
+      "title": "February 2026",
+      "year": 2026,
+      "month": 2,
+      "total_formatted": "9h 0m"
+    },
+    {
+      "slug": "2026-01",
+      "file": "example/reports/2026-01.json",
+      "type": "monthly",
+      "title": "January 2026",
+      "year": 2026,
+      "month": 1,
+      "total_formatted": "7h 30m"
+    }
+  ]
+}
