@@ -40,6 +40,22 @@ RA_API_KEY = os.getenv("RA_API_KEY", "").strip()
 RA_API_BASE = os.getenv("RA_API_BASE", "https://retroachievements.org/API").rstrip("/")
 RA_BADGE_BASE = "https://media.retroachievements.org/Badge"
 
+
+def _parse_bool_env(name: str, default: bool = False) -> bool:
+    val = os.getenv(name)
+    if val is None or val.strip() == "":
+        return default
+    return val.strip().lower() in ("1", "true", "yes", "on")
+
+
+# Optional ntfy notification settings
+NTFY_URL = os.getenv("NTFY_URL", "").rstrip("/")
+NTFY_TOPIC = os.getenv("NTFY_TOPIC", "").strip().strip("/")
+NTFY_TOKEN = os.getenv("NTFY_TOKEN", "").strip()
+NTFY_NOTIFY_MONTHLY = _parse_bool_env("NTFY_NOTIFY_MONTHLY", False)
+NTFY_NOTIFY_WRAPPED = _parse_bool_env("NTFY_NOTIFY_WRAPPED", False)
+DASHBOARD_URL = os.getenv("DASHBOARD_URL", "").rstrip("/")
+
 HEADERS = {
     "Authorization": f"Bearer {ROMM_TOKEN}",
     "Accept": "application/json",
@@ -48,6 +64,75 @@ HEADERS = {
 
 def ra_enabled() -> bool:
     return bool(RA_USER and RA_API_KEY)
+
+
+def ntfy_configured() -> bool:
+    return bool(NTFY_URL and NTFY_TOPIC)
+
+
+def send_ntfy_notification(report: dict[str, Any]) -> bool:
+    """
+    Sends a notification via ntfy for a generated monthly or wrapped report
+    when the corresponding NTFY_NOTIFY_* toggle is enabled.
+    """
+    report_type = report.get("type")
+    if report_type == "monthly":
+        if not NTFY_NOTIFY_MONTHLY:
+            return False
+    elif report_type == "wrapped":
+        if not NTFY_NOTIFY_WRAPPED:
+            return False
+    else:
+        return False
+
+    if not ntfy_configured():
+        print(
+            f"Warning: NTFY_NOTIFY_{report_type.upper()} is enabled, "
+            "but NTFY_URL or NTFY_TOPIC is not set. Skipping notification.",
+            file=sys.stderr,
+        )
+        return False
+
+    title = f"RomM Wrapped: {report.get('title', report_type.capitalize())} Ready"
+    lines = [
+        f"Total playtime: {report.get('total_formatted', '0m')} across "
+        f"{report.get('unique_games', 0)} games ({report.get('total_sessions', 0)} sessions)."
+    ]
+    games = report.get("games") or []
+    if games:
+        top_game = games[0]
+        lines.append(f"Top game: {top_game.get('name', 'Unknown')} ({top_game.get('formatted_time', '0m')}).")
+    if report_type == "wrapped" and report.get("peak_month") and report.get("peak_month") != "N/A":
+        lines.append(f"Peak month: {report['peak_month']}.")
+    ra_summary = report.get("ra_summary")
+    if isinstance(ra_summary, dict) and int(ra_summary.get("achievements_earned") or 0) > 0:
+        lines.append(
+            f"Achievements: {ra_summary['achievements_earned']} earned "
+            f"({ra_summary.get('points_earned', 0)} pts)."
+        )
+
+    payload: dict[str, Any] = {
+        "topic": NTFY_TOPIC,
+        "title": title,
+        "message": "\n".join(lines),
+        "tags": ["video_game"] if report_type == "monthly" else ["video_game", "tada"],
+    }
+    slug = report.get("slug")
+    if DASHBOARD_URL and slug:
+        payload["click"] = f"{DASHBOARD_URL}/#{slug}"
+
+    headers = {"Accept": "application/json"}
+    if NTFY_TOKEN:
+        headers["Authorization"] = f"Bearer {NTFY_TOKEN}"
+
+    try:
+        resp = requests.post(NTFY_URL, json=payload, headers=headers, timeout=15)
+        resp.raise_for_status()
+        print(f"Sent ntfy notification for {slug or report_type} to topic '{NTFY_TOPIC}'.")
+        return True
+    except Exception as exc:
+        print(f"Warning: Failed to send ntfy notification: {exc}", file=sys.stderr)
+        return False
 
 
 def require_token() -> None:
@@ -1209,6 +1294,7 @@ def main() -> None:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc)
+    notify_report: dict[str, Any] | None = None
 
     if args.mode == "monthly":
         require_token()
@@ -1224,6 +1310,7 @@ def main() -> None:
         out_path = DATA_DIR / f"{report['slug']}.json"
         out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
         print(f"Saved monthly report: {out_path}")
+        notify_report = report
 
     elif args.mode == "backfill":
         require_token()
@@ -1247,9 +1334,13 @@ def main() -> None:
         out_path = DATA_DIR / f"{wrapped['slug']}.json"
         out_path.write_text(json.dumps(wrapped, indent=2), encoding="utf-8")
         print(f"Saved wrapped summary: {out_path}")
+        notify_report = wrapped
 
     update_manifest(DATA_DIR)
     print(f"Updated manifest: {DATA_DIR / 'manifest.json'}")
+
+    if notify_report is not None:
+        send_ntfy_notification(notify_report)
 
 
 if __name__ == "__main__":

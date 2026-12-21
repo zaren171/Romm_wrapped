@@ -61,6 +61,12 @@ Set these environment variables before running `romm_wrapped.py` (using a `.env`
 | `RA_USER`       | No                               | `""`                                | RetroAchievements username (enables RA lookups when paired with `RA_API_KEY`) |
 | `RA_API_KEY`    | No                               | `""`                                | RetroAchievements Web API key (enables RA lookups when paired with `RA_USER`) |
 | `RA_API_BASE`   | No                               | `https://retroachievements.org/API` | RetroAchievements API base URL                                                |
+| `NTFY_URL`      | No                               | `""`                                | Base URL of your ntfy server (e.g. `https://ntfy.sh` or self-hosted URL)      |
+| `NTFY_TOPIC`    | No                               | `""`                                | ntfy topic name to publish notifications to                                   |
+| `NTFY_TOKEN`    | No                               | `""`                                | Optional ntfy access token (sent as a Bearer token for protected servers)     |
+| `DASHBOARD_URL` | No                               | `""`                                | Optional base URL of your dashboard for clickable notification links (`#<slug>`) |
+| `NTFY_NOTIFY_MONTHLY` | No                         | `false`                             | Set to `true` to send an ntfy notification after monthly report runs          |
+| `NTFY_NOTIFY_WRAPPED` | No                         | `false`                             | Set to `true` to send an ntfy notification after Year-End Wrapped runs        |
 
 ### Manual `.env` Setup
 
@@ -78,6 +84,14 @@ ROMM_DATA_DIR="./data"
 # Optional: RetroAchievements integration
 RA_USER="your-ra-username"
 RA_API_KEY="your-ra-web-api-key"
+
+# Optional: ntfy notifications (enable monthly and wrapped separately)
+NTFY_URL="https://ntfy.sh"
+NTFY_TOPIC="your-ntfy-topic"
+# NTFY_TOKEN="tk_your_ntfy_token"
+# DASHBOARD_URL="https://wrapped.example.com"
+NTFY_NOTIFY_MONTHLY="true"
+NTFY_NOTIFY_WRAPPED="true"
 ```
 
 Lock down permissions so only your user can read it:

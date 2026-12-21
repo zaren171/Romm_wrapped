@@ -138,6 +138,64 @@ if [[ "$enable_ra" =~ ^[Yy]$ || -n "${RA_USER:-}" || -n "${RA_API_KEY:-}" ]]; th
   prompt_var RA_API_BASE "RetroAchievements API Base URL"
 fi
 
+prompt_bool() {
+  local var_name="$1"
+  local prompt_text="$2"
+  local default_val="${3:-true}"
+  local current_val="${!var_name:-$default_val}"
+  local hint="[y/N]"
+  local input_val=""
+
+  case "${current_val,,}" in
+    1|true|yes|on)
+      current_val="true"
+      hint="[Y/n]"
+      ;;
+    *)
+      current_val="false"
+      hint="[y/N]"
+      ;;
+  esac
+
+  read -r -p "${prompt_text} ${hint}: " input_val
+  if [[ -z "$input_val" ]]; then
+    printf -v "$var_name" '%s' "$current_val"
+  elif [[ "$input_val" =~ ^[Yy] ]]; then
+    printf -v "$var_name" '%s' "true"
+  else
+    printf -v "$var_name" '%s' "false"
+  fi
+}
+
+# Optional: ntfy notifications
+echo
+ntfy_configured_before="false"
+ntfy_prompt_hint="y/N"
+if [[ -n "${NTFY_URL:-}" || -n "${NTFY_TOPIC:-}" || "${NTFY_NOTIFY_MONTHLY:-}" == "true" || "${NTFY_NOTIFY_WRAPPED:-}" == "true" ]]; then
+  ntfy_configured_before="true"
+  ntfy_prompt_hint="Y/n"
+fi
+read -r -p "Enable optional ntfy notifications? [${ntfy_prompt_hint}]: " enable_ntfy
+if [[ "$enable_ntfy" =~ ^[Yy]$ ]] || { [[ -z "$enable_ntfy" ]] && [[ "$ntfy_configured_before" == "true" ]]; }; then
+  NTFY_URL="${NTFY_URL:-https://ntfy.sh}"
+  prompt_var NTFY_URL "ntfy Server URL"
+  NTFY_URL="${NTFY_URL%/}"
+  prompt_var NTFY_TOPIC "ntfy Topic (e.g. romm-wrapped-alerts)"
+  NTFY_TOPIC="${NTFY_TOPIC#/}"
+  NTFY_TOPIC="${NTFY_TOPIC%/}"
+  if [[ -z "${NTFY_TOPIC:-}" ]]; then
+    echo "Warning: NTFY_TOPIC is blank; notifications will be skipped until it is set."
+  fi
+  prompt_var NTFY_TOKEN "Optional ntfy Access Token (blank if not required)" true
+  prompt_var DASHBOARD_URL "Optional Dashboard Base URL for click links (blank to skip)"
+  DASHBOARD_URL="${DASHBOARD_URL%/}"
+  prompt_bool NTFY_NOTIFY_MONTHLY "Send ntfy notification for monthly reports?" "${NTFY_NOTIFY_MONTHLY:-true}"
+  prompt_bool NTFY_NOTIFY_WRAPPED "Send ntfy notification for yearly wrapped reports?" "${NTFY_NOTIFY_WRAPPED:-true}"
+elif [[ "$ntfy_configured_before" == "true" ]]; then
+  NTFY_NOTIFY_MONTHLY="false"
+  NTFY_NOTIFY_WRAPPED="false"
+fi
+
 # 3. Write .env file
 {
   printf 'ROMM_URL="%s"
@@ -156,6 +214,18 @@ fi
 ' "$RA_API_KEY"
   [[ -n "${RA_API_BASE:-}" ]] && printf 'RA_API_BASE="%s"
 ' "$RA_API_BASE"
+  [[ -n "${NTFY_URL:-}" ]] && printf 'NTFY_URL="%s"
+' "$NTFY_URL"
+  [[ -n "${NTFY_TOPIC:-}" ]] && printf 'NTFY_TOPIC="%s"
+' "$NTFY_TOPIC"
+  [[ -n "${NTFY_TOKEN:-}" ]] && printf 'NTFY_TOKEN="%s"
+' "$NTFY_TOKEN"
+  [[ -n "${DASHBOARD_URL:-}" ]] && printf 'DASHBOARD_URL="%s"
+' "$DASHBOARD_URL"
+  [[ -n "${NTFY_NOTIFY_MONTHLY:-}" ]] && printf 'NTFY_NOTIFY_MONTHLY="%s"
+' "$NTFY_NOTIFY_MONTHLY"
+  [[ -n "${NTFY_NOTIFY_WRAPPED:-}" ]] && printf 'NTFY_NOTIFY_WRAPPED="%s"
+' "$NTFY_NOTIFY_WRAPPED"
 } > "$ENV_FILE"
 
 chmod 600 "$ENV_FILE"
